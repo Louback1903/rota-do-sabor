@@ -1,0 +1,27 @@
+# Changelog
+
+Todas as mudanças importantes do Rota do Sabor ficam neste arquivo.
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento [SemVer](https://semver.org/lang/pt-BR/).
+Detalhes e responsáveis: [docs/CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES.md) e [docs/CONTROLE_DE_MUDANCAS.md](docs/CONTROLE_DE_MUDANCAS.md).
+
+## [Não lançado]
+
+## [1.0.0] — 2026-10-28
+Primeira versão sob controle do Git (estado aprovado do app + preparação do versionamento).
+
+### Added
+- 14 restaurantes do Recife com categoria, bairro, endereço, descrição, capa e galeria de fotos reais (CM-003).
+- Login, cadastro e botões de login social (CM-007).
+- Busca e filtro por categoria; favoritos.
+- Reserva de mesa e "Minhas reservas" com cancelamento (CM-004).
+- Perfil com dados editáveis e foto da galeria (CM-005).
+- "Como chegar" com Google Maps / Waze (CM-006).
+- 8 testes unitários.
+
+### Changed
+- Paleta "Terra do Cariri" nos temas claro e escuro (CM-001).
+- Logomarca e ícone do app (CM-002).
+- `versionName` passa de "1.0" para "1.0.0" (CM-009).
+
+### Fixed
+- Sair da conta esvazia a pilha de telas e limpa os dados do usuário (CM-008).
