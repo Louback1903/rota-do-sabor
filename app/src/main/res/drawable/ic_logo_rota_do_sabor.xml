@@ -1,0 +1,60 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="76dp"
+    android:height="120dp"
+    android:viewportWidth="380"
+    android:viewportHeight="600">
+
+    <group android:translateX="-150">
+
+        <!-- Pin (gota) -->
+        <path
+            android:pathData="M340,20 C440,20 520,100 520,195 C520,280 420,360 340,440 C260,360 160,280 160,195 C160,100 240,20 340,20 Z"
+            android:fillColor="#0B5C47" />
+
+        <!-- Sol -->
+        <path
+            android:pathData="M310,163 A30,30 0 1,0 370,163 A30,30 0 1,0 310,163 Z"
+            android:fillColor="#E8793A" />
+
+        <!-- Ondas -->
+        <path
+            android:pathData="M296,230 Q318,214 340,230 T384,230"
+            android:strokeColor="#F5EFE6"
+            android:strokeWidth="7"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+        <path
+            android:pathData="M296,255 Q318,239 340,255 T384,255"
+            android:strokeColor="#F5EFE6"
+            android:strokeWidth="7"
+            android:strokeLineCap="round"
+            android:fillColor="#00000000" />
+
+        <!-- Selo abaixo do pin: garfo e faca cruzados (mesmo centro, giros opostos) -->
+        <group
+            android:translateX="340"
+            android:translateY="530"
+            android:rotation="-30">
+            <path
+                android:pathData="M-5,-62 L5,-62 L5,62 L-5,62 Z"
+                android:fillColor="#E8793A" />
+            <path
+                android:pathData="M-15,-62 L-15,-32 Q-15,-20 0,-20 Q15,-20 15,-32 L15,-62 M0,-62 L0,-32"
+                android:strokeColor="#E8793A"
+                android:strokeWidth="6"
+                android:strokeLineCap="round"
+                android:fillColor="#00000000" />
+        </group>
+        <group
+            android:translateX="340"
+            android:translateY="530"
+            android:rotation="30">
+            <path
+                android:pathData="M-5,-12 L5,-12 L5,62 L-5,62 Z"
+                android:fillColor="#E8793A" />
+            <path
+                android:pathData="M-5,-62 Q18,-52 14,-14 L-5,-14 Z"
+                android:fillColor="#E8793A" />
+        </group>
+    </group>
+</vector>
