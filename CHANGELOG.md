@@ -8,6 +8,7 @@ Detalhes e responsáveis: [docs/CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES
 
 ### Added
 - API do Rota do Sabor (FastAPI + banco de dados) em `backend/`: restaurantes e reservas, com testes automáticos (CM-010, em desenvolvimento).
+- O app lê restaurantes e reservas da API; sem internet usa os dados do aparelho (CM-010).
 
 ## [1.0.0] — 2026-10-28
 Primeira versão sob controle do Git (estado aprovado do app + preparação do versionamento).
