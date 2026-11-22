@@ -1,0 +1,21 @@
+# Blueprint do Render: cria a API e o banco de dados de uma vez (Dashboard → New → Blueprint).
+# Planos "free": a API dorme sem uso (primeira resposta demora ~1 min) e o banco gratuito expira depois de um tempo.
+databases:
+  - name: rota-do-sabor-db
+    plan: free
+    databaseName: rotadosabor
+
+services:
+  - type: web
+    name: rota-do-sabor-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /saude
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rota-do-sabor-db
+          property: connectionString
