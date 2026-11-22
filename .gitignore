@@ -22,3 +22,10 @@ keystore.properties
 # APK/AAB gerados
 *.apk
 *.aab
+
+# Backend (Python)
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db

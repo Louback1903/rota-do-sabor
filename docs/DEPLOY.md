@@ -1,7 +1,23 @@
 # Deploy — Rota do Sabor
 
-**Deploy**, neste projeto, é colocar uma versão pronta do app à disposição de quem vai usar: gerar o **APK de release assinado** e publicá-lo como **GitHub Release**, ligado à tag da versão (ex.: `v1.0.0`).
-_(Interpretação adotada para a "Parte 2 — Deploy" do Projeto N2; confirmar com o professor.)_
+Dois deploys, um para cada parte do projeto:
+
+| Parte | Onde | Como |
+|---|---|---|
+| **API + banco de dados** (`backend/`) | **Render** (plano gratuito) | Blueprint `render.yaml` ligado ao GitHub — veja a seção "Deploy da API no Render" |
+| **App Android** | **GitHub Release** (APK assinado) | seções abaixo; a Play Store fica como evolução futura |
+
+O app já vem apontando para a API: no build `debug` usa o computador (`http://10.0.2.2:8000`, emulador) e no build `release` usa o endereço do Render, definido em `app/build.gradle.kts` (`API_URL`).
+
+## Deploy da API no Render
+1. Entrar em render.com e criar a conta (pode ser com o login do GitHub).
+2. **New → Blueprint** → escolher o repositório `rota-do-sabor` e a branch `main` → o Render lê o `render.yaml` e propõe criar `rota-do-sabor-api` (serviço web) e `rota-do-sabor-db` (PostgreSQL), ambos no plano **Free** → **Apply**.
+3. Esperar o build terminar (alguns minutos). O endereço aparece no topo da página do serviço, algo como `https://rota-do-sabor-api.onrender.com`.
+4. Conferir no navegador: `<endereço>/saude` deve mostrar `{"status":"ok",...}` e `<endereço>/docs` mostra todas as rotas. Na primeira visita o servidor "acorda" e pode levar ~1 minuto.
+5. Se o endereço for diferente de `https://rota-do-sabor-api.onrender.com`, trocar `API_URL` do `release` em `app/build.gradle.kts` e gerar o APK de novo.
+6. Cada push na `main` faz o Render publicar de novo sozinho (automação).
+
+Limites do plano gratuito: a API dorme depois de uns 15 minutos sem uso, e o banco gratuito expira depois de algumas semanas — por isso publicar perto da data de apresentação e conferir o `/saude` antes.
 
 ## Antes de publicar (checklist)
 - [ ] Testes passam: `./gradlew testDebugUnitTest`

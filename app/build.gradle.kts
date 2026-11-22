@@ -39,7 +39,13 @@ android {
     }
 
     buildTypes {
+        // Endereço da API (backend/): debug → servidor local (10.0.2.2 = o computador, visto do emulador)
+        debug {
+            buildConfigField("String", "API_URL", "\"http://10.0.2.2:8000\"")
+        }
         release {
+            // TROCAR pelo endereço do Render depois do deploy (docs/DEPLOY.md)
+            buildConfigField("String", "API_URL", "\"https://rota-do-sabor-api.onrender.com\"")
             if (keystoreFile.exists()) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
@@ -54,6 +60,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -70,6 +77,8 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
 
     testImplementation(libs.junit)
+    // org.json existe no Android, mas não nos testes do computador
+    testImplementation("org.json:json:20240303")
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 

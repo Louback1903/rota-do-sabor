@@ -57,7 +57,7 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 
 | ID | Tipo | Descrição | Observação |
 |---|---|---|---|
-| CM-010 | Back-end | Guardar login, favoritos e reservas em banco de dados / API, para não perder os dados ao fechar o app | Daria uma versão MINOR ou MAJOR; depende de decisão do aluno |
+| CM-010 | Back-end | API (FastAPI) + banco de dados com os 14 restaurantes e as reservas, publicada no Render; o app lê a lista e grava/cancela reservas pela API, e se a API não responder continua com os dados do aparelho. Reservas passam a ficar guardadas no servidor por e-mail | **Em desenvolvimento** (branch `feature/api-backend`): API e app ligados e testados no computador (8 testes da API + 16 do app; cliente do app conferido contra a API real). Falta publicar no Render, trocar o endereço da API no release e fazer o teste de aceitação. Arquivos: `backend/`, `app/.../data/*`, `state/AppState.kt`, `navigation/AppNavigation.kt`, `AndroidManifest.xml`. Versão alvo 1.1.0 |
 | CM-011 | Adição de funcionalidade | Área para o dono do restaurante cadastrar e divulgar o próprio restaurante | Atende o público "donos de restaurantes" |
 
 ## 5. Modelo para registrar uma nova mudança
