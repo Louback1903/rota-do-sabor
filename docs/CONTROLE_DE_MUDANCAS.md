@@ -42,6 +42,8 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | CM-007 | out/2026 (aprox.) | Interface + funcionalidade | Botões de login social (Google, Facebook, Apple) nas telas de login e cadastro | `screens/BotaoLoginSocial.kt`, `LoginScreen.kt`, `RegisterScreen.kt`, `res/drawable/ic_login_*.xml` | 1.0.0 | Concluída |
 | CM-008 | out/2026 (aprox.) | Correção de bug | Ao sair da conta, a pilha de telas é esvaziada (`popUpTo(0)`) e o logout limpa foto, perfil, favoritos e reservas; o botão Voltar não reabre mais telas de quem estava logado | `navigation/AppNavigation.kt`, `state/AppState.kt` | 1.0.0 | Concluída |
 | CM-009 | 2026-10-28 | Configuração | `versionName` de "1.0" para "1.0.0" (padrão SemVer) e configuração para gerar APK de release assinado (chave fora do Git). Sem mudança visual | `app/build.gradle.kts`, `.gitignore` | 1.0.0 | Concluída |
+| CM-010 | 2026-11-23 | Back-end (banco de dados + API) | API FastAPI + banco PostgreSQL publicados no Render (`https://rota-do-sabor-api.onrender.com`) com os 14 restaurantes e as reservas; o app lê a lista e grava/cancela reservas pela API e, se a API não responder, continua com os dados do aparelho. Reservas ficam guardadas no servidor por e-mail. Sem mudança visual | `backend/`, `render.yaml`, `app/.../data/*`, `state/AppState.kt`, `navigation/AppNavigation.kt`, `AndroidManifest.xml`, `app/build.gradle.kts` | 1.1.0 | Em revisão (PR #1 aceito; falta o teste de aceitação) |
+| CM-012 | 2026-11-23 | Configuração | `versionName` 1.1.0 e `versionCode` 2 para o release da API; documentos atualizados | `app/build.gradle.kts`, `docs/`, `CHANGELOG.md` | 1.1.0 | Em revisão |
 
 ## 3. Resumo por tipo (versão 1.0.0)
 
@@ -53,11 +55,20 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | Adição de funcionalidade | 3 (+1 mista) | CM-004, CM-005, CM-006, CM-007 |
 | Configuração | 1 | CM-009 |
 
+## 3.1 Resumo por tipo (versão 1.1.0)
+
+| Tipo | Quantidade | IDs |
+|---|---|---|
+| Interface | 0 | — (nenhuma mudança visual: o app aprovado foi mantido) |
+| Back-end | 1 | CM-010 (banco de dados + API) |
+| Correção de bug | 0 | — |
+| Adição de funcionalidade | 0 | — |
+| Configuração | 1 | CM-012 |
+
 ## 4. Mudanças planejadas (ideias, ainda não aprovadas)
 
 | ID | Tipo | Descrição | Observação |
 |---|---|---|---|
-| CM-010 | Back-end | API (FastAPI) + banco de dados com os 14 restaurantes e as reservas, publicada no Render; o app lê a lista e grava/cancela reservas pela API, e se a API não responder continua com os dados do aparelho. Reservas passam a ficar guardadas no servidor por e-mail | **Em desenvolvimento** (branch `feature/api-backend`): API e app ligados e testados no computador (8 testes da API + 16 do app; cliente do app conferido contra a API real). Falta publicar no Render, trocar o endereço da API no release e fazer o teste de aceitação. Arquivos: `backend/`, `app/.../data/*`, `state/AppState.kt`, `navigation/AppNavigation.kt`, `AndroidManifest.xml`. Versão alvo 1.1.0 |
 | CM-011 | Adição de funcionalidade | Área para o dono do restaurante cadastrar e divulgar o próprio restaurante | Atende o público "donos de restaurantes" |
 
 ## 5. Modelo para registrar uma nova mudança
