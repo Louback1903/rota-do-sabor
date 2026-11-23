@@ -13,8 +13,9 @@
 | Responsável | Thiago Louback |
 | Disciplina | Configuração e Manutenção de SW — Projeto N2 |
 | Público final | Moradores e visitantes do Recife que procuram onde comer; donos de restaurantes que querem divulgar seus estabelecimentos |
-| Repositório | Git local; publicação no GitHub após as verificações, quando o aluno pedir |
-| Última atualização deste documento | 2026-10-28 |
+| Repositório | https://github.com/Louback1903/rota-do-sabor |
+| API publicada (Render) | https://rota-do-sabor-api.onrender.com (documentação em `/docs`) |
+| Última atualização deste documento | 2026-11-23 |
 
 ## 2. Regra de numeração (SemVer)
 
@@ -33,7 +34,8 @@ No app, `versionName` segue o mesmo número e `versionCode` aumenta de 1 em 1 a 
 | Versão | Data | Autor | Resumo das alterações | Tipos de mudança | Revisor / Aprovador | Status |
 |---|---|---|---|---|---|---|
 | 1.0.0 | 2026-10-28 | Thiago Louback | Primeira versão completa e aprovada do app: 14 restaurantes, login/cadastro, busca por categoria, favoritos, reserva de mesa, perfil com foto, "Como chegar", tema Terra do Cariri | Interface · Funcionalidade | Aluno (aprovação do app e dos documentos) | Lançada |
-| 1.1.0 | _(prevista)_ | Thiago Louback | _(próxima mudança feita sob controle de versões)_ | _(a definir)_ | _(a definir)_ | Planejada |
+| 1.1.0 | 2026-11-23 | Thiago Louback | Primeira mudança feita sob controle do Git: API + banco de dados no Render; o app lê restaurantes e grava/cancela reservas pela API (sem internet usa os dados do aparelho). Sem mudança visual | Back-end · Configuração | Aluno (Pull Request #1 aceito); teste de aceitação pendente | Em revisão |
+| 1.2.0 | _(prevista)_ | Thiago Louback | _(próxima mudança, ex.: área do dono do restaurante — CM-011)_ | _(a definir)_ | _(a definir)_ | Planejada |
 
 Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Request) → Aprovada → Lançada**.
 
@@ -41,6 +43,33 @@ Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Requ
 
 ### [Não lançado]
 _Espaço para registrar o que está sendo feito antes de virar versão. Ao lançar, esta seção vira o número da versão._
+
+---
+
+### [1.1.0] — 2026-11-23
+Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: #1 (aceito) + PR de release   Tag Git: v1.1.0
+**Estado:** em revisão — falta o teste de aceitação com um usuário final (docs/TESTE_DE_ACEITACAO.md). Só passa a *Lançada* depois dele.
+
+#### Added (Adicionado)
+- **API do Rota do Sabor** (Python, FastAPI) em `backend/`: lista de restaurantes (com filtro por categoria), opções de reserva, criar, listar e cancelar reservas.
+- **Banco de dados** SQLite no computador (testes) e PostgreSQL no Render; os 14 restaurantes entram no banco na primeira execução.
+- **Publicação no Render** (`render.yaml`): API e banco criados de uma vez; endereço `https://rota-do-sabor-api.onrender.com`.
+- **Integração contínua** (GitHub Actions): testes, lint e build do app + testes da API a cada Pull Request.
+- **Testes automáticos:** 8 da API e 8 novos no app (16 no total).
+
+#### Changed (Alterado)
+- O app passa a ler os restaurantes e as reservas da API; reservas ficam guardadas no servidor, ligadas ao e-mail do usuário. **Sem internet (ou com a API fora do ar), o app continua com os dados do aparelho**, como na 1.0.0.
+- App ganha a permissão de internet; `versionName` 1.1.0 e `versionCode` 2.
+- Nenhuma tela, cor ou texto foi alterado.
+
+#### Fixed (Corrigido)
+- Nada nesta versão. (Durante o desenvolvimento, o CI falhava porque o `gradlew` não era executável no Linux; corrigido antes do merge.)
+
+#### Observações técnicas
+- Plano gratuito do Render: a API "dorme" sem uso (primeira resposta leva ~1 min) e o banco gratuito expira depois de algumas semanas.
+- Ainda não há login real no servidor: a reserva é ligada ao e-mail informado no app (candidato a versão futura).
+- Mudanças relacionadas (Controle de Mudanças): CM-010, CM-012.
+- Testes feitos: 8 testes da API + 16 do app passaram; CI do PR #1 verde; API publicada conferida (`/saude`, `/restaurantes`). Teste no celular e teste de aceitação: pendentes.
 
 ---
 

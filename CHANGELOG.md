@@ -6,9 +6,17 @@ Detalhes e responsáveis: [docs/CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES
 
 ## [Não lançado]
 
+## [1.1.0] — 2026-11-23
+Primeira mudança feita sob controle do Git. Aguarda o teste de aceitação.
+
 ### Added
-- API do Rota do Sabor (FastAPI + banco de dados) em `backend/`: restaurantes e reservas, com testes automáticos (CM-010, em desenvolvimento).
+- API do Rota do Sabor (FastAPI + banco de dados) em `backend/`: restaurantes e reservas, com testes automáticos (CM-010).
+- Publicação no Render (`render.yaml`): API e banco PostgreSQL em `https://rota-do-sabor-api.onrender.com` (CM-010).
+- Integração contínua no GitHub Actions (testes, lint e build) (CM-010).
+
+### Changed
 - O app lê restaurantes e reservas da API; sem internet usa os dados do aparelho (CM-010).
+- `versionName` 1.1.0 e `versionCode` 2 (CM-012).
 
 ## [1.0.0] — 2026-10-28
 Primeira versão sob controle do Git (estado aprovado do app + preparação do versionamento).
