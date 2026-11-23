@@ -5,10 +5,15 @@ Parte **manual** do processo: quem decide se a versão está boa é o **usuário
 
 | Campo | Valor |
 |---|---|
-| Versão testada | 1.0.0 |
+| Versão testada | 1.1.0 (app + API no Render) |
 | Data do teste | ____ / ____ / ________ |
 | Quem testou (nome e perfil: visitante / morador / dono de restaurante) | ____________________ |
 | Aparelho e versão do Android | ____________________ |
+
+## Antes de começar
+- O celular precisa de **internet** (os itens 14 e 15 usam a API).
+- A API gratuita do Render "dorme" sem uso. Se o app estiver parado há um tempo, a **primeira abertura pode demorar até 1 minuto** para trazer os dados do servidor; nesse intervalo o app já mostra os restaurantes do aparelho. Isso é esperado, não é falha.
+- Antes de testar, abra uma vez `https://rota-do-sabor-api.onrender.com/saude` no navegador do celular para "acordar" a API.
 
 ## Roteiro
 Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mudança (tipo *Correção de bug*) no [CONTROLE_DE_MUDANCAS.md](CONTROLE_DE_MUDANCAS.md).
@@ -28,6 +33,8 @@ Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mud
 | 11 | Adicionar foto de perfil da galeria; depois remover | A foto aparece e depois some | ☐ | ☐ | |
 | 12 | Sair da conta e apertar o botão Voltar do celular | Volta para o login e **não** reabre telas de quem estava logado | ☐ | ☐ | |
 | 13 | Ler as telas nos temas claro e escuro | Textos legíveis, cores terracota/oliva/dourado | ☐ | ☐ | |
+| 14 | **(novo, API)** Fazer uma reserva, sair da conta e entrar de novo com o **mesmo e-mail** | A reserva continua em "Minhas reservas" (ficou guardada no servidor) | ☐ | ☐ | |
+| 15 | **(novo, API)** Ativar o modo avião, fechar e abrir o app | O app abre e a lista de restaurantes aparece normalmente (usa os dados do aparelho) | ☐ | ☐ | |
 
 ## Resultado
 - ☐ **APROVADO** — a versão pode ser lançada
