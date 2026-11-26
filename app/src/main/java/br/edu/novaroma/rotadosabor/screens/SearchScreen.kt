@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.edu.novaroma.rotadosabor.model.DadosRestaurantes
 import br.edu.novaroma.rotadosabor.model.Restaurante
+import br.edu.novaroma.rotadosabor.model.filtrarRestaurantes
 import br.edu.novaroma.rotadosabor.state.AppState
 
 // BUSCA — filtra por nome, categoria ou bairro enquanto digita
@@ -39,17 +41,10 @@ fun SearchScreen(
     appState: AppState,
     onAbrirDetalhes: (id: String) -> Unit
 ) {
-    var termo by remember { mutableStateOf("") }
+    var termo by rememberSaveable { mutableStateOf("") }
 
-    val resultado = if (termo.isBlank()) {
-        restaurantes
-    } else {
-        restaurantes.filter {
-            it.nome.contains(termo, ignoreCase = true) ||
-                it.categoria.rotulo.contains(termo, ignoreCase = true) ||
-                it.bairro.contains(termo, ignoreCase = true)
-        }
-    }
+    // Sem diferença de acento, maiúscula ou espaço nas pontas (model/Busca.kt)
+    val resultado = filtrarRestaurantes(restaurantes, termo)
 
     Column(
         modifier = Modifier
