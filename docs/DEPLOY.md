@@ -54,7 +54,7 @@ O arquivo sai em `app/build/outputs/apk/release/app-release.apk`. Se `keystore.p
 ## 3. Publicar (só quando o aluno pedir)
 ```bash
 git push origin main --tags
-gh release create v1.0.0 app/build/outputs/apk/release/app-release.apk --title "Rota do Sabor 1.0.0" --notes-file CHANGELOG.md
+gh release create v1.1.1 app/build/outputs/apk/release/app-release.apk --title "Rota do Sabor 1.1.1" --notes-file CHANGELOG.md
 ```
 Ou pelo site do GitHub: **Releases → Draft a new release →** escolher a tag e anexar o APK.
 

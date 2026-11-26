@@ -13,6 +13,7 @@ Parte **manual** do processo: quem decide se a versão está boa é o **usuário
 ## Antes de começar
 - O celular precisa de **internet** (os itens 14 e 15 usam a API).
 - A API gratuita do Render "dorme" sem uso. Se o app estiver parado há um tempo, a **primeira abertura pode demorar até 1 minuto** para trazer os dados do servidor; nesse intervalo o app já mostra os restaurantes do aparelho. Isso é esperado, não é falha.
+- **O login é simulado:** o cadastro aceita qualquer e-mail com "@", e os botões **Google, Facebook e Apple** entram com uma conta de exemplo, **sem pedir a conta Google** de quem testa. Isso é esperado (limitação conhecida, ver README) e **não é falha**. Para os itens 2 e 14, use o cadastro por e-mail.
 - Antes de testar, abra uma vez `https://rota-do-sabor-api.onrender.com/saude` no navegador do celular para "acordar" a API.
 
 ## Roteiro
