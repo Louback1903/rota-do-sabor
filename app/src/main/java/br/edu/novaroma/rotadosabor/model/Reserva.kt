@@ -31,18 +31,24 @@ object OpcoesReserva {
 
     val horarios = listOf("12:00", "13:00", "19:00", "20:00", "21:00")
 
-    // Hoje + próximos 5 dias, já com a data escrita
-    fun dias(): List<String> {
+    // Hoje + próximos 5 dias: rótulo do chip ("Hoje 25/11") e data fixa gravada na reserva ("Qua. 25/11")
+    // A data fixa evita a reserva continuar dizendo "Amanhã" nos dias seguintes
+    fun dias(): List<OpcaoDia> {
         val local = Locale.forLanguageTag("pt-BR")
         val curta = SimpleDateFormat("dd/MM", local)
         val comSemana = SimpleDateFormat("EEE dd/MM", local)
         return (0..5).map { i ->
             val data = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, i) }.time
-            when (i) {
+            val fixa = comSemana.format(data).replaceFirstChar { it.uppercase() }
+            val rotulo = when (i) {
                 0 -> "Hoje ${curta.format(data)}"
                 1 -> "Amanhã ${curta.format(data)}"
-                else -> comSemana.format(data).replaceFirstChar { it.uppercase() }
+                else -> fixa
             }
+            OpcaoDia(rotulo, fixa)
         }
     }
 }
+
+// Um dia na tela de reserva: o que aparece no chip e o que é gravado
+data class OpcaoDia(val rotulo: String, val data: String)

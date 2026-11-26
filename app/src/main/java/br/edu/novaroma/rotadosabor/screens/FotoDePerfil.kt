@@ -32,6 +32,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,19 +42,28 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.net.URL
 import br.edu.novaroma.rotadosabor.state.AppState
 
 // FOTO DE PERFIL — círculo + botões "Adicionar/Alterar foto" e "Remover foto"
-// ← usada no topo de ProfileScreen | abre a galeria do celular | guarda o Uri em AppState.fotoUsuario
+// ← usada no topo de ProfileScreen | abre a galeria do celular | a foto é copiada para dentro do app
+//   (continua lá depois de fechar) e o caminho vai para AppState.fotoUsuario → SQLite
+// Também mostra a foto da conta Google (URL https)
 @Composable
 fun FotoDePerfil(appState: AppState) {
     val context = LocalContext.current
+    val escopo = rememberCoroutineScope()
     val foto = appState.fotoUsuario
 
     // Seletor de fotos do Android (não precisa de permissão)
     val escolherFoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) appState.definirFoto(uri)
+        if (uri != null) escopo.launch {
+            val copia = withContext(Dispatchers.IO) { copiarParaOApp(context, uri) }
+            if (copia != null) appState.definirFoto(copia)
+        }
     }
     val abrirGaleria = {
         escolherFoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -106,8 +116,31 @@ fun FotoDePerfil(appState: AppState) {
     }
 }
 
+// Copia a foto da galeria para a pasta interna do app e apaga a cópia anterior; devolve o caminho
+private fun copiarParaOApp(context: Context, origem: Uri): String? = try {
+    val pasta = File(context.filesDir, "perfil").apply { mkdirs() }
+    pasta.listFiles()?.forEach { it.delete() }
+    val destino = File(pasta, "foto_${System.currentTimeMillis()}.jpg")
+    context.contentResolver.openInputStream(origem)?.use { entrada ->
+        destino.outputStream().use { saida -> entrada.copyTo(saida) }
+    }
+    Uri.fromFile(destino).toString()
+} catch (_: Exception) {
+    null
+}
+
+// Foto da conta Google (https) → baixa; senão é o arquivo copiado para o app
+private fun carregar(context: Context, foto: String): ImageBitmap? =
+    if (foto.startsWith("http")) baixar(foto) else carregarArquivo(context, Uri.parse(foto))
+
+private fun baixar(url: String): ImageBitmap? = try {
+    URL(url).openStream().use { BitmapFactory.decodeStream(it) }?.asImageBitmap()
+} catch (_: Exception) {
+    null
+}
+
 // Lê a foto escolhida, reduz (máx. ~1024 px) e corrige a rotação do celular
-private fun carregar(context: Context, uri: Uri): ImageBitmap? = try {
+private fun carregarArquivo(context: Context, uri: Uri): ImageBitmap? = try {
     val resolver = context.contentResolver
     val medidas = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, medidas) }

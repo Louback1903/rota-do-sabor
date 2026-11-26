@@ -31,12 +31,15 @@ enum class Categoria(
 }
 
 // RESTAURANTE — dados de um estabelecimento
-// ← lista em DadosRestaurantes.kt | id vira rota "detalhes/{id}" e "reservar/{id}", favorito e nome das fotos
+// ← lista em DadosRestaurantes.kt ou vinda da API | id vira rota "detalhes/{id}" e "reservar/{id}", favorito e nome das fotos
+// latitude/longitude → pinos da aba Mapa (0.0 = sem posição)
 data class Restaurante(
     val id: String,
     val nome: String,
     val categoria: Categoria,
     val bairro: String,
     val endereco: String,
-    val descricao: String
+    val descricao: String,
+    val latitude: Double = 0.0,
+    val longitude: Double = 0.0
 )

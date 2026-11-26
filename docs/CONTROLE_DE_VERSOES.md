@@ -15,7 +15,7 @@
 | Público final | Moradores e visitantes do Recife que procuram onde comer; donos de restaurantes que querem divulgar seus estabelecimentos |
 | Repositório | https://github.com/Louback1903/rota-do-sabor |
 | API publicada (Render) | https://rota-do-sabor-api.onrender.com (documentação em `/docs`) |
-| Última atualização deste documento | 2026-11-25 |
+| Última atualização deste documento | 2026-11-26 |
 
 ## 2. Regra de numeração (SemVer)
 
@@ -36,7 +36,8 @@ No app, `versionName` segue o mesmo número e `versionCode` aumenta de 1 em 1 a 
 | 1.0.0 | 2026-10-28 | Thiago Louback | Primeira versão completa e aprovada do app: 14 restaurantes, login/cadastro, busca por categoria, favoritos, reserva de mesa, perfil com foto, "Como chegar", tema Terra do Cariri | Interface · Funcionalidade | Aluno (aprovação do app e dos documentos) | Lançada |
 | 1.1.0 | 2026-11-23 | Thiago Louback | Primeira mudança feita sob controle do Git: API + banco de dados no Render; o app lê restaurantes e grava/cancela reservas pela API (sem internet usa os dados do aparelho). Sem mudança visual | Back-end · Configuração | Aluno (Pull Request #1 aceito); teste de aceitação pendente | Em revisão |
 | 1.1.1 | 2026-11-25 | Thiago Louback | Correção: depois de "Ver minhas reservas", a aba Home voltava a mostrar o Perfil; agora volta à lista de restaurantes. Defeito encontrado no teste no celular (Galaxy A25) | Correção de bug | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
-| 1.2.0 | _(prevista)_ | Thiago Louback | _(próxima mudança, ex.: área do dono do restaurante — CM-011)_ | _(a definir)_ | _(a definir)_ | Planejada |
+| 2.0.0 | 2026-11-26 | Thiago Louback | Base trocada pela versão feita na disciplina de quinta: login com Google real (Firebase), sessão, SQLite, Firestore, aba Mapa e lista da API com cópia salva no aparelho. Visual aprovado mantido | Funcionalidade · Back-end · Interface · Configuração | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
+| 2.1.0 | _(prevista)_ | Thiago Louback | _(próxima mudança, ex.: área do dono do restaurante — CM-011)_ | _(a definir)_ | _(a definir)_ | Planejada |
 
 Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Request) → Aprovada → Lançada**.
 
@@ -44,6 +45,38 @@ Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Requ
 
 ### [Não lançado]
 _Espaço para registrar o que está sendo feito antes de virar versão. Ao lançar, esta seção vira o número da versão._
+
+---
+
+### [2.0.0] — 2026-11-26
+Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: (feature/base-quinta-2.0.0)   Tag Git: v2.0.0
+**Estado:** em revisão — falta o teste de aceitação com um usuário final.
+**Por que MAJOR:** entra login real com servidor (Google + Firebase), o exemplo de MAJOR da regra SemVer acima.
+**Origem:** o código veio do mesmo app desenvolvido na disciplina de Programação e Dispositivos Móveis (quinta-feira, "versão 2.0"), que já usava a API publicada nesta disciplina. Foi integrado aqui por Pull Request, mantendo o histórico do Git, a API, o CI e os documentos.
+
+#### Added (Adicionado)
+- **Login com Google de verdade** (Credential Manager → token → FirebaseAuth): nome, e-mail e foto da conta vão para o Perfil (CM-014).
+- **Sessão:** continua logado ao fechar e reabrir o app (CM-015).
+- **SQLite no aparelho:** favoritos, reservas, perfil e foto ficam salvos (CM-016).
+- **Firestore (nuvem):** com login Google, os dados voltam ao entrar de novo (CM-017).
+- **Aba Mapa** (OpenStreetMap) com pinos dos restaurantes (CM-019).
+
+#### Changed (Alterado)
+- Lista de restaurantes: API do Render → cópia salva no SQLite → lista fixa; a Home mostra de onde veio e tem "Tentar de novo" (CM-018, CM-020).
+- **Reservas** passam a ficar no aparelho/nuvem em vez da API do Render (CM-018).
+- Barra inferior com 5 abas (Home, Busca, Mapa, Favoritos, Perfil) (CM-019).
+- `versionName` 2.0.0 e `versionCode` 4; `google-services.json` fora do Git (CM-021).
+
+#### Fixed (Corrigido)
+- A correção da aba Home depois de "Ver minhas reservas" (CM-013) foi mantida: não existia no código de quinta e foi reaplicada.
+
+#### Removed (Removido)
+- Envio de reservas para a API do Render e a sincronização feita na 1.1.0 (`ApiRotaDoSabor`, `SincronizadorReservas`).
+
+#### Observações técnicas
+- Mudanças relacionadas: CM-013, CM-014 a CM-021.
+- Testes feitos: 18 testes do app + lint passaram; APK 2.0.0 assinado instalado por cima do 1.1.1 no Galaxy A25 (Android 16). Conferido no aparelho: lista vinda do servidor, aba Mapa e pino abrindo os Detalhes, reserva + "Ver minhas reservas" + aba Home (CM-013), sessão e reserva mantidas ao fechar e reabrir, modo avião ("última lista salva") e "Tentar de novo", Sair + Voltar.
+- **Login com Google no APK de release:** a SHA-1 e a SHA-256 da chave de release foram cadastradas no Firebase em 26/11/2026 (ver [DEPLOY.md](DEPLOY.md)); com o `google-services.json` novo, o aluno entrou com a própria conta Google no Galaxy A25 e o Perfil mostrou os dados da conta (nuvem ativa).
 
 ---
 

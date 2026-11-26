@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,18 +25,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import br.edu.novaroma.rotadosabor.data.OrigemDados
 import br.edu.novaroma.rotadosabor.model.Categoria
 import br.edu.novaroma.rotadosabor.model.DadosRestaurantes
 import br.edu.novaroma.rotadosabor.model.Restaurante
 import br.edu.novaroma.rotadosabor.state.AppState
 
 // HOME — lista de restaurantes com filtro por categoria
-// ← aba "Home" (1ª tela após o login) | toque num card → Detalhes
+// ← aba "Home" (1ª tela após o login) | lista vem do AppViewModel (API → cache SQLite → lista fixa) | toque num card → Detalhes
 @Composable
 fun HomeScreen(
     restaurantes: List<Restaurante>,
     appState: AppState,
-    onAbrirDetalhes: (id: String) -> Unit
+    onAbrirDetalhes: (id: String) -> Unit,
+    origem: OrigemDados = OrigemDados.LOCAL,
+    carregando: Boolean = false,
+    onTentarDeNovo: () -> Unit = {}
 ) {
     // Filtro escolhido (null = todos)
     var categoriaSelecionada by remember { mutableStateOf<Categoria?>(null) }
@@ -73,6 +78,9 @@ fun HomeScreen(
             }
         }
 
+        // Aviso de onde vieram os dados (API / sem internet) → RestauranteRepository
+        AvisoDeDados(origem = origem, carregando = carregando, onTentarDeNovo = onTentarDeNovo)
+
         // Chips de categoria → FiltroDeCategorias.kt
         FiltroDeCategorias(
             selecionada = categoriaSelecionada,
@@ -106,4 +114,28 @@ fun HomeScreenPreview() {
         appState = AppState(),
         onAbrirDetalhes = {}
     )
+}
+
+// Linha discreta abaixo do cabeçalho: carregando / atualizado pela API / sem conexão
+@Composable
+private fun AvisoDeDados(origem: OrigemDados, carregando: Boolean, onTentarDeNovo: () -> Unit) {
+    val texto = when {
+        carregando -> "Atualizando restaurantes..."
+        origem == OrigemDados.API -> "Lista atualizada pelo servidor"
+        origem == OrigemDados.CACHE -> "Sem conexão: mostrando a última lista salva"
+        else -> "Sem conexão: mostrando a lista do app"
+    }
+    Row(
+        modifier = Modifier.padding(start = 20.dp, end = 8.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            texto,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        if (!carregando && origem != OrigemDados.API) {
+            TextButton(onClick = onTentarDeNovo) { Text("Tentar de novo") }
+        }
+    }
 }

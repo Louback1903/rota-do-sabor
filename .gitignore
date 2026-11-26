@@ -29,3 +29,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 *.db
+
+# Configuracao do Firebase (fica so no computador do aluno)
+google-services.json

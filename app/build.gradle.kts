@@ -5,6 +5,12 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Firebase (login com Google + nuvem) só liga quando o google-services.json estiver em app/
+// → sem o arquivo (ex.: no CI) o app compila e o login com Google cai no modo demonstração
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "br.edu.novaroma.rotadosabor"
     compileSdk {
@@ -17,8 +23,8 @@ android {
         applicationId = "br.edu.novaroma.rotadosabor"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "2.0.0"
 
     }
 
@@ -39,13 +45,7 @@ android {
     }
 
     buildTypes {
-        // Endereço da API (backend/): debug → servidor local (10.0.2.2 = o computador, visto do emulador)
-        debug {
-            buildConfigField("String", "API_URL", "\"http://10.0.2.2:8000\"")
-        }
         release {
-            // TROCAR pelo endereço do Render depois do deploy (docs/DEPLOY.md)
-            buildConfigField("String", "API_URL", "\"https://rota-do-sabor-api.onrender.com\"")
             if (keystoreFile.exists()) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
@@ -60,13 +60,13 @@ android {
     }
     buildFeatures {
         compose = true
-        buildConfig = true
     }
 }
 
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
@@ -76,9 +76,20 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.compose.material.icons.extended)
 
+    // Google Auth (Credential Manager → token → FirebaseAuth) e Firestore (nuvem)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
+
+    // Mapa (OpenStreetMap, sem chave de API)
+    implementation(libs.osmdroid)
+
     testImplementation(libs.junit)
     // org.json existe no Android, mas não nos testes do computador
-    testImplementation("org.json:json:20240303")
+    testImplementation(libs.org.json)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 
