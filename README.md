@@ -6,16 +6,18 @@ Projeto N2 da disciplina de Configuração e Manutenção de SW (Thiago Louback)
 ## Situação atual
 | Item | Onde |
 |---|---|
-| Versão atual | **1.1.1** (tag `v1.1.1`) — histórico em [CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES.md) |
+| Versão atual | **2.0.0** — histórico em [CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES.md) |
 | API publicada (Render) | https://rota-do-sabor-api.onrender.com — saúde em `/saude`, documentação interativa em `/docs` |
 | Código da API | [`backend/`](backend/) (FastAPI + PostgreSQL no Render; SQLite nos testes) |
+| Login e nuvem | Firebase: login com Google (FirebaseAuth) e Firestore |
 | Integração contínua | GitHub Actions: testes, lint e build do app + testes da API a cada Pull Request |
 
-O app lê os restaurantes e grava/cancela reservas pela API. Sem internet (ou com a API fora do ar), continua funcionando com os dados do aparelho.
+Desde a 2.0.0 a base do app é a versão feita na disciplina de Programação e Dispositivos Móveis (quinta-feira), integrada aqui por Pull Request. O app lê a **lista de restaurantes da API do Render** (com cópia salva no aparelho para usar sem internet), guarda favoritos, reservas e perfil no **SQLite** do aparelho e, com login Google, também no **Firestore**. Tem aba **Mapa** e mantém a sessão ao reabrir.
 
 ## Limitações conhecidas
-- **Login simulado:** o login por e-mail e os botões **Google, Facebook e Apple** não usam conta real — entram com uma conta de exemplo, sem pedir senha do Google. Isso é do app aprovado (CM-007) e não faz parte dos requisitos desta disciplina. (O login com Google de verdade, via Firebase, é feito no projeto da disciplina de Programação e Dispositivos Móveis.)
-- **Sem autenticação no servidor:** as reservas ficam ligadas ao e-mail informado no app; quem souber o e-mail consegue consultá-las pela API. Aceitável para fins acadêmicos; num app real seria preciso login de verdade.
+- **Login:** só o **Google** é real. O login por e-mail é validado no aparelho, e **Facebook e Apple** continuam em demonstração (conta de exemplo).
+- **Firebase fora do Git:** o arquivo `app/google-services.json` fica só no computador do aluno. Sem ele (por exemplo, no CI) o app compila e o botão Google entra em modo demonstração. No APK de release, o Google só funciona com a SHA-1 da chave de release cadastrada no Firebase ([DEPLOY.md](docs/DEPLOY.md)).
+- **Reservas:** ficam no aparelho e, com Google, na nuvem da pessoa; ainda não avisam o restaurante. A API do Render mantém rotas de reserva (da 1.1.0), sem autenticação, que o app 2.0.0 não usa mais.
 - **Plano gratuito do Render:** a API "dorme" sem uso (a primeira resposta pode levar ~1 min) e o banco gratuito expira depois de algumas semanas.
 - **Só Android:** não há versão para iPhone (iOS).
 
@@ -24,10 +26,10 @@ O app lê os restaurantes e grava/cancela reservas pela API. Sem internet (ou co
 ./gradlew testDebugUnitTest assembleDebug     # testes + APK de debug
 cd backend && pip install -r requirements-dev.txt && pytest -q   # testes da API
 ```
-O APK de debug fica em `app/build/outputs/apk/debug/` e aponta para a API local (`10.0.2.2:8000`, só no emulador). O APK de **release** (assinado, aponta para o Render) é gerado conforme [DEPLOY.md](docs/DEPLOY.md).
+O APK de debug fica em `app/build/outputs/apk/debug/`. Os dois tipos de APK usam a API do Render. O APK de **release** (assinado) é gerado conforme [DEPLOY.md](docs/DEPLOY.md).
 
 ## Fluxo de trabalho no Git
-- `main`: sempre estável; cada versão recebe uma tag (`v1.0.0`, `v1.1.0`, `v1.1.1`...), regra SemVer.
+- `main`: sempre estável; cada versão recebe uma tag (`v1.0.0`, `v1.1.0`, `v1.1.1`, `v2.0.0`...), regra SemVer.
 - Mudanças em branches `feature/*`, `fix/*`, `release/*`, `docs/*` ou `chore/*`, integradas por **Pull Request** (modelo em `.github/pull_request_template.md`).
 - Commits em português, 1 assunto por commit, citando o ID da mudança (ex.: `CM-010`).
 

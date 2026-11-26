@@ -6,6 +6,27 @@ Detalhes e responsáveis: [docs/CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES
 
 ## [Não lançado]
 
+## [2.0.0] — 2026-11-26
+Base trocada pela versão do app feita na disciplina de quinta (Programação e Dispositivos Móveis). Aguarda o teste de aceitação.
+
+### Added
+- Login com Google de verdade (Firebase) (CM-014).
+- Sessão: continua logado ao reabrir o app (CM-015).
+- SQLite no aparelho para favoritos, reservas, perfil e foto (CM-016).
+- Firestore (nuvem) com login Google (CM-017).
+- Aba Mapa com os restaurantes (CM-019).
+
+### Changed
+- Lista de restaurantes: API do Render → cópia salva → lista fixa; Home mostra de onde veio e tem "Tentar de novo" (CM-018, CM-020).
+- Reservas ficam no aparelho/nuvem, não mais na API do Render (CM-018).
+- `versionName` 2.0.0 e `versionCode` 4 (CM-021).
+
+### Fixed
+- Correção da aba Home depois de "Ver minhas reservas" mantida na nova base (CM-013).
+
+### Removed
+- Envio de reservas para a API do Render (CM-018).
+
 ## [1.1.1] — 2026-11-25
 Correção encontrada no teste no celular. Aguarda o teste de aceitação.
 

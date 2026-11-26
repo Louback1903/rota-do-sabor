@@ -7,14 +7,14 @@ Dois deploys, um para cada parte do projeto:
 | **API + banco de dados** (`backend/`) | **Render** (plano gratuito) | Blueprint `render.yaml` ligado ao GitHub — veja a seção "Deploy da API no Render" |
 | **App Android** | **GitHub Release** (APK assinado) | seções abaixo; a Play Store fica como evolução futura |
 
-O app já vem apontando para a API: no build `debug` usa o computador (`http://10.0.2.2:8000`, emulador) e no build `release` usa o endereço do Render, definido em `app/build.gradle.kts` (`API_URL`).
+O app (2.0.0) já vem apontando para a API do Render, nos builds `debug` e `release`: o endereço fica em `data/RestauranteRepository.kt` (`URL_PADRAO`).
 
 ## Deploy da API no Render
 1. Entrar em render.com e criar a conta (pode ser com o login do GitHub).
 2. **New → Blueprint** → escolher o repositório `rota-do-sabor` e a branch `main` → o Render lê o `render.yaml` e propõe criar `rota-do-sabor-api` (serviço web) e `rota-do-sabor-db` (PostgreSQL), ambos no plano **Free** → **Apply**.
 3. Esperar o build terminar (alguns minutos). O endereço aparece no topo da página do serviço, algo como `https://rota-do-sabor-api.onrender.com`.
 4. Conferir no navegador: `<endereço>/saude` deve mostrar `{"status":"ok",...}` e `<endereço>/docs` mostra todas as rotas. Na primeira visita o servidor "acorda" e pode levar ~1 minuto.
-5. Se o endereço for diferente de `https://rota-do-sabor-api.onrender.com`, trocar `API_URL` do `release` em `app/build.gradle.kts` e gerar o APK de novo.
+5. Se o endereço for diferente de `https://rota-do-sabor-api.onrender.com`, trocar `URL_PADRAO` em `app/src/main/java/.../data/RestauranteRepository.kt` e gerar o APK de novo.
 6. Cada push na `main` faz o Render publicar de novo sozinho (automação).
 
 Limites do plano gratuito: a API dorme depois de uns 15 minutos sem uso, e o banco gratuito expira depois de algumas semanas — por isso publicar perto da data de apresentação e conferir o `/saude` antes.
@@ -44,6 +44,17 @@ keyPassword=SUA_SENHA
 
 **Guarde uma cópia da chave e da senha em lugar seguro.** Sem ela não dá para publicar atualizações do mesmo app.
 
+## 1.1 Firebase (login com Google) — uma vez só
+O login com Google (2.0.0) usa o Firebase. Duas coisas ficam **só no computador do aluno**:
+- `app/google-services.json` (baixado do console do Firebase; está no `.gitignore`). Sem ele o app compila e o botão Google entra em modo demonstração — é assim no CI.
+- A **impressão digital (SHA-1) de cada chave** que assina o app precisa estar cadastrada no Firebase. A de debug já está; a de **release** precisa ser cadastrada, senão o botão Google falha no APK de release.
+
+Para ver a SHA-1 da chave de release (sem mostrar a senha):
+```bash
+./gradlew signingReport      # procurar "Variant: release" → linha SHA1
+```
+Cadastrar: console.firebase.google.com → projeto **Rota do Sabor** → ⚙ **Configurações do projeto** → app Android `br.edu.novaroma.rotadosabor` → **Adicionar impressão digital** → colar a SHA-1 (e a SHA-256) → salvar → baixar o `google-services.json` de novo e trocar o de `app/` → gerar o APK de novo.
+
 ## 2. Gerar o APK de release
 ```bash
 export JAVA_HOME="/c/Users/thg-p/.jdks/jbr-21.0.11"   # Git Bash nesta máquina
@@ -54,7 +65,7 @@ O arquivo sai em `app/build/outputs/apk/release/app-release.apk`. Se `keystore.p
 ## 3. Publicar (só quando o aluno pedir)
 ```bash
 git push origin main --tags
-gh release create v1.1.1 app/build/outputs/apk/release/app-release.apk --title "Rota do Sabor 1.1.1" --notes-file CHANGELOG.md
+gh release create v2.0.0 app/build/outputs/apk/release/app-release.apk --title "Rota do Sabor 2.0.0" --notes-file CHANGELOG.md
 ```
 Ou pelo site do GitHub: **Releases → Draft a new release →** escolher a tag e anexar o APK.
 

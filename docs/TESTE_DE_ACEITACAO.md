@@ -5,15 +5,15 @@ Parte **manual** do processo: quem decide se a versão está boa é o **usuário
 
 | Campo | Valor |
 |---|---|
-| Versão testada | 1.1.1 (app + API no Render) |
+| Versão testada | 2.0.0 (app + API no Render + Firebase) |
 | Data do teste | ____ / ____ / ________ |
 | Quem testou (nome e perfil: visitante / morador / dono de restaurante) | ____________________ |
 | Aparelho e versão do Android | ____________________ |
 
 ## Antes de começar
-- O celular precisa de **internet** (os itens 14 e 15 usam a API).
+- O celular precisa de **internet** (a lista vem da API e o login Google usa o Firebase).
 - A API gratuita do Render "dorme" sem uso. Se o app estiver parado há um tempo, a **primeira abertura pode demorar até 1 minuto** para trazer os dados do servidor; nesse intervalo o app já mostra os restaurantes do aparelho. Isso é esperado, não é falha.
-- **O login é simulado:** o cadastro aceita qualquer e-mail com "@", e os botões **Google, Facebook e Apple** entram com uma conta de exemplo, **sem pedir a conta Google** de quem testa. Isso é esperado (limitação conhecida, ver README) e **não é falha**. Para os itens 2 e 14, use o cadastro por e-mail.
+- **Login:** o botão **Google** usa a conta Google de verdade de quem testa (item 18). O cadastro por **e-mail** é validado só no aparelho (aceita qualquer e-mail com "@"), e os botões **Facebook e Apple** continuam em demonstração (entram com conta de exemplo). Isso é esperado (limitação conhecida, ver README) e **não é falha**.
 - Antes de testar, abra uma vez `https://rota-do-sabor-api.onrender.com/saude` no navegador do celular para "acordar" a API.
 
 ## Roteiro
@@ -34,10 +34,29 @@ Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mud
 | 11 | Adicionar foto de perfil da galeria; depois remover | A foto aparece e depois some | ☐ | ☐ | |
 | 12 | Sair da conta e apertar o botão Voltar do celular | Volta para o login e **não** reabre telas de quem estava logado | ☐ | ☐ | |
 | 13 | Ler as telas nos temas claro e escuro | Textos legíveis, cores terracota/oliva/dourado | ☐ | ☐ | |
-| 14 | **(novo, API)** Fazer uma reserva, sair da conta e entrar de novo com o **mesmo e-mail** | A reserva continua em "Minhas reservas" (ficou guardada no servidor) | ☐ | ☐ | |
-| 15 | **(novo, API)** Ativar o modo avião, fechar e abrir o app | O app abre e a lista de restaurantes aparece normalmente (usa os dados do aparelho) | ☐ | ☐ | |
+| 14 | **(2.0.0, sessão)** Fazer uma reserva e favoritar um restaurante, **fechar o app** (tirar da lista de recentes) e abrir de novo | Abre direto na Home, sem pedir login; a reserva e o favorito continuam lá (SQLite) | ☐ | ☐ | |
+| 15 | **(API)** Na Home, ver o aviso no topo; depois ativar o modo avião, fechar e abrir o app | Com internet: "Lista atualizada pelo servidor". Sem internet: "Sem conexão: mostrando a última lista salva", com "Tentar de novo", e a lista aparece normalmente | ☐ | ☐ | |
+| 16 | **(2.0.0, mapa)** Abrir a aba **Mapa** e tocar num pino | Aparecem pinos dos restaurantes no Recife; o pino abre os Detalhes daquele restaurante | ☐ | ☐ | |
+| 17 | Fazer uma reserva, tocar em **"Ver minhas reservas"** e depois na aba **Home** | A aba Home mostra a lista de restaurantes (não o Perfil) — correção CM-013 | ☐ | ☐ | |
+| 18 | **(2.0.0, Google)** Sair, tocar no **G** e escolher a própria conta Google | Entra com o **nome, e-mail e foto** da conta Google no Perfil, com o aviso "Conta Google · dados salvos no aparelho e na nuvem" | ☐ | ☐ | |
+| 19 | **(2.0.0, nuvem)** Logado com Google, favoritar um restaurante, **Sair** e entrar de novo com o Google | O favorito volta (veio do Firestore) | ☐ | ☐ | |
 
-## Teste funcional no aparelho (feito pelo desenvolvedor) — 25/11/2026
+## Teste funcional no aparelho — versão 2.0.0 (26/11/2026)
+
+Feito pelo cabo USB (adb) no **Galaxy A25 (Android 16)** com o APK 2.0.0 assinado, instalado por cima do 1.1.1. **Não substitui o teste de aceitação.**
+
+| Item | Resultado | O que foi visto |
+|---|---|---|
+| 1, 2 | OK | Login com a logomarca; entrada por e-mail leva à Home |
+| 15 | OK | "Lista atualizada pelo servidor"; em modo avião, "Sem conexão: mostrando a última lista salva" com a lista normal; "Tentar de novo" com internet voltou a "Lista atualizada pelo servidor" |
+| 16 | OK | Aba Mapa com pinos pelo Recife; tocar num pino (Pina) abriu os Detalhes |
+| 8, 17 | OK | Reserva confirmada → "Ver minhas reservas" → aba Home mostrou a lista (CM-013 mantida) |
+| 14 | OK | App fechado à força e aberto de novo: entrou direto na Home; o e-mail do perfil e a reserva continuavam lá |
+| 9, 12 | OK | Reserva cancelada; "Sair" levou ao login, o Voltar fechou o app e, ao reabrir, pediu login de novo |
+| 18, 19 | **Pendente** | O login com Google no APK de release depende de cadastrar a SHA-1 da chave de release no Firebase (passo do aluno, ver DEPLOY.md). Também não foi feito pelo desenvolvedor porque usaria a conta Google pessoal do dono do aparelho |
+| 3–7, 10, 11, 13 | Não repetidos | Telas e regras iguais às da 1.1.x, já testadas em 25/11 |
+
+## Teste funcional no aparelho (feito pelo desenvolvedor) — 25/11/2026 (versão 1.1.0/1.1.1)
 
 Antes do teste com o usuário final, o roteiro foi executado pelo cabo USB (adb) num **Samsung Galaxy A25 (SM-A256E), Android 16**, com o APK de release 1.1.0 assinado e a API publicada no Render. **Este teste não substitui o teste de aceitação**: quem aprova é o usuário final, no quadro acima.
 
