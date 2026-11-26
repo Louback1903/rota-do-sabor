@@ -69,6 +69,7 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 
 | ID | Tipo | Descrição | Observação |
 |---|---|---|---|
+| CM-013 | Correção de bug | Depois de confirmar uma reserva e tocar em "Ver minhas reservas", a aba Home mostra o Perfil em vez da lista de restaurantes (só o Voltar do celular resolve). Encontrado no teste funcional no Galaxy A25 em 25/11/2026; já existia na 1.0.0 | **Planejada** — arquivos prováveis: `navigation/AppNavigation.kt` (abrir o Perfil como a barra inferior abre) e/ou `navigation/BottomBar.kt`. Versão alvo 1.1.1 |
 | CM-011 | Adição de funcionalidade | Área para o dono do restaurante cadastrar e divulgar o próprio restaurante | Atende o público "donos de restaurantes" |
 
 ## 5. Modelo para registrar uma nova mudança

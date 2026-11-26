@@ -36,6 +36,32 @@ Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mud
 | 14 | **(novo, API)** Fazer uma reserva, sair da conta e entrar de novo com o **mesmo e-mail** | A reserva continua em "Minhas reservas" (ficou guardada no servidor) | ☐ | ☐ | |
 | 15 | **(novo, API)** Ativar o modo avião, fechar e abrir o app | O app abre e a lista de restaurantes aparece normalmente (usa os dados do aparelho) | ☐ | ☐ | |
 
+## Teste funcional no aparelho (feito pelo desenvolvedor) — 25/11/2026
+
+Antes do teste com o usuário final, o roteiro foi executado pelo cabo USB (adb) num **Samsung Galaxy A25 (SM-A256E), Android 16**, com o APK de release 1.1.0 assinado e a API publicada no Render. **Este teste não substitui o teste de aceitação**: quem aprova é o usuário final, no quadro acima.
+
+| # | Resultado | O que foi visto |
+|---|---|---|
+| 1 | OK | Tela de login com a logomarca (tema escuro) |
+| 2 | OK | Cadastro com dados de teste levou à lista de restaurantes |
+| 3 | OK | Categoria Pizza mostrou só Magalhães Pizza e Lupi Pizzeria |
+| 4 | OK | Busca "Tio" mostrou só o Tio Pepe |
+| 5 | OK | Detalhes com foto, endereço com bairro, descrição e 3 fotos |
+| 6 | OK | Favorito aparece na aba Favoritos; ao desmarcar, a lista fica vazia |
+| 7 | OK | Abriu um menu (Google Maps, Waze, outro app); o Google Maps abriu em modo rota |
+| 8 | OK | Reserva confirmada, apareceu em "Minhas reservas" **e no banco do Render** |
+| 9 | OK | Com 2 reservas, cancelar uma removeu só ela, no app e no servidor |
+| 10 | OK | Telefone e endereço salvos ("Dados salvos.") e mantidos ao trocar de aba |
+| 11 | Não testado | Abriria a galeria de fotos pessoal do dono do aparelho; fica para o usuário final |
+| 12 | OK | Depois de Sair, o Voltar fechou o app sem reabrir telas de quem estava logado |
+| 13 | Parcial | Tema escuro legível e com as cores do app; tema claro não verificado |
+| 14 | OK | Depois de sair e entrar com o mesmo e-mail, a reserva voltou **vinda do servidor** |
+| 15 | OK | Em modo avião, o app abriu, entrou e mostrou a lista normalmente |
+
+**Defeito encontrado (fora do roteiro):** depois de confirmar uma reserva e tocar em **"Ver minhas reservas"**, a aba **Home** passa a mostrar o Perfil em vez da lista de restaurantes. Só o botão Voltar do celular leva de volta à lista. Reproduzido 2 vezes. O defeito **já existia na versão 1.0.0** (a navegação não foi alterada na 1.1.0) — registrado como **CM-013** (Correção de bug) no [CONTROLE_DE_MUDANCAS.md](CONTROLE_DE_MUDANCAS.md).
+
+Dados de teste: conta e reservas de teste criadas durante o teste foram canceladas/apagadas no servidor ao final.
+
 ## Resultado
 - ☐ **APROVADO** — a versão pode ser lançada
 - ☐ **REPROVADO** — corrigir e testar de novo (anotar quais itens falharam)
