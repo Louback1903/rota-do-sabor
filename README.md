@@ -16,6 +16,7 @@ Desde a 2.0.0 a base do app é a versão feita na disciplina de Programação e 
 
 ## Limitações conhecidas
 - **Login:** só o **Google** é real. O login por e-mail é validado no aparelho, e **Facebook e Apple** continuam em demonstração (conta de exemplo).
+- **Sair apaga os dados do aparelho** (perfil, favoritos e reservas), para proteger quem usa um celular compartilhado. Com a conta Google, tudo volta da nuvem ao entrar de novo; com a conta por e-mail, os dados não voltam.
 - **Firebase fora do Git:** o arquivo `app/google-services.json` fica só no computador do aluno. Sem ele (por exemplo, no CI) o app compila e o botão Google entra em modo demonstração. No APK de release, o Google só funciona com a SHA-1 da chave de release cadastrada no Firebase ([DEPLOY.md](docs/DEPLOY.md)).
 - **Reservas:** ficam no aparelho e, com Google, na nuvem da pessoa; ainda não avisam o restaurante. A API do Render mantém rotas de reserva (da 1.1.0), sem autenticação, que o app 2.0.0 não usa mais.
 - **Plano gratuito do Render:** a API "dorme" sem uso (a primeira resposta pode levar ~1 min) e o banco gratuito expira depois de algumas semanas.
