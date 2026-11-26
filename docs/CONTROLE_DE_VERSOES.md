@@ -76,7 +76,7 @@ Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: (featu
 #### Observações técnicas
 - Mudanças relacionadas: CM-013, CM-014 a CM-021.
 - Testes feitos: 18 testes do app + lint passaram; APK 2.0.0 assinado instalado por cima do 1.1.1 no Galaxy A25 (Android 16). Conferido no aparelho: lista vinda do servidor, aba Mapa e pino abrindo os Detalhes, reserva + "Ver minhas reservas" + aba Home (CM-013), sessão e reserva mantidas ao fechar e reabrir, modo avião ("última lista salva") e "Tentar de novo", Sair + Voltar.
-- **Login com Google no APK de release** só funciona depois que a SHA-1 da chave de release for cadastrada no Firebase (ver [DEPLOY.md](DEPLOY.md)); até lá, o teste do Google fica pendente.
+- **Login com Google no APK de release:** a SHA-1 e a SHA-256 da chave de release foram cadastradas no Firebase em 26/11/2026 (ver [DEPLOY.md](DEPLOY.md)); com o `google-services.json` novo, o aluno entrou com a própria conta Google no Galaxy A25 e o Perfil mostrou os dados da conta (nuvem ativa).
 
 ---
 

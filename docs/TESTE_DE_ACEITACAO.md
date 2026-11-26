@@ -53,7 +53,8 @@ Feito pelo cabo USB (adb) no **Galaxy A25 (Android 16)** com o APK 2.0.0 assinad
 | 8, 17 | OK | Reserva confirmada → "Ver minhas reservas" → aba Home mostrou a lista (CM-013 mantida) |
 | 14 | OK | App fechado à força e aberto de novo: entrou direto na Home; o e-mail do perfil e a reserva continuavam lá |
 | 9, 12 | OK | Reserva cancelada; "Sair" levou ao login, o Voltar fechou o app e, ao reabrir, pediu login de novo |
-| 18, 19 | **Pendente** | O login com Google no APK de release depende de cadastrar a SHA-1 da chave de release no Firebase (passo do aluno, ver DEPLOY.md). Também não foi feito pelo desenvolvedor porque usaria a conta Google pessoal do dono do aparelho |
+| 18 | OK | Depois de cadastrar a SHA-1/SHA-256 da chave de release no Firebase e trocar o `google-services.json`, o aluno entrou pelo **G** com a própria conta Google; o Perfil mostrou os dados da conta e o aviso "Conta Google · dados salvos no aparelho e na nuvem" |
+| 19 | Não testado | Sair e entrar de novo pelo Google para ver o favorito voltar do Firestore fica para o teste de aceitação |
 | 3–7, 10, 11, 13 | Não repetidos | Telas e regras iguais às da 1.1.x, já testadas em 25/11 |
 
 ## Teste funcional no aparelho (feito pelo desenvolvedor) — 25/11/2026 (versão 1.1.0/1.1.1)
