@@ -15,7 +15,7 @@
 | Público final | Moradores e visitantes do Recife que procuram onde comer; donos de restaurantes que querem divulgar seus estabelecimentos |
 | Repositório | https://github.com/Louback1903/rota-do-sabor |
 | API publicada (Render) | https://rota-do-sabor-api.onrender.com (documentação em `/docs`) |
-| Última atualização deste documento | 2026-11-23 |
+| Última atualização deste documento | 2026-11-25 |
 
 ## 2. Regra de numeração (SemVer)
 
@@ -35,6 +35,7 @@ No app, `versionName` segue o mesmo número e `versionCode` aumenta de 1 em 1 a 
 |---|---|---|---|---|---|---|
 | 1.0.0 | 2026-10-28 | Thiago Louback | Primeira versão completa e aprovada do app: 14 restaurantes, login/cadastro, busca por categoria, favoritos, reserva de mesa, perfil com foto, "Como chegar", tema Terra do Cariri | Interface · Funcionalidade | Aluno (aprovação do app e dos documentos) | Lançada |
 | 1.1.0 | 2026-11-23 | Thiago Louback | Primeira mudança feita sob controle do Git: API + banco de dados no Render; o app lê restaurantes e grava/cancela reservas pela API (sem internet usa os dados do aparelho). Sem mudança visual | Back-end · Configuração | Aluno (Pull Request #1 aceito); teste de aceitação pendente | Em revisão |
+| 1.1.1 | 2026-11-25 | Thiago Louback | Correção: depois de "Ver minhas reservas", a aba Home voltava a mostrar o Perfil; agora volta à lista de restaurantes. Defeito encontrado no teste no celular (Galaxy A25) | Correção de bug | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 1.2.0 | _(prevista)_ | Thiago Louback | _(próxima mudança, ex.: área do dono do restaurante — CM-011)_ | _(a definir)_ | _(a definir)_ | Planejada |
 
 Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Request) → Aprovada → Lançada**.
@@ -43,6 +44,23 @@ Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Requ
 
 ### [Não lançado]
 _Espaço para registrar o que está sendo feito antes de virar versão. Ao lançar, esta seção vira o número da versão._
+
+---
+
+### [1.1.1] — 2026-11-25
+Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: (fix/cm-013-aba-home)   Tag Git: v1.1.1
+**Estado:** em revisão — falta o teste de aceitação com um usuário final.
+
+#### Fixed (Corrigido)
+- **Aba Home depois de uma reserva:** ao confirmar uma reserva e tocar em "Ver minhas reservas", a aba Home mostrava o Perfil em vez da lista de restaurantes (só o botão Voltar do celular resolvia). Agora a aba Home sempre volta à lista. O defeito já existia na 1.0.0 e foi achado no teste no aparelho (CM-013).
+
+#### Changed (Alterado)
+- `versionName` 1.1.1 e `versionCode` 3. Nenhuma tela, cor ou texto mudou.
+
+#### Observações técnicas
+- Mudanças relacionadas: CM-013.
+- Testes feitos: 16 testes do app + lint passaram; APK 1.1.1 instalado por cima do 1.1.0 no Galaxy A25 (Android 16) — a atualização manteve a assinatura; o caminho do defeito foi repetido e a aba Home mostrou a lista; as 4 abas e o botão Voltar foram conferidos.
+- Roteiro completo do teste no aparelho: [TESTE_DE_ACEITACAO.md](TESTE_DE_ACEITACAO.md).
 
 ---
 

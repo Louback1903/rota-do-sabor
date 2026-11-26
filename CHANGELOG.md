@@ -6,6 +6,15 @@ Detalhes e responsáveis: [docs/CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES
 
 ## [Não lançado]
 
+## [1.1.1] — 2026-11-25
+Correção encontrada no teste no celular. Aguarda o teste de aceitação.
+
+### Fixed
+- Depois de "Ver minhas reservas", a aba Home mostrava o Perfil; agora volta à lista de restaurantes (CM-013).
+
+### Changed
+- `versionName` 1.1.1 e `versionCode` 3 (CM-013).
+
 ## [1.1.0] — 2026-11-23
 Primeira mudança feita sob controle do Git. Aguarda o teste de aceitação.
 
