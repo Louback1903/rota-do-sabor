@@ -17,7 +17,7 @@ data class Reserva(
 )
 
 // Tipo de mesa/espaço que a pessoa escolhe na reserva
-data class OpcaoMesa(val rotulo: String, val lugares: Int)
+data class OpcaoMesa(val rotulo: String, val lugares: Int) : java.io.Serializable
 
 // Opções fixas da reserva (futuro: cada restaurante terá as suas)
 object OpcoesReserva {
@@ -51,4 +51,4 @@ object OpcoesReserva {
 }
 
 // Um dia na tela de reserva: o que aparece no chip e o que é gravado
-data class OpcaoDia(val rotulo: String, val data: String)
+data class OpcaoDia(val rotulo: String, val data: String) : java.io.Serializable

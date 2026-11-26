@@ -6,6 +6,17 @@ Detalhes e responsáveis: [docs/CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES
 
 ## [Não lançado]
 
+## [2.0.1] — 2026-11-26
+Correções achadas no teste completo no celular. Aguarda o teste de aceitação.
+
+### Fixed
+- Busca ignora acentos, maiúsculas e espaços nas pontas (CM-022).
+- Ícones da barra de status legíveis no tema claro (CM-023).
+- Girar a tela não apaga o que foi digitado ou escolhido (CM-024).
+
+### Changed
+- `versionName` 2.0.1 e `versionCode` 5 (CM-025).
+
 ## [2.0.0] — 2026-11-26
 Base trocada pela versão do app feita na disciplina de quinta (Programação e Dispositivos Móveis). Aguarda o teste de aceitação.
 

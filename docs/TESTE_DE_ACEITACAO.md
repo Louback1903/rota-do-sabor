@@ -5,7 +5,7 @@ Parte **manual** do processo: quem decide se a versão está boa é o **usuário
 
 | Campo | Valor |
 |---|---|
-| Versão testada | 2.0.0 (app + API no Render + Firebase) |
+| Versão testada | 2.0.1 (app + API no Render + Firebase) |
 | Data do teste | ____ / ____ / ________ |
 | Quem testou (nome e perfil: visitante / morador / dono de restaurante) | ____________________ |
 | Aparelho e versão do Android | ____________________ |
@@ -40,6 +40,22 @@ Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mud
 | 17 | Fazer uma reserva, tocar em **"Ver minhas reservas"** e depois na aba **Home** | A aba Home mostra a lista de restaurantes (não o Perfil) — correção CM-013 | ☐ | ☐ | |
 | 18 | **(2.0.0, Google)** Sair, tocar no **G** e escolher a própria conta Google | Entra com o **nome, e-mail e foto** da conta Google no Perfil, com o aviso "Conta Google · dados salvos no aparelho e na nuvem" | ☐ | ☐ | |
 | 19 | **(2.0.0, nuvem)** Logado com Google, favoritar um restaurante, **Sair** e entrar de novo com o Google | O favorito volta (veio do Firestore) | ☐ | ☐ | |
+
+## Teste completo no aparelho — versão 2.0.0 → 2.0.1 (26/11/2026, madrugada)
+
+Feito pelo cabo USB no Galaxy A25 (Android 16), com o app logado na conta Google do aluno (sem alterar os dados dele: o favorito de teste foi desmarcado e nenhuma reserva foi confirmada). O registro de erros do Android (logcat) foi acompanhado o tempo todo: **nenhum travamento**.
+
+| O que foi testado | 2.0.0 | 2.0.1 |
+|---|---|---|
+| Home "Lista atualizada pelo servidor" e as 8 categorias (somam os 14 restaurantes) | OK | OK |
+| Busca por nome, bairro e categoria; termo inexistente mostra "Nenhum resultado" | OK | OK |
+| Busca "CAFE" (sem acento) e "kojima " (espaço no fim) | **Falhou** (nenhum resultado) | OK — CM-022 |
+| Detalhes (fotos, endereço, descrição) e menu "Como chegar" (Google Maps, Waze, outro) | OK | — |
+| Favoritar e desfavoritar; aba Favoritos | OK | — |
+| Tema claro: telas legíveis com as cores do app | OK | OK |
+| Tema claro: relógio e ícones do topo | **Falhou** (quase invisíveis) | OK — CM-023 |
+| Girar a tela com busca digitada / com dia, horário e mesa escolhidos | **Falhou** (apagava) | OK — CM-024 |
+| Tema escuro: ícones do topo | OK | OK |
 
 ## Teste funcional no aparelho — versão 2.0.0 (26/11/2026)
 

@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,9 +59,9 @@ fun ReservationScreen(
     onConfirmada: () -> Unit
 ) {
     val dias = remember { OpcoesReserva.dias() }
-    var dia by remember { mutableStateOf(dias.first()) }
-    var horario by remember { mutableStateOf<String?>(null) }
-    var mesa by remember { mutableStateOf<OpcaoMesa?>(null) }
+    var dia by rememberSaveable { mutableStateOf(dias.first()) }
+    var horario by rememberSaveable { mutableStateOf<String?>(null) }
+    var mesa by rememberSaveable { mutableStateOf<OpcaoMesa?>(null) }
     var confirmada by remember { mutableStateOf<Reserva?>(null) }
 
     Column(
