@@ -39,9 +39,9 @@ import androidx.compose.ui.unit.dp
 import br.edu.novaroma.rotadosabor.state.AppState
 
 // PERFIL — dados da pessoa, minhas reservas e sair
-// ← aba "Perfil" da barra inferior | lê/grava em AppState | "Sair" → Login
+// ← aba "Perfil" da barra inferior | lê/grava em AppState (→ SQLite e, com Google, Firebase) | "Sair" → Login
 @Composable
-fun ProfileScreen(appState: AppState, onSair: () -> Unit) {
+fun ProfileScreen(appState: AppState, onSair: () -> Unit, sincronizandoNuvem: Boolean = false) {
     var nome by remember { mutableStateOf(appState.nomeUsuario) }
     var telefone by remember { mutableStateOf(appState.telefoneUsuario) }
     var endereco by remember { mutableStateOf(appState.enderecoUsuario) }
@@ -63,6 +63,13 @@ fun ProfileScreen(appState: AppState, onSair: () -> Unit) {
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
+        )
+        // Onde os dados ficam guardados (persistência)
+        Text(
+            if (sincronizandoNuvem) "Conta Google · dados salvos no aparelho e na nuvem"
+            else "Dados salvos neste aparelho",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
         // Dados pessoais → "Salvar" grava em AppState.salvarPerfil()

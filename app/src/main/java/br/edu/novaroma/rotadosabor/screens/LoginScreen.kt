@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -34,13 +35,15 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-// LOGIN — 1ª tela do app (login simulado: e-mail com "@" + senha de 4+ letras)
-// ← rota "login" | Entrar ou botões sociais → Home | "Cadastre-se" → Cadastro
+// LOGIN — 1ª tela do app (e-mail: validação local | Google: real via Firebase | Facebook/Apple: demonstração)
+// ← rota "login" | estado (carregando/erro) vem do AuthViewModel | Entrar ou botões sociais → Home | "Cadastre-se" → Cadastro
 @Composable
 fun LoginScreen(
     onLoginSucesso: (email: String) -> Unit,
     onIrParaCadastro: () -> Unit,
-    onLoginSocial: (ProvedorSocial) -> Unit
+    onLoginSocial: (ProvedorSocial) -> Unit,
+    carregando: Boolean = false,
+    erro: String? = null
 ) {
     var email by remember { mutableStateOf("") }
     var senha by remember { mutableStateOf("") }
@@ -146,9 +149,28 @@ fun LoginScreen(
                 BotaoLoginSocial(
                     provedor = provedor,
                     modifier = Modifier.weight(1f),
-                    onClick = { onLoginSocial(provedor) }
+                    onClick = { if (!carregando) onLoginSocial(provedor) }
                 )
             }
+        }
+
+        // Login com Google em andamento / erro → AuthViewModel.ui
+        if (carregando) {
+            Spacer(modifier = Modifier.height(16.dp))
+            CircularProgressIndicator()
+            Text(
+                "Entrando com o Google...",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        if (erro != null) {
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                erro,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error
+            )
         }
 
         Spacer(modifier = Modifier.height(12.dp))

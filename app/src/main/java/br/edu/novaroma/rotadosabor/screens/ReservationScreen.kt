@@ -117,7 +117,7 @@ fun ReservationScreen(
                     FilterChip(
                         selected = dia == opcao,
                         onClick = { dia = opcao },
-                        label = { Text(opcao) }
+                        label = { Text(opcao.rotulo) }
                     )
                 }
             }
@@ -168,7 +168,7 @@ fun ReservationScreen(
             val pronta = horario != null && mesa != null
             Button(
                 onClick = {
-                    confirmada = appState.reservar(restaurante, dia, horario!!, mesa!!)
+                    confirmada = appState.reservar(restaurante, dia.data, horario!!, mesa!!)
                 },
                 enabled = pronta,
                 modifier = Modifier

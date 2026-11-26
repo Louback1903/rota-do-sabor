@@ -3,6 +3,7 @@ package br.edu.novaroma.rotadosabor.navigation
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
@@ -23,15 +24,16 @@ private data class ItemDeNavegacao(
     val icone: ImageVector
 )
 
-// As 4 abas → rotas definidas em AppNavigation
+// As 5 abas → rotas definidas em AppNavigation
 private val itensDaBarra = listOf(
     ItemDeNavegacao("home", "Home", Icons.Default.Home),
     ItemDeNavegacao("busca", "Busca", Icons.Default.Search),
+    ItemDeNavegacao("mapa", "Mapa", Icons.Default.Map),
     ItemDeNavegacao("favoritos", "Favoritos", Icons.Default.Favorite),
     ItemDeNavegacao("perfil", "Perfil", Icons.Default.Person)
 )
 
-// BARRA INFERIOR — troca entre Home, Busca, Favoritos e Perfil
+// BARRA INFERIOR — troca entre Home, Busca, Mapa, Favoritos e Perfil
 // ← desenhada por AppNavigation (some em Login, Cadastro, Detalhes e Reservar)
 @Composable
 fun BarraDeNavegacaoInferior(navController: NavHostController) {
