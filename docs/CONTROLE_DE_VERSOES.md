@@ -37,6 +37,7 @@ No app, `versionName` segue o mesmo número e `versionCode` aumenta de 1 em 1 a 
 | 1.1.0 | 2026-11-23 | Thiago Louback | Primeira mudança feita sob controle do Git: API + banco de dados no Render; o app lê restaurantes e grava/cancela reservas pela API (sem internet usa os dados do aparelho). Sem mudança visual | Back-end · Configuração | Aluno (Pull Request #1 aceito); teste de aceitação pendente | Em revisão |
 | 1.1.1 | 2026-11-25 | Thiago Louback | Correção: depois de "Ver minhas reservas", a aba Home voltava a mostrar o Perfil; agora volta à lista de restaurantes. Defeito encontrado no teste no celular (Galaxy A25) | Correção de bug | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.0.0 | 2026-11-26 | Thiago Louback | Base trocada pela versão feita na disciplina de quinta: login com Google real (Firebase), sessão, SQLite, Firestore, aba Mapa e lista da API com cópia salva no aparelho. Visual aprovado mantido | Funcionalidade · Back-end · Interface · Configuração | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
+| 2.0.1 | 2026-11-26 | Thiago Louback | Correções achadas no teste no celular: busca sem diferença de acento/espaço, ícones do topo legíveis no tema claro, e girar a tela não apaga mais o que foi digitado | Correção de bug · Interface | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.1.0 | _(prevista)_ | Thiago Louback | _(próxima mudança, ex.: área do dono do restaurante — CM-011)_ | _(a definir)_ | _(a definir)_ | Planejada |
 
 Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Request) → Aprovada → Lançada**.
@@ -45,6 +46,23 @@ Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Requ
 
 ### [Não lançado]
 _Espaço para registrar o que está sendo feito antes de virar versão. Ao lançar, esta seção vira o número da versão._
+
+---
+
+### [2.0.1] — 2026-11-26
+Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: (fix/2.0.1-busca-tema-girar)   Tag Git: v2.0.1
+**Estado:** em revisão — falta o teste de aceitação com um usuário final.
+
+#### Fixed (Corrigido)
+- **Busca** ignora acentos, maiúsculas e espaços nas pontas: "cafe" acha "Café", "santo antonio" acha "Santo Antônio", "kojima " acha "Kojima" (CM-022).
+- **Tema claro:** relógio e ícones da barra de status agora aparecem (escuros sobre o fundo creme) (CM-023).
+- **Girar a tela** não apaga mais a busca, a categoria escolhida, o e-mail digitado nem as escolhas da reserva; senhas, de propósito, não são guardadas (CM-024).
+
+#### Changed (Alterado)
+- `versionName` 2.0.1 e `versionCode` 5 (CM-025).
+
+#### Observações técnicas
+- Testes feitos: 23 testes do app (5 novos da busca) + lint sem erros; APK 2.0.1 instalado por cima do 2.0.0 no Galaxy A25 e reteste dos três defeitos (ver [TESTE_DE_ACEITACAO.md](TESTE_DE_ACEITACAO.md)). As configurações do celular (tema, rotação) foram devolvidas como estavam.
 
 ---
 

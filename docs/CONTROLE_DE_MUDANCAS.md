@@ -59,6 +59,15 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | CM-020 | 2026-11-26 | Interface (texto) | Novos textos: na Home, de onde veio a lista ("Lista atualizada pelo servidor" / "Sem conexão: mostrando a última lista salva") com botão "Tentar de novo"; no Perfil, onde os dados estão salvos ("Dados salvos neste aparelho" / "Conta Google · dados salvos no aparelho e na nuvem"); no Login, "Entrando com o Google..." | `screens/HomeScreen.kt`, `screens/ProfileScreen.kt`, `screens/LoginScreen.kt` | 2.0.0 | Em revisão |
 | CM-021 | 2026-11-26 | Configuração | `versionName` 2.0.0 e `versionCode` 4 (MAJOR: login real com servidor, pela regra SemVer do Controle de Versões); Firebase só liga se o `google-services.json` existir (o arquivo fica **fora do Git** e o CI compila sem ele); assinatura de release mantida; configuração de rede só para a API local de debug removida. A correção **CM-013** (aba Home) não existia no código da quinta e foi **reaplicada** | `app/build.gradle.kts`, `build.gradle.kts`, `gradle/libs.versions.toml`, `.gitignore`, `navigation/BottomBar.kt` | 2.0.0 | Em revisão |
 
+**Versão 2.0.1 — correções achadas no teste completo no Galaxy A25 (26/11/2026).**
+
+| ID | Data | Tipo | Descrição | Arquivos principais | Versão | Status |
+|---|---|---|---|---|---|---|
+| CM-022 | 2026-11-26 | Correção de bug | **Busca:** "cafe" não achava "Café" e um espaço no fim ("kojima ", comum com o corretor do teclado) dava "Nenhum resultado". Agora a busca ignora acentos, maiúsculas e espaços nas pontas (nome, categoria e bairro). 5 testes automáticos novos | `model/Busca.kt` (novo), `screens/SearchScreen.kt`, `test/.../BuscaTest.kt` | 2.0.1 | Em revisão |
+| CM-023 | 2026-11-26 | Correção de bug (Interface) | **Tema claro:** o relógio e os ícones da barra de status ficavam claros sobre o fundo creme e quase sumiam. Agora ficam escuros no tema claro e claros no escuro. Já existia no app aprovado | `ui/theme/Theme.kt` | 2.0.1 | Em revisão |
+| CM-024 | 2026-11-26 | Correção de bug | **Girar o celular** apagava o que a pessoa tinha digitado ou escolhido (texto da busca, categoria, e-mail no login e no cadastro, dia/horário/mesa da reserva, menu "Como chegar"). Agora isso é mantido. As senhas continuam **sem** ser guardadas, de propósito. Já existia no app aprovado | `screens/SearchScreen.kt`, `HomeScreen.kt`, `LoginScreen.kt`, `RegisterScreen.kt`, `ReservationScreen.kt`, `DetailsScreen.kt`, `model/Reserva.kt` | 2.0.1 | Em revisão |
+| CM-025 | 2026-11-26 | Configuração | `versionName` 2.0.1 e `versionCode` 5 | `app/build.gradle.kts` | 2.0.1 | Em revisão |
+
 ## 3. Resumo por tipo (versão 1.0.0)
 
 | Tipo | Quantidade | IDs |
@@ -97,6 +106,16 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | Correção de bug | 1 | CM-013 mantida (reaplicada sobre a nova base, ver CM-021) |
 | Adição de funcionalidade | 3 (1 mista) | CM-014 (login Google), CM-015 (sessão), CM-019 (mapa) |
 | Configuração | 1 | CM-021 |
+
+## 3.4 Resumo por tipo (versão 2.0.1)
+
+| Tipo | Quantidade | IDs |
+|---|---|---|
+| Interface | 1 (mista) | CM-023 (cor dos ícones da barra de status) |
+| Back-end | 0 | — |
+| Correção de bug | 3 | CM-022 (busca), CM-023 (tema claro), CM-024 (girar a tela) |
+| Adição de funcionalidade | 0 | — |
+| Configuração | 1 | CM-025 |
 
 ## 4. Mudanças planejadas (ideias, ainda não aprovadas)
 

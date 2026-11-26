@@ -6,7 +6,7 @@ Projeto N2 da disciplina de Configuração e Manutenção de SW (Thiago Louback)
 ## Situação atual
 | Item | Onde |
 |---|---|
-| Versão atual | **2.0.0** — histórico em [CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES.md) |
+| Versão atual | **2.0.1** — histórico em [CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES.md) |
 | API publicada (Render) | https://rota-do-sabor-api.onrender.com — saúde em `/saude`, documentação interativa em `/docs` |
 | Código da API | [`backend/`](backend/) (FastAPI + PostgreSQL no Render; SQLite nos testes) |
 | Login e nuvem | Firebase: login com Google (FirebaseAuth) e Firestore |
@@ -29,7 +29,7 @@ cd backend && pip install -r requirements-dev.txt && pytest -q   # testes da API
 O APK de debug fica em `app/build/outputs/apk/debug/`. Os dois tipos de APK usam a API do Render. O APK de **release** (assinado) é gerado conforme [DEPLOY.md](docs/DEPLOY.md).
 
 ## Fluxo de trabalho no Git
-- `main`: sempre estável; cada versão recebe uma tag (`v1.0.0`, `v1.1.0`, `v1.1.1`, `v2.0.0`...), regra SemVer.
+- `main`: sempre estável; cada versão recebe uma tag (`v1.0.0`, `v1.1.0`, `v1.1.1`, `v2.0.0`, `v2.0.1`...), regra SemVer.
 - Mudanças em branches `feature/*`, `fix/*`, `release/*`, `docs/*` ou `chore/*`, integradas por **Pull Request** (modelo em `.github/pull_request_template.md`).
 - Commits em português, 1 assunto por commit, citando o ID da mudança (ex.: `CM-010`).
 
