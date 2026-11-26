@@ -44,7 +44,13 @@ fun BarraDeNavegacaoInferior(navController: NavHostController) {
             NavigationBarItem(
                 selected = selecionado,
                 onClick = {
-                    if (!selecionado) {
+                    if (!selecionado && item.rota == "home") {
+                        // Home volta direto à lista de restaurantes, sem restaurar estado salvo:
+                        // antes, depois de "Ver minhas reservas" a aba Home reabria o Perfil (CM-013)
+                        if (!navController.popBackStack("home", inclusive = false)) {
+                            navController.navigate("home") { launchSingleTop = true }
+                        }
+                    } else if (!selecionado) {
                         navController.navigate(item.rota) {
                             // Volta até "home" em vez de empilhar abas
                             popUpTo("home") { saveState = true }

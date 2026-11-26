@@ -44,6 +44,7 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | CM-009 | 2026-10-28 | Configuração | `versionName` de "1.0" para "1.0.0" (padrão SemVer) e configuração para gerar APK de release assinado (chave fora do Git). Sem mudança visual | `app/build.gradle.kts`, `.gitignore` | 1.0.0 | Concluída |
 | CM-010 | 2026-11-23 | Back-end (banco de dados + API) | API FastAPI + banco PostgreSQL publicados no Render (`https://rota-do-sabor-api.onrender.com`) com os 14 restaurantes e as reservas; o app lê a lista e grava/cancela reservas pela API e, se a API não responder, continua com os dados do aparelho. Reservas ficam guardadas no servidor por e-mail. Sem mudança visual | `backend/`, `render.yaml`, `app/.../data/*`, `state/AppState.kt`, `navigation/AppNavigation.kt`, `AndroidManifest.xml`, `app/build.gradle.kts` | 1.1.0 | Em revisão (PR #1 aceito; falta o teste de aceitação) |
 | CM-012 | 2026-11-23 | Configuração | `versionName` 1.1.0 e `versionCode` 2 para o release da API; documentos atualizados | `app/build.gradle.kts`, `docs/`, `CHANGELOG.md` | 1.1.0 | Em revisão |
+| CM-013 | 2026-11-25 | Correção de bug | Depois de confirmar uma reserva e tocar em "Ver minhas reservas", a aba Home mostrava o Perfil em vez da lista de restaurantes (só o Voltar do celular resolvia). Encontrado no teste funcional no Galaxy A25; já existia na 1.0.0. Agora a aba Home volta direto à lista. Testado de novo no aparelho: corrigido, e as outras abas continuam iguais | `navigation/BottomBar.kt`, `app/build.gradle.kts` (1.1.1) | 1.1.1 | Em revisão |
 
 ## 3. Resumo por tipo (versão 1.0.0)
 
@@ -65,11 +66,19 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | Adição de funcionalidade | 0 | — |
 | Configuração | 1 | CM-012 |
 
+## 3.2 Resumo por tipo (versão 1.1.1)
+
+| Tipo | Quantidade | IDs |
+|---|---|---|
+| Interface | 0 | — |
+| Back-end | 0 | — |
+| Correção de bug | 1 | CM-013 (aba Home depois de "Ver minhas reservas") |
+| Adição de funcionalidade | 0 | — |
+
 ## 4. Mudanças planejadas (ideias, ainda não aprovadas)
 
 | ID | Tipo | Descrição | Observação |
 |---|---|---|---|
-| CM-013 | Correção de bug | Depois de confirmar uma reserva e tocar em "Ver minhas reservas", a aba Home mostra o Perfil em vez da lista de restaurantes (só o Voltar do celular resolve). Encontrado no teste funcional no Galaxy A25 em 25/11/2026; já existia na 1.0.0 | **Planejada** — arquivos prováveis: `navigation/AppNavigation.kt` (abrir o Perfil como a barra inferior abre) e/ou `navigation/BottomBar.kt`. Versão alvo 1.1.1 |
 | CM-011 | Adição de funcionalidade | Área para o dono do restaurante cadastrar e divulgar o próprio restaurante | Atende o público "donos de restaurantes" |
 
 ## 5. Modelo para registrar uma nova mudança

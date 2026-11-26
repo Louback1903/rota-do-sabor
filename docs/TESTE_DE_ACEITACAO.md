@@ -5,7 +5,7 @@ Parte **manual** do processo: quem decide se a versão está boa é o **usuário
 
 | Campo | Valor |
 |---|---|
-| Versão testada | 1.1.0 (app + API no Render) |
+| Versão testada | 1.1.1 (app + API no Render) |
 | Data do teste | ____ / ____ / ________ |
 | Quem testou (nome e perfil: visitante / morador / dono de restaurante) | ____________________ |
 | Aparelho e versão do Android | ____________________ |
@@ -59,6 +59,8 @@ Antes do teste com o usuário final, o roteiro foi executado pelo cabo USB (adb)
 | 15 | OK | Em modo avião, o app abriu, entrou e mostrou a lista normalmente |
 
 **Defeito encontrado (fora do roteiro):** depois de confirmar uma reserva e tocar em **"Ver minhas reservas"**, a aba **Home** passa a mostrar o Perfil em vez da lista de restaurantes. Só o botão Voltar do celular leva de volta à lista. Reproduzido 2 vezes. O defeito **já existia na versão 1.0.0** (a navegação não foi alterada na 1.1.0) — registrado como **CM-013** (Correção de bug) no [CONTROLE_DE_MUDANCAS.md](CONTROLE_DE_MUDANCAS.md).
+
+**Reteste na versão 1.1.1 (25/11/2026, mesmo aparelho):** o APK 1.1.1 foi instalado por cima do 1.1.0 (atualização normal, mesma assinatura). O caminho do defeito foi repetido (reserva → "Ver minhas reservas" → aba Home) e a aba Home **mostrou a lista de restaurantes**: defeito corrigido. As 4 abas (Home, Busca, Favoritos, Perfil) e o botão Voltar foram conferidos de novo e continuam funcionando.
 
 Dados de teste: conta e reservas de teste criadas durante o teste foram canceladas/apagadas no servidor ao final.
 
