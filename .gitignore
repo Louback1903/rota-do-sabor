@@ -13,6 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+.kotlin
 
 # Chave de assinatura do APK (nunca vai para o Git)
 *.jks
@@ -23,12 +24,17 @@ keystore.properties
 *.apk
 *.aab
 
-# Backend (Python)
+# API do catálogo (Python / FastAPI)
 backend/.venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 *.db
 
-# Configuracao do Firebase (fica so no computador do aluno)
+# Serviço de reservas (Node / Sistemas Distribuídos): dependências, banco e chave ficam fora do Git
+backend-sd/node_modules/
+backend-sd/data/
+backend-sd/.chave
+
+# Configuração do Firebase (fica só no computador do aluno)
 google-services.json
