@@ -9,13 +9,13 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 
-// Endereço da API (pasta backend/): é o BALANCEADOR (porta 3000), que reparte os pedidos entre as cópias.
+// Endereço do serviço de reservas (pasta backend-sd/): é o BALANCEADOR (porta 3000), que reparte os pedidos entre as cópias.
 // Vem do app/build.gradle.kts (BuildConfig.SERVIDOR_URL). Padrão: http://127.0.0.1:3000 com o comando
 // "adb reverse tcp:3000 tcp:3000" (celular no cabo USB ou emulador: a porta 3000 do aparelho vira a do PC).
 object ConfigServidor {
     val URL_BASE: String = BuildConfig.SERVIDOR_URL
 
-    // Chave de API enviada em todo pedido (cabeçalho X-API-Key). Vem de backend/.chave na hora da compilação.
+    // Chave de API enviada em todo pedido (cabeçalho X-API-Key). Vem de backend-sd/.chave na hora da compilação.
     const val CABECALHO_CHAVE = "X-API-Key"
     val API_KEY: String = BuildConfig.API_KEY
 }

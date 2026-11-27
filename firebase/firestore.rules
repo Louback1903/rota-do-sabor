@@ -1,6 +1,6 @@
 // REGRAS DE SEGURANÇA DO FIRESTORE — Rota do Sabor (versão da sexta, mais forte que a da quinta)
 // Onde publicar: console do Firebase → Firestore Database → aba "Regras" → colar → Publicar.
-// Passo a passo: docs/PASSO_A_PASSO_FIREBASE_SEXTA.md
+// Passo a passo: docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md
 //
 // O que mudou em relação à quinta:
 // - quinta: cada pessoa só lê/grava usuarios/{seu uid}            (quem pode)
