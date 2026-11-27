@@ -37,6 +37,7 @@ object OpcoesReserva {
         val local = Locale.forLanguageTag("pt-BR")
         val curta = SimpleDateFormat("dd/MM", local)
         val comSemana = SimpleDateFormat("EEE dd/MM", local)
+        val iso = SimpleDateFormat("yyyy-MM-dd", Locale.US)
         return (0..5).map { i ->
             val data = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, i) }.time
             val fixa = comSemana.format(data).replaceFirstChar { it.uppercase() }
@@ -45,10 +46,11 @@ object OpcoesReserva {
                 1 -> "Amanhã ${curta.format(data)}"
                 else -> fixa
             }
-            OpcaoDia(rotulo, fixa)
+            OpcaoDia(rotulo, fixa, iso.format(data))
         }
     }
 }
 
-// Um dia na tela de reserva: o que aparece no chip e o que é gravado
-data class OpcaoDia(val rotulo: String, val data: String) : java.io.Serializable
+// Um dia na tela de reserva: o que aparece no chip, o que é gravado e a data enviada ao servidor (AAAA-MM-DD)
+// Serializable → a escolha sobrevive a girar a tela (rememberSaveable)
+data class OpcaoDia(val rotulo: String, val data: String, val iso: String = "") : java.io.Serializable

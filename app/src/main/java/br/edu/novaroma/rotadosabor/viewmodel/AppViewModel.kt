@@ -6,17 +6,25 @@ import androidx.lifecycle.viewModelScope
 import br.edu.novaroma.rotadosabor.auth.Entrada
 import br.edu.novaroma.rotadosabor.data.ArmazenamentoCombinado
 import br.edu.novaroma.rotadosabor.data.BancoLocal
+import br.edu.novaroma.rotadosabor.data.HttpReservasApi
 import br.edu.novaroma.rotadosabor.data.NuvemRepository
 import br.edu.novaroma.rotadosabor.data.OrigemDados
+import br.edu.novaroma.rotadosabor.data.ReservaRepository
 import br.edu.novaroma.rotadosabor.data.RestauranteRepository
+import br.edu.novaroma.rotadosabor.data.ResultadoReservar
+import br.edu.novaroma.rotadosabor.data.tokenDoFirebase
+import br.edu.novaroma.rotadosabor.model.OpcaoDia
+import br.edu.novaroma.rotadosabor.model.OpcaoMesa
 import br.edu.novaroma.rotadosabor.model.DadosRestaurantes
 import br.edu.novaroma.rotadosabor.model.Restaurante
 import br.edu.novaroma.rotadosabor.state.AppState
 import br.edu.novaroma.rotadosabor.state.juntar
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // Lista de restaurantes mostrada nas telas + de onde ela veio
 data class EstadoRestaurantes(
@@ -32,6 +40,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val banco = BancoLocal(app)
     private val nuvem = NuvemRepository()
     private val restaurantesRepo = RestauranteRepository(banco)
+
+    // SEXTA (Sistemas Distribuídos): reservas conferidas no servidor (balanceador + 3 cópias).
+    // Com login Google, cada pedido leva o token do Firebase, que o servidor confere.
+    private val reservasRepo = ReservaRepository(HttpReservasApi(tokenFirebase = { tokenDoFirebase(app) }))
 
     val appState = AppState(ArmazenamentoCombinado(banco, nuvem))
 
@@ -57,6 +69,33 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun aoEntrar(entrada: Entrada) {
         appState.login(entrada.email, entrada.nome, entrada.fotoUrl)
         entrada.uidGoogle?.let { conectarNuvem(it) }
+        sincronizarReservas()
+    }
+
+    // ← "Confirmar reserva": o servidor decide (201 confirmada, 409 ocupada); sem servidor NÃO reserva
+    suspend fun reservar(restaurante: Restaurante, dia: OpcaoDia, horario: String, mesa: OpcaoMesa): ResultadoReservar {
+        val usuario = appState.emailUsuario
+        val resultado = withContext(Dispatchers.IO) { reservasRepo.reservar(restaurante, usuario, dia, horario, mesa) }
+        if (resultado is ResultadoReservar.Confirmada) appState.adicionarReserva(resultado.reserva)
+        return resultado
+    }
+
+    // ← "Cancelar" no Perfil: libera a mesa no servidor; false = sem conexão (a reserva continua)
+    suspend fun cancelarReserva(id: Int): Boolean {
+        val usuario = appState.emailUsuario
+        val ok = withContext(Dispatchers.IO) { reservasRepo.cancelar(id, usuario) }
+        if (ok) appState.cancelarReserva(id)
+        return ok
+    }
+
+    // ← ao entrar e ao abrir o app logado: traz do servidor as reservas da conta (sem servidor, mantém as do aparelho)
+    fun sincronizarReservas() {
+        val usuario = appState.emailUsuario
+        if (usuario.isBlank()) return
+        viewModelScope.launch {
+            val lista = withContext(Dispatchers.IO) { reservasRepo.reservasDe(usuario) }
+            if (lista != null && appState.emailUsuario == usuario) appState.incorporarDoServidor(lista)
+        }
     }
 
     // ← sessão do Google reaberta ao iniciar o app → sincroniza de novo

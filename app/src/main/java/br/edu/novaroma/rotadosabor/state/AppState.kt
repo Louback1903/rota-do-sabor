@@ -101,6 +101,20 @@ class AppState(private val armazenamento: Armazenamento = SemArmazenamento) {
         return reserva
     }
 
+    // ← AppViewModel quando o SERVIDOR confirma a reserva (sexta): guarda com o id do servidor,
+    // no SQLite e, com login Google, no Firestore (igual à quinta)
+    fun adicionarReserva(reserva: Reserva) {
+        reservas.removeAll { it.id == reserva.id }
+        reservas.add(reserva)
+        proximoIdReserva = maxOf(proximoIdReserva, reserva.id + 1)
+        armazenamento.salvarReserva(reserva)
+    }
+
+    // ← AppViewModel ao entrar: traz do servidor as reservas da conta que ainda não estão no aparelho
+    fun incorporarDoServidor(doServidor: List<Reserva>) {
+        doServidor.filter { s -> reservas.none { it.id == s.id } }.forEach { adicionarReserva(it) }
+    }
+
     // ← botão "Cancelar" em "Minhas reservas" (Perfil)
     fun cancelarReserva(id: Int) {
         reservas.removeAll { it.id == id }
