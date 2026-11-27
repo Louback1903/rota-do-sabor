@@ -108,7 +108,7 @@ h.append(tabela([
     [link(f"{REPO}/tree/v2.0.1", "v2.0.1"), "26/11", "Busca sem acento, ícones no tema claro, girar a tela",
      "CM-022 a CM-025", link(f"{REPO}/pull/5", "#5")],
     ["v2.1.0", "27/11", "<b>Projeto único das 3 disciplinas</b>: serviço de reservas da sexta, segurança do "
-     "Firebase, CI do serviço de reservas, documentos por disciplina", "CM-026 a CM-031",
+     "Firebase, CI do serviço de reservas, documentos por disciplina", "CM-026 a CM-032",
      "branch <font face='Mono'>feature/ecossistema-2.1.0</font> (em revisão; a tag sai depois do merge)"],
 ], [2.8, 1.2, 6.6, 2.6, 3.8]))
 
@@ -121,6 +121,7 @@ h.append(tabela([
     ["CM-029", "Interface", "Textos de “Reservando…”, mesa ocupada e sem conexão"],
     ["CM-030", "Configuração (segurança)", "Regras do Firestore, chave do app e endereço do balanceador via BuildConfig"],
     ["CM-031", "Configuração", "Projeto único: documentos por disciplina, CI, .gitignore, versão 2.1.0"],
+    ["CM-032", "Correção de bug", "Achado no teste no celular: “Minhas reservas” passa a espelhar o servidor (reserva antiga do aparelho não se mistura com outra de mesmo número)"],
 ], [1.8, 4.2, 11.0]))
 h.append(Paragraph(
     "Histórico completo em " + gh("docs/segunda/CONTROLE_DE_MUDANCAS.md", "CONTROLE_DE_MUDANCAS.md") + " e " +
@@ -129,11 +130,11 @@ h.append(Paragraph(
 h.append(Paragraph("8. Integração contínua", H1))
 h.append(tabela([
     ["Job", "Parte do ecossistema", "O que a máquina faz", "Testes"],
-    ["build", "App Android (quinta)", "Testes unitários, lint e APK de debug; guarda APK e relatórios", "36"],
+    ["build", "App Android (quinta)", "Testes unitários, lint e APK de debug; guarda APK e relatórios", "37"],
     ["backend", "API do catálogo (segunda)", "Instala Python e roda pytest", "8"],
     ["reservas-sd", "Serviço de reservas (sexta)", "Instala Node 24 e roda npm test", "38"],
 ], [2.4, 4.2, 8.2, 2.2]))
-h.append(Paragraph("Total: <b>82 testes automáticos</b> a cada push e Pull Request.", P))
+h.append(Paragraph("Total: <b>83 testes automáticos</b> a cada push e Pull Request.", P))
 
 h.append(Paragraph("9. Manual x automação", H1))
 h.append(tabela([

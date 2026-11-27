@@ -1,6 +1,6 @@
 {
   "name": "rota-do-sabor-api",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "API REST do Rota do Sabor (Projeto N2 - Sistemas Distribuidos)",
   "main": "src/server.js",
   "scripts": {

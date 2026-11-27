@@ -226,21 +226,23 @@ h.append(tabela([
     [gh("app/src/test/java/br/edu/novaroma/rotadosabor/PersistenciaTest.kt", "PersistenciaTest.kt"), "10",
      "Dados sobrevivem a fechar o app, junção aparelho + nuvem, sair apaga o aparelho, JSON da API, mapa."],
     [gh("app/src/test/java/br/edu/novaroma/rotadosabor/SistemasDistribuidosTest.kt", "SistemasDistribuidosTest.kt"),
-     "13", "Reserva pelo servidor: 201, 409, sem conexão, retry, idempotência e envio do token do Firebase."],
-    ["<b>Total</b>", "<b>36</b>", "Todos passando; lint sem erros; o GitHub Actions roda tudo a cada mudança."],
+     "14", "Reserva pelo servidor: 201, 409, sem conexão, retry, idempotência, envio do token do Firebase e lista igual à do servidor."],
+    ["<b>Total</b>", "<b>37</b>", "Todos passando; lint sem erros; o GitHub Actions roda tudo a cada mudança."],
 ], [6.0, 1.4, 9.6]))
 h.append(Spacer(1, 6))
 h.append(Paragraph(
-    "<b>Teste no celular (27/11/2026, Galaxy A25, conta Google):</b> lista vinda do servidor (“Lista atualizada pelo "
-    "servidor”); reserva no Bargaço confirmada pelo servidor (201); a mesma mesa de novo foi recusada (409); "
-    "cancelamento chegou ao servidor (204).", P))
+    "<b>Teste no celular (27/11/2026, Galaxy A25, conta Google, versão 2.1.0):</b> lista vinda do servidor; filtro "
+    "de categoria; busca sem acento (“cafe” acha “Café”); detalhes, galeria e “Como chegar”; favoritar; girar a tela "
+    "na reserva sem perder a escolha; reserva confirmada (201); mesma mesa recusada (409); reserva com uma cópia do "
+    "servidor desligada (failover); sem servidor, aviso na reserva e no cancelamento; cancelamento (204); aba Mapa "
+    "com toque no pino abrindo o restaurante. Um defeito achado nesse teste foi corrigido (CM-032).", P))
 h.append(lado_a_lado([imagem("reserva_201.jpg", 4.6), imagem("reserva_409.jpg", 4.6)], [7.5, 7.5]))
 h.append(Paragraph("À esquerda, reserva confirmada. À direita, a mesma mesa recusada pelo servidor.", NOTA))
 
 # 10 --------------------------------------------------------------------------------------------
 h.append(Paragraph("10. Como rodar e demonstrar", H1))
 h.append(codigo("""
-./gradlew testDebugUnitTest assembleDebug     # 36 testes + APK em app/build/outputs/apk/debug/
+./gradlew testDebugUnitTest assembleDebug     # 37 testes + APK em app/build/outputs/apk/debug/
 cd backend-sd && npm run cluster              # liga o serviço de reservas (para reservar)
 adb reverse tcp:3000 tcp:3000                 # celular no cabo USB alcança o PC
 """))

@@ -38,7 +38,7 @@ No app, `versionName` segue o mesmo número e `versionCode` aumenta de 1 em 1 a 
 | 1.1.1 | 2026-11-25 | Thiago Louback | Correção: depois de "Ver minhas reservas", a aba Home voltava a mostrar o Perfil; agora volta à lista de restaurantes. Defeito encontrado no teste no celular (Galaxy A25) | Correção de bug | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.0.0 | 2026-11-26 | Thiago Louback | Base trocada pela versão feita na disciplina de quinta: login com Google real (Firebase), sessão, SQLite, Firestore, aba Mapa e lista da API com cópia salva no aparelho. Visual aprovado mantido | Funcionalidade · Back-end · Interface · Configuração | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.0.1 | 2026-11-26 | Thiago Louback | Correções achadas no teste no celular: busca sem diferença de acento/espaço, ícones do topo legíveis no tema claro, e girar a tela não apaga mais o que foi digitado | Correção de bug · Interface | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
-| 2.1.0 | 2026-11-27 | Thiago Louback | **Projeto único das 3 disciplinas.** Entra o trabalho da sexta (Sistemas Distribuídos): serviço de reservas com balanceador e 3 cópias, token do Firebase conferido no servidor, reserva duplicada recusada (409) e regras do Firestore mais fortes. A lista de restaurantes continua na API do Render, agora com retry. Documentos separados por disciplina | Back-end · Funcionalidade · Interface · Configuração | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
+| 2.1.0 | 2026-11-27 | Thiago Louback | **Projeto único das 3 disciplinas.** Entra o trabalho da sexta (Sistemas Distribuídos): serviço de reservas com balanceador e 3 cópias, token do Firebase conferido no servidor, reserva duplicada recusada (409) e regras do Firestore mais fortes. A lista de restaurantes continua na API do Render, agora com retry. Documentos separados por disciplina. Corrigido número repetido entre reserva antiga e do servidor | Back-end · Funcionalidade · Interface · Configuração · Correção de bug | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.1.0 | _(prevista)_ | Thiago Louback | _(próxima mudança, ex.: área do dono do restaurante — CM-011)_ | _(a definir)_ | _(a definir)_ | Planejada |
 
 Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Request) → Aprovada → Lançada**.
@@ -64,10 +64,13 @@ Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: (featu
 - Lista de restaurantes com até 3 tentativas e espera crescente (CM-028); novos textos na reserva e no Perfil (CM-029).
 - Documentos separados por disciplina (`docs/quinta`, `docs/segunda`, `docs/sexta`), CI com o serviço de reservas, `versionName` 2.1.0 e `versionCode` 6 (CM-031).
 
+#### Fixed (Corrigido)
+- Reserva antiga só do aparelho com o mesmo número de uma do servidor: "Minhas reservas" agora espelha o servidor e o cancelamento confere antes de apagar (CM-032).
+
 #### Observações técnicas
-- Mudanças relacionadas: CM-026 a CM-031.
+- Mudanças relacionadas: CM-026 a CM-032.
 - Junção feita por mesclagem de 3 vias (base: app da quinta 2.0; lados: segunda 2.0.1 e sexta). 44 trechos em conflito resolvidos mantendo as duas contribuições — ex.: na tela de reserva ficaram juntos o "girar a tela não apaga a escolha" (segunda, CM-024) e a reserva pelo servidor (sexta, CM-027).
-- Testes: 36 do app + 8 da API do catálogo (FastAPI) + 38 do serviço de reservas (Node) = **82 testes**, todos passando; lint sem erros.
+- Testes: 37 do app + 8 da API do catálogo (FastAPI) + 38 do serviço de reservas (Node) = **83 testes**, todos passando; lint sem erros.
 - Para reservar, o serviço de reservas precisa estar rodando no PC (`backend-sd`, `npm run cluster`) e o celular alcançando a porta 3000 (cabo USB com `adb reverse tcp:3000 tcp:3000`, ou Wi-Fi com `servidorUrl` no `gradle.properties`).
 
 ---

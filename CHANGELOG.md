@@ -20,6 +20,9 @@ Projeto único das 3 disciplinas: entra o trabalho de Sistemas Distribuídos (se
 - Lista de restaurantes com retry e espera crescente (CM-028); textos novos na reserva e no Perfil (CM-029).
 - Documentos por disciplina, CI com o serviço de reservas, `versionName` 2.1.0 e `versionCode` 6 (CM-031).
 
+### Fixed
+- "Minhas reservas" espelha o servidor; reserva antiga do aparelho não se mistura com uma do servidor de mesmo número (CM-032).
+
 ## [2.0.1] — 2026-11-26
 Correções achadas no teste completo no celular. Aguarda o teste de aceitação.
 

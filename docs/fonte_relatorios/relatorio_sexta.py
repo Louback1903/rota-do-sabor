@@ -114,7 +114,7 @@ h.append(tabela([
     [gh("app/src/debug/AndroidManifest.xml"), "HTTP sem criptografia liberado só no build de debug, para o "
      "servidor local."],
     [gh("app/src/test/java/br/edu/novaroma/rotadosabor/SistemasDistribuidosTest.kt", "SistemasDistribuidosTest.kt"),
-     "13 testes: retry, 201, 409, sem conexão, idempotência, envio do token e sincronização."],
+     "14 testes: retry, 201, 409, sem conexão, idempotência, envio do token e lista igual à do servidor."],
 ], [6.2, 10.8]))
 
 h.append(Paragraph("6. Conceito 1 em detalhe — Chaves e Segurança do Firebase", H1))
@@ -162,8 +162,11 @@ h.append(codigo("""
 [api-1] POST /reservas -> 409                      mesma mesa de novo: recusada
 [balanceador] POST /reservas -> api-1 (409)
 [balanceador] DELETE /reservas/1?usuario=... -> api-2 (204)    cancelamento
+api-2 derrubada.                                   comando "derrubar 2"
+[balanceador] api-2 caiu (saiu da fila)
+[balanceador] POST /reservas -> api-3 (201)        reserva continua funcionando (failover)
 """))
-h.append(Paragraph("Cada pedido caiu numa cópia diferente (api-3, api-1, api-2): o rodízio funcionando.", NOTA))
+h.append(Paragraph("Cada pedido caiu numa cópia diferente (api-3, api-1, api-2): o rodízio funcionando. Com a api-2 desligada, o balanceador a tirou da fila e a reserva foi atendida pela api-3.", NOTA))
 h.append(lado_a_lado([imagem("reserva_201.jpg", 4.4), imagem("reserva_409.jpg", 4.4)], [7.5, 7.5]))
 h.append(Paragraph(
     "Mais evidências (lista do servidor, cancelamento com a api-2 caída, login Google) em " +

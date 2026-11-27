@@ -73,6 +73,7 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | CM-029 | 2026-11-27 | Interface (texto) | Textos da reserva pelo servidor: botão "Reservando...", aviso "A mesa é conferida no servidor na hora de confirmar", mensagens de mesa ocupada (409) e de sem conexão; no Perfil, aviso quando o cancelamento não chega ao servidor | `screens/ReservationScreen.kt`, `screens/ProfileScreen.kt` | 2.1.0 | Em revisão |
 | CM-030 | 2026-11-27 | Configuração (segurança) | **Chaves e segurança do Firebase:** regras do Firestore mais fortes em `firebase/firestore.rules` (cada pessoa só mexe nos próprios dados e os campos são conferidos); guia para publicar as regras e restringir a chave de API ao app; endereço do balanceador e chave do app entram por `BuildConfig` (a chave fica fora do Git); HTTP sem criptografia liberado **só** no build de debug, para o servidor local | `firebase/firestore.rules`, `docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md`, `app/build.gradle.kts`, `app/src/debug/AndroidManifest.xml` | 2.1.0 | Em revisão |
 | CM-031 | 2026-11-27 | Configuração | **Projeto único para as 3 disciplinas** (quinta: Programação e Dispositivos Móveis; segunda: Configuração e Manutenção de SW; sexta: Sistemas Distribuídos): documentos separados em `docs/quinta`, `docs/segunda` e `docs/sexta`; CI ganha o job do serviço de reservas; `.gitignore` cobre `backend-sd/`; `versionName` 2.1.0 e `versionCode` 6 | `docs/`, `.github/workflows/ci.yml`, `.gitignore`, `app/build.gradle.kts`, `README.md` | 2.1.0 | Em revisão |
+| CM-032 | 2026-11-27 | Correção de bug | Achado no teste no celular: uma reserva antiga, feita na 2.0 só no aparelho, podia ter o **mesmo número** de uma reserva nova do servidor. A nova apagava a antiga, e cancelar a antiga podia cancelar a outra no servidor. Agora "Minhas reservas" **espelha o servidor** (sai o que ele não tem, como uma reserva cancelada em outro aparelho) e o cancelamento confere no servidor antes de apagar | `state/AppState.kt` (`espelharServidor`), `model/Reserva.kt` (`mesmaQue`), `viewmodel/AppViewModel.kt`, teste novo em `SistemasDistribuidosTest.kt` | 2.1.0 | Em revisão |
 
 ## 3. Resumo por tipo (versão 1.0.0)
 
@@ -129,7 +130,7 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 |---|---|---|
 | Interface | 1 | CM-029 (textos da reserva pelo servidor) |
 | Back-end | 3 | CM-026 (serviço de reservas), CM-027 (reservas pelo servidor), CM-028 (retry da lista) |
-| Correção de bug | 0 | — |
+| Correção de bug | 1 | CM-032 (número repetido entre reserva antiga e do servidor) |
 | Adição de funcionalidade | 1 (mista) | CM-027 |
 | Configuração | 2 | CM-030 (segurança do Firebase), CM-031 (projeto único) |
 
