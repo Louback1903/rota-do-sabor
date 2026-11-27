@@ -163,11 +163,24 @@ class SistemasDistribuidosTest {
     fun appState_guardaReservaComOIdDoServidorESemDuplicarNaSincronizacao() {
         val estado = AppState()
         estado.adicionarReserva(reservaPadrao()) // id 7 veio do servidor
-        estado.incorporarDoServidor(listOf(reservaPadrao(), reservaPadrao().copy(id = 9, horario = "21:00")))
+        estado.espelharServidor(listOf(reservaPadrao(), reservaPadrao().copy(id = 9, horario = "21:00")))
         assertEquals(listOf(7, 9), estado.reservas.map { it.id })
         // uma reserva local nova não reaproveita id do servidor
         val local = estado.reservar(DadosRestaurantes.lista.first(), "Seg. 01/01", "12:00", OpcoesReserva.mesas[0])
         assertEquals(10, local.id)
+    }
+
+    // Reserva antiga só do aparelho (2.0) com o MESMO número de uma do servidor: não pode sobrar nem se misturar
+    @Test
+    fun appState_espelhaOServidorTirandoReservaAntigaDeMesmoNumero() {
+        val estado = AppState()
+        val antiga = estado.reservar(DadosRestaurantes.lista.last(), "Sex. 27/11", "20:00", OpcoesReserva.mesas[0])
+        val doServidor = reservaPadrao().copy(id = antiga.id)
+        estado.espelharServidor(listOf(doServidor))
+        assertEquals(listOf(doServidor), estado.reservas.toList())
+        // servidor sem reservas (canceladas em outro aparelho) → lista vazia
+        estado.espelharServidor(emptyList())
+        assertTrue(estado.reservas.isEmpty())
     }
 
     // ---- Segurança do Firebase: o token do login Google vai no cabeçalho Authorization ----

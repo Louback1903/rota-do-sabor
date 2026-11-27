@@ -110,9 +110,11 @@ class AppState(private val armazenamento: Armazenamento = SemArmazenamento) {
         armazenamento.salvarReserva(reserva)
     }
 
-    // ← AppViewModel ao entrar: traz do servidor as reservas da conta que ainda não estão no aparelho
-    fun incorporarDoServidor(doServidor: List<Reserva>) {
-        doServidor.filter { s -> reservas.none { it.id == s.id } }.forEach { adicionarReserva(it) }
+    // ← AppViewModel com a lista do servidor: "Minhas reservas" fica igual ao servidor (fonte da verdade).
+    // Sai o que o servidor não tem (cancelada em outro aparelho ou reserva antiga só do aparelho) e entra o que falta
+    fun espelharServidor(doServidor: List<Reserva>) {
+        reservas.filter { r -> doServidor.none { it.mesmaQue(r) } }.forEach { cancelarReserva(it.id) }
+        doServidor.filter { s -> reservas.none { it.mesmaQue(s) } }.forEach { adicionarReserva(it) }
     }
 
     // ← botão "Cancelar" em "Minhas reservas" (Perfil)

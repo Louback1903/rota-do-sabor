@@ -83,7 +83,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     // ← "Cancelar" no Perfil: libera a mesa no servidor; false = sem conexão (a reserva continua)
     suspend fun cancelarReserva(id: Int): Boolean {
         val usuario = appState.emailUsuario
-        val ok = withContext(Dispatchers.IO) { reservasRepo.cancelar(id, usuario) }
+        val reserva = appState.reservas.find { it.id == id } ?: return true
+        val ok = withContext(Dispatchers.IO) {
+            // Confere antes no servidor: reserva antiga só do aparelho sai só daqui (não apaga outra de mesmo número)
+            val doServidor = reservasRepo.reservasDe(usuario) ?: return@withContext false
+            if (doServidor.none { it.mesmaQue(reserva) }) true else reservasRepo.cancelar(id, usuario)
+        }
         if (ok) appState.cancelarReserva(id)
         return ok
     }
@@ -94,7 +99,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (usuario.isBlank()) return
         viewModelScope.launch {
             val lista = withContext(Dispatchers.IO) { reservasRepo.reservasDe(usuario) }
-            if (lista != null && appState.emailUsuario == usuario) appState.incorporarDoServidor(lista)
+            if (lista != null && appState.emailUsuario == usuario) appState.espelharServidor(lista)
         }
     }
 
@@ -114,6 +119,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 if (dados == null) nuvem.enviarTudo(aparelho)
                 else appState.substituirPor(juntar(aparelho, dados))
             }
+            sincronizarReservas() // depois da junção com a nuvem: o servidor tem a palavra final sobre as reservas
         }
     }
 

@@ -14,7 +14,11 @@ data class Reserva(
     val horario: String,
     val mesa: String,
     val pessoas: Int
-)
+) {
+    // Mesma reserva = mesmo número E mesmo lugar/dia/horário (uma reserva antiga do aparelho pode ter o mesmo número)
+    fun mesmaQue(outra: Reserva): Boolean =
+        id == outra.id && restauranteId == outra.restauranteId && dia == outra.dia && horario == outra.horario
+}
 
 // Tipo de mesa/espaço que a pessoa escolhe na reserva
 data class OpcaoMesa(val rotulo: String, val lugares: Int) : java.io.Serializable
