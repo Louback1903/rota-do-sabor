@@ -1,0 +1,55 @@
+== Evidências — execução real (npm run cluster) em 26/11/2026 19:43 ==
+
+--- 1. SEGURANÇA: chave do app (X-API-Key) ---
+sem chave:    HTTP 401
+chave errada: HTTP 401
+chave certa:  HTTP 200
+
+--- 2. SEGURANÇA DO FIREBASE: token falsificado (assinado com chave que não é do Google, kid real do Google) ---
+{"erro":"Login do Google inválido ou vencido. Entre de novo."}  -> HTTP 401
+token sem formato JWT:
+{"erro":"Login do Google inválido ou vencido. Entre de novo."}  -> HTTP 401
+conta local tentando agir como conta Google (usuario=google:uid-da-vitima, sem token):
+{"erro":"Conta Google exige o token de login."}  -> HTTP 403
+
+--- 3. BALANCEAMENTO: round-robin (6 pedidos) ---
+x-instancia: api-1
+x-instancia: api-2
+x-instancia: api-3
+x-instancia: api-1
+x-instancia: api-2
+x-instancia: api-3
+
+--- 4. CONCORRÊNCIA: mesma mesa, duas pessoas ---
+Ana:   HTTP/1.1 201 Created x-instancia: api-1 
+Carla: HTTP/1.1 409 Conflict x-instancia: api-2 {"erro":"Esse horário já foi reservado por outra pessoa. Escolha outro horário ou mesa."}
+
+--- 5. status do balanceador ---
+{"balanceador":"ok","instancias":[{"nome":"api-1","endereco":"127.0.0.1:3001","saudavel":true,"atendidos":5},{"nome":"api-2","endereco":"127.0.0.1:3002","saudavel":true,"atendidos":5},{"nome":"api-3","endereco":"127.0.0.1:3003","saudavel":true,"atendidos":4}]}
+
+--- 6. log do servidor (por que o token foi recusado) ---
+[api-1] token recusado: Assinatura do token inválida.
+[api-2] token recusado: Token mal formado.
+
+== Teste no celular real (Samsung A25, cabo USB + adb reverse tcp:3000 tcp:3000) em 26/11/2026 20:01 ==
+Conta local carla@exemplo.com; a mesa Bargaço · Qui. 26/11 · 20:00 · Mesa para 4 já era da Ana (curl).
+Prints: docs/evidencias/1_lista_do_servidor.png ... 4_cancelada_com_api2_caida.png
+
+[balanceador] GET /restaurantes -> api-1 (200)
+[balanceador] GET /reservas?usuario=carla%40exemplo.com -> api-2 (200)
+[balanceador] POST /reservas -> api-3 (201)
+[balanceador] POST /reservas -> api-1 (409)
+[balanceador] POST /reservas -> api-2 (201)
+[balanceador] api-2 caiu (saiu da fila)
+[balanceador] DELETE /reservas/2?usuario=carla%40exemplo.com -> api-3 (204)
+
+== Teste com login Google no celular real (mesmo cabo USB) em 27/11/2026 02:00 ==
+Perfil -> Sair -> botão G -> conta Google do aluno. Reserva: Parraxaxá · Sex. 27/11 · 20:00 · Mesa para 2.
+Print: docs/evidencias/5_login_google_reserva.png
+
+[balanceador] GET /reservas?usuario=<e-mail da conta> -> api-1 (200)
+[balanceador] POST /reservas -> api-2 (201)
+
+Banco (backend/data/rota.db) depois da reserva:
+  id 3 | usuario google:6K7Fsu... (uid do token, cortado aqui) | Parraxaxá | Sex. 27/11 | 20:00 | Mesa para 2 pessoas | conta_google 1
+-> o servidor ignorou o e-mail enviado pelo app e usou o uid conferido no token do Firebase.

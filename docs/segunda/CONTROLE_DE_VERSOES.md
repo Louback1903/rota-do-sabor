@@ -38,6 +38,7 @@ No app, `versionName` segue o mesmo número e `versionCode` aumenta de 1 em 1 a 
 | 1.1.1 | 2026-11-25 | Thiago Louback | Correção: depois de "Ver minhas reservas", a aba Home voltava a mostrar o Perfil; agora volta à lista de restaurantes. Defeito encontrado no teste no celular (Galaxy A25) | Correção de bug | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.0.0 | 2026-11-26 | Thiago Louback | Base trocada pela versão feita na disciplina de quinta: login com Google real (Firebase), sessão, SQLite, Firestore, aba Mapa e lista da API com cópia salva no aparelho. Visual aprovado mantido | Funcionalidade · Back-end · Interface · Configuração | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.0.1 | 2026-11-26 | Thiago Louback | Correções achadas no teste no celular: busca sem diferença de acento/espaço, ícones do topo legíveis no tema claro, e girar a tela não apaga mais o que foi digitado | Correção de bug · Interface | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
+| 2.1.0 | 2026-11-27 | Thiago Louback | **Projeto único das 3 disciplinas.** Entra o trabalho da sexta (Sistemas Distribuídos): serviço de reservas com balanceador e 3 cópias, token do Firebase conferido no servidor, reserva duplicada recusada (409) e regras do Firestore mais fortes. A lista de restaurantes continua na API do Render, agora com retry. Documentos separados por disciplina | Back-end · Funcionalidade · Interface · Configuração | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.1.0 | _(prevista)_ | Thiago Louback | _(próxima mudança, ex.: área do dono do restaurante — CM-011)_ | _(a definir)_ | _(a definir)_ | Planejada |
 
 Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Request) → Aprovada → Lançada**.
@@ -46,6 +47,28 @@ Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Requ
 
 ### [Não lançado]
 _Espaço para registrar o que está sendo feito antes de virar versão. Ao lançar, esta seção vira o número da versão._
+
+---
+
+### [2.1.0] — 2026-11-27
+Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: (feature/ecossistema-2.1.0)   Tag Git: v2.1.0
+**Estado:** em revisão — falta o teste de aceitação com um usuário final.
+
+#### Added (Adicionado)
+- **Serviço de reservas** (`backend-sd/`, Node.js): balanceador + 3 cópias da API, banco único com transação, verificação do token do Firebase, chave do app e limite de pedidos (CM-026).
+- **Reservas pelo servidor** com o token do login Google; reservas da conta trazidas do servidor ao entrar (CM-027).
+- **Regras do Firestore** versionadas em `firebase/firestore.rules` e guia de segurança do Firebase (CM-030).
+
+#### Changed (Alterado)
+- **Sem conexão com o servidor de reservas a reserva não é feita** (antes ficava só no aparelho): o servidor é quem garante que a mesa não foi de outra pessoa (CM-027).
+- Lista de restaurantes com até 3 tentativas e espera crescente (CM-028); novos textos na reserva e no Perfil (CM-029).
+- Documentos separados por disciplina (`docs/quinta`, `docs/segunda`, `docs/sexta`), CI com o serviço de reservas, `versionName` 2.1.0 e `versionCode` 6 (CM-031).
+
+#### Observações técnicas
+- Mudanças relacionadas: CM-026 a CM-031.
+- Junção feita por mesclagem de 3 vias (base: app da quinta 2.0; lados: segunda 2.0.1 e sexta). 44 trechos em conflito resolvidos mantendo as duas contribuições — ex.: na tela de reserva ficaram juntos o "girar a tela não apaga a escolha" (segunda, CM-024) e a reserva pelo servidor (sexta, CM-027).
+- Testes: 36 do app + 8 da API do catálogo (FastAPI) + 38 do serviço de reservas (Node) = **82 testes**, todos passando; lint sem erros.
+- Para reservar, o serviço de reservas precisa estar rodando no PC (`backend-sd`, `npm run cluster`) e o celular alcançando a porta 3000 (cabo USB com `adb reverse tcp:3000 tcp:3000`, ou Wi-Fi com `servidorUrl` no `gradle.properties`).
 
 ---
 
@@ -117,7 +140,7 @@ Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: (fix/c
 
 ### [1.1.0] — 2026-11-23
 Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: #1 (aceito) + PR de release   Tag Git: v1.1.0
-**Estado:** em revisão — falta o teste de aceitação com um usuário final (docs/TESTE_DE_ACEITACAO.md). Só passa a *Lançada* depois dele.
+**Estado:** em revisão — falta o teste de aceitação com um usuário final (docs/segunda/TESTE_DE_ACEITACAO.md). Só passa a *Lançada* depois dele.
 
 #### Added (Adicionado)
 - **API do Rota do Sabor** (Python, FastAPI) em `backend/`: lista de restaurantes (com filtro por categoria), opções de reserva, criar, listar e cancelar reservas.
