@@ -13,6 +13,7 @@ Projeto único das 3 disciplinas: entra o trabalho de Sistemas Distribuídos (se
 - Serviço de reservas (`backend-sd/`): balanceador + 3 cópias da API, token do Firebase conferido, reserva duplicada recusada (409), chave do app e limite de pedidos (CM-026).
 - Reservas e cancelamentos pelo servidor, com o token do login Google (CM-027).
 - Regras do Firestore no projeto e guia de segurança do Firebase (CM-030).
+- Relatórios em PDF de cada disciplina em `docs/quinta`, `docs/segunda` e `docs/sexta`, gerados por `docs/fonte_relatorios` (CM-031).
 
 ### Changed
 - Sem conexão com o servidor de reservas, a reserva não é feita (CM-027).
