@@ -51,7 +51,7 @@ _Espaço para registrar o que está sendo feito antes de virar versão. Ao lanç
 ---
 
 ### [2.1.0] — 2026-11-27
-Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: (feature/ecossistema-2.1.0)   Tag Git: v2.1.0
+Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: #6 (feature/ecossistema-2.1.0)   Tag Git: v2.1.0
 **Estado:** em revisão — falta o teste de aceitação com um usuário final.
 
 #### Added (Adicionado)
