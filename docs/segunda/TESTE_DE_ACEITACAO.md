@@ -41,6 +41,22 @@ Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mud
 | 18 | **(2.0.0, Google)** Sair, tocar no **G** e escolher a própria conta Google | Entra com o **nome, e-mail e foto** da conta Google no Perfil, com o aviso "Conta Google · dados salvos no aparelho e na nuvem" | ☐ | ☐ | |
 | 19 | **(2.0.0, nuvem)** Logado com Google, favoritar um restaurante, **Sair** e entrar de novo com o Google | O favorito volta (veio do Firestore) | ☐ | ☐ | |
 
+## Teste da versão 2.0.1 sem internet (26/11/2026, manhã)
+
+Galaxy A25 pelo cabo USB, com o celular **sem internet** (Wi-Fi ligado mas sem rede, sem dados móveis) — o caso mais exigente. Registro de erros do Android acompanhado: **nenhum travamento**.
+
+| O que foi testado | Resultado |
+|---|---|
+| Login vazio, e-mail sem "@" e senha com 2 caracteres | OK — botão "Entrar" desativado e aviso "Informe um e-mail válido e uma senha com 4 ou mais caracteres." |
+| Cadastro com senhas diferentes / iguais | OK — "As senhas não coincidem." / entra na Home |
+| Home sem internet | OK — "Sem conexão: mostrando a última lista salva", com a lista completa |
+| Perfil: salvar telefone e endereço, fechar e abrir o app | OK — dados mantidos (SQLite) e o app abre direto na Home (sessão) |
+| Reserva e favorito sem internet, fechar e abrir o app | OK — continuam salvos |
+| Cancelar reserva; Sair; Voltar; reabrir | OK — a reserva some; o Voltar fecha o app; reabre no login |
+| Entrar de novo com o mesmo e-mail | Perfil e favoritos vazios — **comportamento esperado**: "Sair" apaga os dados do aparelho; só a conta Google traz de volta da nuvem (anotado nas limitações do README) |
+| Aba Mapa sem internet | OK — mapa e pinos aparecem (imagens já salvas), sem travar |
+| Botão Google | A janela "Escolha uma conta" abriu; ela foi fechada sem escolher conta e o app voltou ao login sem erro (fechar a janela conta como "cancelar") |
+
 ## Teste completo no aparelho — versão 2.0.0 → 2.0.1 (26/11/2026, madrugada)
 
 Feito pelo cabo USB no Galaxy A25 (Android 16), com o app logado na conta Google do aluno (sem alterar os dados dele: o favorito de teste foi desmarcado e nenhuma reserva foi confirmada). O registro de erros do Android (logcat) foi acompanhado o tempo todo: **nenhum travamento**.

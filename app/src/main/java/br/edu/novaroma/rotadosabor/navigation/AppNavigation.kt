@@ -48,7 +48,10 @@ fun AppNavigation(
 
     // Sessão salva → abre direto na Home; sem sessão → Login
     val inicio = if (authVm.sessaoAtiva) "home" else "login"
-    LaunchedEffect(Unit) { authVm.uidSessaoGoogle?.let { appVm.retomarNuvem(it) } }
+    LaunchedEffect(Unit) {
+        authVm.uidSessaoGoogle?.let { appVm.retomarNuvem(it) }
+        if (authVm.sessaoAtiva) appVm.sincronizarReservas() // SEXTA: reservas da conta no servidor
+    }
 
     // Rota atual → decide se a barra inferior aparece
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -151,7 +154,8 @@ fun AppNavigation(
                             popUpTo("home")
                             launchSingleTop = true
                         }
-                    }
+                    },
+                    reservar = { dia, horario, mesa -> appVm.reservar(appVm.restaurante(id)!!, dia, horario, mesa) }
                 )
             }
 
@@ -169,7 +173,8 @@ fun AppNavigation(
                 ProfileScreen(
                     appState = appState,
                     sincronizandoNuvem = appVm.sincronizandoNuvem,
-                    onSair = { sair(authVm, appVm, navController) }
+                    onSair = { sair(authVm, appVm, navController) },
+                    cancelar = appVm::cancelarReserva
                 )
             }
         }

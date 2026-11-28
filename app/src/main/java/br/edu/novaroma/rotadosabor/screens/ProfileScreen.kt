@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,11 +38,20 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import br.edu.novaroma.rotadosabor.state.AppState
+import kotlinx.coroutines.launch
 
 // PERFIL — dados da pessoa, minhas reservas e sair
 // ← aba "Perfil" da barra inferior | lê/grava em AppState (→ SQLite e, com Google, Firebase) | "Sair" → Login
 @Composable
-fun ProfileScreen(appState: AppState, onSair: () -> Unit, sincronizandoNuvem: Boolean = false) {
+fun ProfileScreen(
+    appState: AppState,
+    onSair: () -> Unit,
+    sincronizandoNuvem: Boolean = false,
+    // SEXTA: cancelar libera a mesa no servidor; false = sem conexão (a reserva continua valendo)
+    cancelar: suspend (Int) -> Boolean = { appState.cancelarReserva(it); true }
+) {
+    val escopo = rememberCoroutineScope()
+    var avisoCancelar by remember { mutableStateOf<String?>(null) }
     var nome by remember { mutableStateOf(appState.nomeUsuario) }
     var telefone by remember { mutableStateOf(appState.telefoneUsuario) }
     var endereco by remember { mutableStateOf(appState.enderecoUsuario) }
@@ -148,6 +158,15 @@ fun ProfileScreen(appState: AppState, onSair: () -> Unit, sincronizandoNuvem: Bo
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(8.dp))
+        avisoCancelar?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+        }
         if (appState.reservas.isEmpty()) {
             Text(
                 "Você ainda não tem reservas. Abra um restaurante e toque em \"Reservar mesa\".",
@@ -185,7 +204,14 @@ fun ProfileScreen(appState: AppState, onSair: () -> Unit, sincronizandoNuvem: Bo
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            TextButton(onClick = { appState.cancelarReserva(reserva.id) }) {
+                            TextButton(onClick = {
+                                avisoCancelar = null
+                                escopo.launch {
+                                    if (!cancelar(reserva.id)) {
+                                        avisoCancelar = "Sem conexão com o servidor: a reserva não foi cancelada. Tente de novo."
+                                    }
+                                }
+                            }) {
                                 Text("Cancelar", color = MaterialTheme.colorScheme.secondary)
                             }
                         }

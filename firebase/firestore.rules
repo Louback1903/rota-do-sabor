@@ -1,0 +1,57 @@
+// REGRAS DE SEGURANÇA DO FIRESTORE — Rota do Sabor (versão da sexta, mais forte que a da quinta)
+// Onde publicar: console do Firebase → Firestore Database → aba "Regras" → colar → Publicar.
+// Passo a passo: docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md
+//
+// O que mudou em relação à quinta:
+// - quinta: cada pessoa só lê/grava usuarios/{seu uid}            (quem pode)
+// - sexta:  continua assim E os dados gravados são conferidos      (o que pode)
+//           ex.: reserva com 1 a 12 pessoas, horário da lista, só campos conhecidos, textos com tamanho limite.
+// Qualquer outro caminho do banco fica fechado (o Firestore nega tudo o que não foi liberado aqui).
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Só a própria pessoa, logada com Google (o token do Firebase chega aqui como request.auth)
+    function dono(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function textoOpcional(d, campo, max) {
+      return !(campo in d) || d[campo] == null || (d[campo] is string && d[campo].size() <= max);
+    }
+
+    // Perfil + favoritos (NuvemRepository.salvarPerfil / salvarFavoritos)
+    function perfilValido(d) {
+      return d.keys().hasOnly(['nome', 'email', 'telefone', 'endereco', 'foto', 'atualizadoEm', 'favoritos'])
+        && textoOpcional(d, 'nome', 100)
+        && textoOpcional(d, 'email', 200)
+        && textoOpcional(d, 'telefone', 30)
+        && textoOpcional(d, 'endereco', 200)
+        && textoOpcional(d, 'foto', 2000)
+        && (!('atualizadoEm' in d) || d.atualizadoEm is int)
+        && (!('favoritos' in d) || (d.favoritos is list && d.favoritos.size() <= 50));
+    }
+
+    // Reserva (NuvemRepository.salvarReserva): o id do documento tem que ser o id da reserva
+    function reservaValida(d, reservaId) {
+      return d.keys().hasOnly(['id', 'restauranteId', 'restauranteNome', 'dia', 'horario', 'mesa', 'pessoas'])
+        && d.id is int && string(d.id) == reservaId
+        && d.restauranteId is string && d.restauranteId.size() > 0 && d.restauranteId.size() <= 50
+        && d.restauranteNome is string && d.restauranteNome.size() <= 100
+        && d.dia is string && d.dia.size() <= 30
+        && d.horario in ['12:00', '13:00', '19:00', '20:00', '21:00']
+        && d.mesa is string && d.mesa.size() <= 60
+        && d.pessoas is int && d.pessoas >= 1 && d.pessoas <= 12;
+    }
+
+    match /usuarios/{uid} {
+      allow read, delete: if dono(uid);
+      allow create, update: if dono(uid) && perfilValido(request.resource.data);
+
+      match /reservas/{reservaId} {
+        allow read, delete: if dono(uid);
+        allow create, update: if dono(uid) && reservaValida(request.resource.data, reservaId);
+      }
+    }
+  }
+}

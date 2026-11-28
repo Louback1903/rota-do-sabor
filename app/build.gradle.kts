@@ -11,6 +11,15 @@ if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
 }
 
+// SISTEMAS DISTRIBUÍDOS — chave de API do serviço de reservas (backend-sd/.chave, criada pelo próprio servidor e fora do Git).
+// Vai para o app como BuildConfig.API_KEY, sem aparecer no código-fonte. Vazia = o servidor recusa (401).
+val chaveDaApi: String = rootProject.file("backend-sd/.chave")
+    .takeIf { it.exists() }?.readText()?.trim().orEmpty()
+
+// Endereço do balanceador de reservas visto pelo aparelho. Padrão 127.0.0.1:3000 + "adb reverse tcp:3000 tcp:3000"
+// (funciona no celular pelo cabo USB e no emulador). Pelo Wi-Fi: servidorUrl=http://IP-DO-PC:3000 no gradle.properties
+val servidorUrl: String = (findProperty("servidorUrl") as String?) ?: "http://127.0.0.1:3000"
+
 android {
     namespace = "br.edu.novaroma.rotadosabor"
     compileSdk {
@@ -23,8 +32,11 @@ android {
         applicationId = "br.edu.novaroma.rotadosabor"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "2.0.1"
+        versionCode = 6
+        versionName = "2.1.0"
+
+        buildConfigField("String", "API_KEY", "\"$chaveDaApi\"")
+        buildConfigField("String", "SERVIDOR_URL", "\"$servidorUrl\"")
 
     }
 
@@ -60,6 +72,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

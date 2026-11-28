@@ -2,9 +2,26 @@
 
 Todas as mudanças importantes do Rota do Sabor ficam neste arquivo.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento [SemVer](https://semver.org/lang/pt-BR/).
-Detalhes e responsáveis: [docs/CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES.md) e [docs/CONTROLE_DE_MUDANCAS.md](docs/CONTROLE_DE_MUDANCAS.md).
+Detalhes e responsáveis: [docs/segunda/CONTROLE_DE_VERSOES.md](docs/segunda/CONTROLE_DE_VERSOES.md) e [docs/segunda/CONTROLE_DE_MUDANCAS.md](docs/segunda/CONTROLE_DE_MUDANCAS.md).
 
 ## [Não lançado]
+
+## [2.1.0] — 2026-11-27
+Projeto único das 3 disciplinas: entra o trabalho de Sistemas Distribuídos (sexta). Aguarda o teste de aceitação.
+
+### Added
+- Serviço de reservas (`backend-sd/`): balanceador + 3 cópias da API, token do Firebase conferido, reserva duplicada recusada (409), chave do app e limite de pedidos (CM-026).
+- Reservas e cancelamentos pelo servidor, com o token do login Google (CM-027).
+- Regras do Firestore no projeto e guia de segurança do Firebase (CM-030).
+- Relatórios em PDF de cada disciplina em `docs/quinta`, `docs/segunda` e `docs/sexta`, gerados por `docs/fonte_relatorios` (CM-031).
+
+### Changed
+- Sem conexão com o servidor de reservas, a reserva não é feita (CM-027).
+- Lista de restaurantes com retry e espera crescente (CM-028); textos novos na reserva e no Perfil (CM-029).
+- Documentos por disciplina, CI com o serviço de reservas, `versionName` 2.1.0 e `versionCode` 6 (CM-031).
+
+### Fixed
+- "Minhas reservas" espelha o servidor; reserva antiga do aparelho não se mistura com uma do servidor de mesmo número (CM-032).
 
 ## [2.0.1] — 2026-11-26
 Correções achadas no teste completo no celular. Aguarda o teste de aceitação.

@@ -1,41 +1,79 @@
 # Rota do Sabor
 
-App Android (Kotlin + Jetpack Compose) — guia de restaurantes do Recife, com favoritos, reserva de mesa, perfil e "Como chegar".
-Projeto N2 da disciplina de Configuração e Manutenção de SW (Thiago Louback).
+App Android (Kotlin + Jetpack Compose): um guia de restaurantes do Recife. Tem favoritos, reserva de mesa, perfil, mapa e "Como chegar".
+**Projeto único da N2 de 3 disciplinas** da Faculdade Nova Roma (Thiago Louback):
 
-## Situação atual
-| Item | Onde |
-|---|---|
-| Versão atual | **2.0.1** — histórico em [CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES.md) |
-| API publicada (Render) | https://rota-do-sabor-api.onrender.com — saúde em `/saude`, documentação interativa em `/docs` |
-| Código da API | [`backend/`](backend/) (FastAPI + PostgreSQL no Render; SQLite nos testes) |
-| Login e nuvem | Firebase: login com Google (FirebaseAuth) e Firestore |
-| Integração contínua | GitHub Actions: testes, lint e build do app + testes da API a cada Pull Request |
+| Disciplina | O que ela pede | O que ela pôs no projeto | Documentos |
+|---|---|---|---|
+| **Programação e Dispositivos Móveis** (quinta) | Road Map: Google Auth, sessão, APIs, SQLite, Firebase, mapas | O app Android inteiro | [docs/quinta](docs/quinta/) |
+| **Configuração e Manutenção de SW** (segunda) | Git, deploy, controle de versões e de mudanças, manual x automação | Git/GitHub, CI, API do catálogo publicada no Render, documentos | [docs/segunda](docs/segunda/) |
+| **Sistemas Distribuídos** (sexta) | 2 conceitos de SD no projeto mobile | Serviço de reservas com balanceador, segurança do Firebase, concorrência e tolerância a falhas | [docs/sexta](docs/sexta/) |
 
-Desde a 2.0.0 a base do app é a versão feita na disciplina de Programação e Dispositivos Móveis (quinta-feira), integrada aqui por Pull Request. O app lê a **lista de restaurantes da API do Render** (com cópia salva no aparelho para usar sem internet), guarda favoritos, reservas e perfil no **SQLite** do aparelho e, com login Google, também no **Firestore**. Tem aba **Mapa** e mantém a sessão ao reabrir.
+## O ecossistema
+
+```
+                         ┌──────────────── Firebase (Google) ───────────────┐
+                         │  Authentication (login Google) · Cloud Firestore  │
+                         └──────▲──────────────────────────────▲────────────┘
+                                │ token do login                │ chaves públicas
+                                │ + dados da pessoa             │ (confere o token)
+┌──────────────────────┐        │                               │
+│   App Android        │────────┘                               │
+│   (quinta)           │── GET /restaurantes ──► API do catálogo (segunda)
+│   SQLite no aparelho │                         FastAPI + PostgreSQL · Render
+│   Mapa (osmdroid)    │
+│                      │── POST /reservas ─────► Balanceador :3000 (sexta)
+└──────────────────────┘   (token + X-API-Key)    ├─► api-1 ┐
+                                                  ├─► api-2 ├─► banco único (transação → 409)
+                                                  └─► api-3 ┘
+```
+
+| Peça | Pasta | Onde roda |
+|---|---|---|
+| App Android | [`app/`](app/) | Celular (APK de debug ou release) |
+| API do catálogo (restaurantes) | [`backend/`](backend/) | **Render**: https://rota-do-sabor-api.onrender.com (saúde em `/saude`, documentação em `/docs`) |
+| Serviço de reservas (SD) | [`backend-sd/`](backend-sd/) | PC do aluno: balanceador na porta 3000 + 3 cópias (`npm run cluster`) |
+| Login e nuvem | [`firebase/`](firebase/) (regras) | Firebase, projeto `rota-do-sabor-f38e4` |
+| Integração contínua | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | GitHub Actions: testes, lint e build do app + testes das 2 APIs |
+
+Versão atual: **2.1.0**. O histórico está em [CONTROLE_DE_VERSOES.md](docs/segunda/CONTROLE_DE_VERSOES.md).
 
 ## Limitações conhecidas
-- **Login:** só o **Google** é real. O login por e-mail é validado no aparelho, e **Facebook e Apple** continuam em demonstração (conta de exemplo).
-- **Firebase fora do Git:** o arquivo `app/google-services.json` fica só no computador do aluno. Sem ele (por exemplo, no CI) o app compila e o botão Google entra em modo demonstração. No APK de release, o Google só funciona com a SHA-1 da chave de release cadastrada no Firebase ([DEPLOY.md](docs/DEPLOY.md)).
-- **Reservas:** ficam no aparelho e, com Google, na nuvem da pessoa; ainda não avisam o restaurante. A API do Render mantém rotas de reserva (da 1.1.0), sem autenticação, que o app 2.0.0 não usa mais.
-- **Plano gratuito do Render:** a API "dorme" sem uso (a primeira resposta pode levar ~1 min) e o banco gratuito expira depois de algumas semanas.
-- **Só Android:** não há versão para iPhone (iOS).
+- **Login:** só o **Google** é real. O login por e-mail é validado no aparelho. **Facebook e Apple** continuam em demonstração.
+- **Reservas precisam do serviço de reservas ligado.** Sem ele, o app avisa e não reserva. Assim nunca confirma uma mesa que já foi de outra pessoa.
+- **Sair apaga os dados do aparelho.** Com a conta Google, tudo volta da nuvem e do servidor ao entrar de novo.
+- **Arquivos fora do Git:**
+  - `app/google-services.json`: sem ele (por exemplo, no CI), o botão Google entra em modo demonstração.
+  - A chave de assinatura do APK.
+  - `backend-sd/.chave`: a chave do app que o servidor de reservas cria sozinho.
+- **Plano gratuito do Render:** a API "dorme" sem uso. A primeira resposta pode levar cerca de 1 minuto, e o app tenta 3 vezes antes de usar a lista salva.
+- **Só Android.**
 
 ## Como rodar
 ```bash
-./gradlew testDebugUnitTest assembleDebug     # testes + APK de debug
-cd backend && pip install -r requirements-dev.txt && pytest -q   # testes da API
+./gradlew testDebugUnitTest assembleDebug          # testes + APK de debug do app
+cd backend && pip install -r requirements-dev.txt && pytest -q   # API do catálogo
+cd backend-sd && npm ci && npm test                # serviço de reservas
+cd backend-sd && npm run cluster                   # sobe balanceador + 3 cópias
+adb reverse tcp:3000 tcp:3000                      # celular no cabo USB alcança o PC
 ```
-O APK de debug fica em `app/build/outputs/apk/debug/`. Os dois tipos de APK usam a API do Render. O APK de **release** (assinado) é gerado conforme [DEPLOY.md](docs/DEPLOY.md).
+Pelo Wi-Fi, ponha `servidorUrl=http://IP-DO-PC:3000` no `gradle.properties` e gere o APK de novo. O APK de **release** (assinado) é gerado conforme [DEPLOY.md](docs/segunda/DEPLOY.md).
 
 ## Fluxo de trabalho no Git
-- `main`: sempre estável; cada versão recebe uma tag (`v1.0.0`, `v1.1.0`, `v1.1.1`, `v2.0.0`, `v2.0.1`...), regra SemVer.
-- Mudanças em branches `feature/*`, `fix/*`, `release/*`, `docs/*` ou `chore/*`, integradas por **Pull Request** (modelo em `.github/pull_request_template.md`).
-- Commits em português, 1 assunto por commit, citando o ID da mudança (ex.: `CM-010`).
+- `main` está sempre estável. Cada versão recebe uma tag (`v1.0.0` … `v2.0.1`, `v2.1.0`), pela regra SemVer.
+- As mudanças são feitas em branches `feature/*`, `fix/*`, `release/*`, `docs/*` ou `chore/*` e entram por **Pull Request**. O modelo está em `.github/pull_request_template.md`.
+- Commits em português, um assunto por commit, citando o ID da mudança (ex.: `CM-026`).
 
 ## Documentos (`docs/`)
-- [CONTROLE_DE_VERSOES.md](docs/CONTROLE_DE_VERSOES.md) — versão + alterações de cada uma
-- [CONTROLE_DE_MUDANCAS.md](docs/CONTROLE_DE_MUDANCAS.md) — Interface, Back-end, Correção de bug, Funcionalidade (e quem faz o quê: manual x automação)
-- [TESTE_DE_ACEITACAO.md](docs/TESTE_DE_ACEITACAO.md) — roteiro para o usuário final aprovar + resultado do teste no aparelho
-- [DEPLOY.md](docs/DEPLOY.md) — deploy da API no Render e do APK assinado
-- [CHANGELOG.md](CHANGELOG.md) — resumo por versão
+- **Quinta:**
+  - [N2_PROGRAMACAO_DISPOSITIVOS_MOVEIS.md](docs/quinta/N2_PROGRAMACAO_DISPOSITIVOS_MOVEIS.md): itens do Road Map e onde estão no código.
+- **Segunda:**
+  - [CONTROLE_DE_VERSOES.md](docs/segunda/CONTROLE_DE_VERSOES.md)
+  - [CONTROLE_DE_MUDANCAS.md](docs/segunda/CONTROLE_DE_MUDANCAS.md)
+  - [TESTE_DE_ACEITACAO.md](docs/segunda/TESTE_DE_ACEITACAO.md)
+  - [DEPLOY.md](docs/segunda/DEPLOY.md)
+- **Sexta:**
+  - [CONCEITOS_SD.md](docs/sexta/CONCEITOS_SD.md)
+  - [RELATORIO_IMPLEMENTACAO.md](docs/sexta/RELATORIO_IMPLEMENTACAO.md)
+  - [PASSO_A_PASSO_FIREBASE_SEXTA.md](docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md)
+- [CHANGELOG.md](CHANGELOG.md): resumo por versão.

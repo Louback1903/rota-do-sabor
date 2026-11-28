@@ -10,7 +10,7 @@ Registro de toda mudança feita no app, classificada nos tipos pedidos pelo prof
 | **Adição de funcionalidade** | recurso novo para o usuário |
 | _Configuração_ | _(complemento nosso)_ versão, build, CI — não muda o que o usuário vê; registrado para não ficar sem rastro |
 
-Cada mudança tem um ID (`CM-001`, `CM-002`...) que aparece no [CONTROLE_DE_VERSOES.md](CONTROLE_DE_VERSOES.md), no [CHANGELOG.md](../CHANGELOG.md) e na mensagem do commit / Pull Request.
+Cada mudança tem um ID (`CM-001`, `CM-002`...) que aparece no [CONTROLE_DE_VERSOES.md](CONTROLE_DE_VERSOES.md), no [CHANGELOG.md](../../CHANGELOG.md) e na mensagem do commit / Pull Request.
 
 ## 1. Como uma mudança é feita (Manual x Automação)
 
@@ -67,6 +67,13 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | CM-023 | 2026-11-26 | Correção de bug (Interface) | **Tema claro:** o relógio e os ícones da barra de status ficavam claros sobre o fundo creme e quase sumiam. Agora ficam escuros no tema claro e claros no escuro. Já existia no app aprovado | `ui/theme/Theme.kt` | 2.0.1 | Em revisão |
 | CM-024 | 2026-11-26 | Correção de bug | **Girar o celular** apagava o que a pessoa tinha digitado ou escolhido (texto da busca, categoria, e-mail no login e no cadastro, dia/horário/mesa da reserva, menu "Como chegar"). Agora isso é mantido. As senhas continuam **sem** ser guardadas, de propósito. Já existia no app aprovado | `screens/SearchScreen.kt`, `HomeScreen.kt`, `LoginScreen.kt`, `RegisterScreen.kt`, `ReservationScreen.kt`, `DetailsScreen.kt`, `model/Reserva.kt` | 2.0.1 | Em revisão |
 | CM-025 | 2026-11-26 | Configuração | `versionName` 2.0.1 e `versionCode` 5 | `app/build.gradle.kts` | 2.0.1 | Em revisão |
+| CM-026 | 2026-11-27 | Back-end (API) | **Serviço de reservas (Sistemas Distribuídos)** em `backend-sd/` (Node.js + Express): **balanceador** na porta 3000 distribui entre **3 cópias da API** (rodízio, verificação de saúde e troca automática quando uma cópia cai); banco único com **transação** (reserva duplicada → **409**); confere o **token do Firebase** em cada reserva (falso ou vencido → **401**); **chave do app** (`X-API-Key`) e **limite de pedidos** (429). 38 testes automáticos. Veio do projeto da sexta | `backend-sd/src/*.js`, `backend-sd/test/*.js` | 2.1.0 | Em revisão |
+| CM-027 | 2026-11-27 | Adição de funcionalidade + Back-end | **Reservas pelo servidor:** o app reserva e cancela pelo serviço de reservas, mandando o token do login Google; ao entrar, traz as reservas da conta que estão no servidor. Quem decide se a mesa está livre é o servidor. **Mudança de comportamento:** sem conexão com o servidor a reserva **não** é feita (antes ficava só no aparelho), para nunca confirmar mesa que já foi de outra pessoa. A reserva confirmada continua sendo gravada no SQLite e, com Google, no Firestore | `data/ReservaRepository.kt`, `data/ReservasApi.kt`, `data/Resiliencia.kt` (novos), `data/Firebase.kt` (`tokenDoFirebase`), `viewmodel/AppViewModel.kt`, `state/AppState.kt`, `navigation/AppNavigation.kt`, `model/Reserva.kt` | 2.1.0 | Em revisão |
+| CM-028 | 2026-11-27 | Back-end (API) | **Tolerância a falhas na lista de restaurantes:** continua vindo da API do Render (CM-010), agora com até 3 tentativas e espera crescente (2 s, 4 s) antes de usar a última lista salva | `data/RestauranteRepository.kt` | 2.1.0 | Em revisão |
+| CM-029 | 2026-11-27 | Interface (texto) | Textos da reserva pelo servidor: botão "Reservando...", aviso "A mesa é conferida no servidor na hora de confirmar", mensagens de mesa ocupada (409) e de sem conexão; no Perfil, aviso quando o cancelamento não chega ao servidor | `screens/ReservationScreen.kt`, `screens/ProfileScreen.kt` | 2.1.0 | Em revisão |
+| CM-030 | 2026-11-27 | Configuração (segurança) | **Chaves e segurança do Firebase:** regras do Firestore mais fortes em `firebase/firestore.rules` (cada pessoa só mexe nos próprios dados e os campos são conferidos); guia para publicar as regras e restringir a chave de API ao app; endereço do balanceador e chave do app entram por `BuildConfig` (a chave fica fora do Git); HTTP sem criptografia liberado **só** no build de debug, para o servidor local | `firebase/firestore.rules`, `docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md`, `app/build.gradle.kts`, `app/src/debug/AndroidManifest.xml` | 2.1.0 | Em revisão |
+| CM-031 | 2026-11-27 | Configuração | **Projeto único para as 3 disciplinas** (quinta: Programação e Dispositivos Móveis; segunda: Configuração e Manutenção de SW; sexta: Sistemas Distribuídos): documentos separados em `docs/quinta`, `docs/segunda` e `docs/sexta`; CI ganha o job do serviço de reservas; `.gitignore` cobre `backend-sd/`; `versionName` 2.1.0 e `versionCode` 6 | `docs/`, `.github/workflows/ci.yml`, `.gitignore`, `app/build.gradle.kts`, `README.md` | 2.1.0 | Em revisão |
+| CM-032 | 2026-11-27 | Correção de bug | Achado no teste no celular: uma reserva antiga, feita na 2.0 só no aparelho, podia ter o **mesmo número** de uma reserva nova do servidor. A nova apagava a antiga, e cancelar a antiga podia cancelar a outra no servidor. Agora "Minhas reservas" **espelha o servidor** (sai o que ele não tem, como uma reserva cancelada em outro aparelho) e o cancelamento confere no servidor antes de apagar | `state/AppState.kt` (`espelharServidor`), `model/Reserva.kt` (`mesmaQue`), `viewmodel/AppViewModel.kt`, teste novo em `SistemasDistribuidosTest.kt` | 2.1.0 | Em revisão |
 
 ## 3. Resumo por tipo (versão 1.0.0)
 
@@ -116,6 +123,16 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | Correção de bug | 3 | CM-022 (busca), CM-023 (tema claro), CM-024 (girar a tela) |
 | Adição de funcionalidade | 0 | — |
 | Configuração | 1 | CM-025 |
+
+## 3.5 Resumo por tipo (versão 2.1.0)
+
+| Tipo | Quantidade | IDs |
+|---|---|---|
+| Interface | 1 | CM-029 (textos da reserva pelo servidor) |
+| Back-end | 3 | CM-026 (serviço de reservas), CM-027 (reservas pelo servidor), CM-028 (retry da lista) |
+| Correção de bug | 1 | CM-032 (número repetido entre reserva antiga e do servidor) |
+| Adição de funcionalidade | 1 (mista) | CM-027 |
+| Configuração | 2 | CM-030 (segurança do Firebase), CM-031 (projeto único) |
 
 ## 4. Mudanças planejadas (ideias, ainda não aprovadas)
 

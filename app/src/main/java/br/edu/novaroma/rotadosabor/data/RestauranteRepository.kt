@@ -16,7 +16,8 @@ enum class OrigemDados { API, CACHE, LOCAL }
 data class ResultadoRestaurantes(val lista: List<Restaurante>, val origem: OrigemDados)
 
 // RESTAURANTES (API REST) — busca a lista no servidor; sem internet usa o cache do SQLite e, por último, a lista fixa
-// ← usado pelo AppViewModel | servidor: GET {baseUrl}/restaurantes (API do Rota do Sabor publicada no Render)
+// ← usado pelo AppViewModel | servidor: GET {baseUrl}/restaurantes — API do catálogo (segunda), publicada no Render
+// Tolerância a falhas (sexta): até 3 tentativas com espera crescente; sem resposta → cache SQLite → lista fixa
 class RestauranteRepository(
     private val banco: BancoLocal?,
     private val baseUrl: String = URL_PADRAO
@@ -34,13 +35,17 @@ class RestauranteRepository(
         ResultadoRestaurantes(DadosRestaurantes.lista, OrigemDados.LOCAL)
     }
 
-    // 2 tentativas: o servidor gratuito do Render "dorme" e demora para acordar na 1ª chamada
+    // 3 tentativas com espera crescente (2 s, 4 s): o Render gratuito "dorme" e demora para acordar
     private suspend fun tentarApi(): String? {
+        var espera = 2_000L
         repeat(TENTATIVAS) { tentativa ->
             try {
                 return requisitar("$baseUrl/restaurantes")
             } catch (_: Exception) {
-                if (tentativa < TENTATIVAS - 1) delay(2_000)
+                if (tentativa < TENTATIVAS - 1) {
+                    delay(espera)
+                    espera *= 2
+                }
             }
         }
         return null
@@ -63,7 +68,7 @@ class RestauranteRepository(
     companion object {
         const val URL_PADRAO = "https://rota-do-sabor-api.onrender.com"
         private const val CHAVE_CACHE = "restaurantes"
-        private const val TENTATIVAS = 2
+        private const val TENTATIVAS = 3
 
         // JSON da API → lista do app; mantém a ordem e as coordenadas da lista local (a API não tem coordenadas)
         // null = JSON inválido ou vazio
