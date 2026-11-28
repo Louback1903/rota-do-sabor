@@ -107,9 +107,9 @@ h.append(tabela([
      "Mapa", "CM-014 a CM-021", link(f"{REPO}/pull/4", "#4")],
     [link(f"{REPO}/tree/v2.0.1", "v2.0.1"), "26/11", "Busca sem acento, ícones no tema claro, girar a tela",
      "CM-022 a CM-025", link(f"{REPO}/pull/5", "#5")],
-    ["v2.1.0", "27/11", "<b>Projeto único das 3 disciplinas</b>: serviço de reservas da sexta, segurança do "
+    [link(f"{REPO}/tree/v2.1.0", "v2.1.0"), "27/11", "<b>Projeto único das 3 disciplinas</b>: serviço de reservas da sexta, segurança do "
      "Firebase, CI do serviço de reservas, documentos por disciplina", "CM-026 a CM-032",
-     "branch <font face='Mono'>feature/ecossistema-2.1.0</font> (em revisão; a tag sai depois do merge)"],
+     link(f"{REPO}/pull/6", "#6") + " (teste de aceitação pendente)"],
 ], [2.8, 1.2, 6.6, 2.6, 3.8]))
 
 h.append(Paragraph("7. Controle de mudanças da versão 2.1.0", H1))
@@ -153,7 +153,7 @@ h.append(Paragraph("10. Links", H1))
 h.append(tabela([
     ["O quê", "Link"],
     ["Repositório", link(REPO)],
-    ["Pull Requests", link(f"{REPO}/pulls?q=is%3Apr")],
+    ["Pull Requests", link(f"{REPO}/pulls?q=is%3Apr") + " · versão 2.1.0: " + link(f"{REPO}/pull/6", "#6")],
     ["Execuções do CI", link(f"{REPO}/actions")],
     ["Tags das versões", link(f"{REPO}/tags")],
     ["API publicada (Render)", link(f"{API}/restaurantes") + " · " + link(f"{API}/docs", "/docs")],
