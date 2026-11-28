@@ -139,8 +139,8 @@ h.append(tabela([
     ["Chave do app (X-API-Key) comparada em tempo constante; fora do Git", gh(SD + "src/chave.js")],
 ], [11.0, 6.0]))
 h.append(Paragraph(
-    "As regras estão no repositório; publicá-las no console e restringir a chave de API são passos do aluno, "
-    "descritos no passo a passo.", NOTA))
+    "As regras foram publicadas no console em 28/11/2026 e testadas no celular: favorito e reserva gravados no "
+    "Firestore sem erro de permissão. Restringir a chave de API é opcional e está no passo a passo.", NOTA))
 
 h.append(Paragraph("7. Conceito 2 em detalhe — Balanceamento de Carga", H1))
 h += itens([

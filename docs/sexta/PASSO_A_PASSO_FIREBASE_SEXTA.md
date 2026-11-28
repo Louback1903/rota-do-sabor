@@ -12,6 +12,8 @@ Nada aqui cria conta nova. Faça você mesmo no navegador (o Claude não mexe na
   chave também precisa estar cadastrada, senão o login com Google falha nesse APK.
 
 ## 2. Regras de segurança do Firestore (publicar as novas)
+**Feito em 28/11/2026:** publicadas pelo aluno. Teste no celular (Galaxy A25, conta Google): favorito e reserva gravados no Firestore sem nenhum erro de permissão.
+
 1. Console do Firebase → **Firestore Database** → aba **Regras**.
 2. **Antes de apagar**, copie as regras atuais para um bloco de notas (para voltar atrás se precisar).
 3. Apague tudo, cole o conteúdo de [`firebase/firestore.rules`](../firebase/firestore.rules) e clique em **Publicar**.
