@@ -57,7 +57,7 @@ test('mesma mesa, dia e horário por outra pessoa devolve 409', () =>
     assert.equal((await post(base, reserva())).status, 201);
     const res = await post(base, reserva({ usuario: 'bia@exemplo.com' }));
     assert.equal(res.status, 409);
-    assert.match((await res.json()).erro, /já foi reservado/);
+    assert.match((await res.json()).erro, /já está reservada/);
   }));
 
 test('horário ou mesa diferente não conflita', () =>

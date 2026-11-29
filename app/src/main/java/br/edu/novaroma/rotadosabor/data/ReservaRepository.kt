@@ -39,7 +39,8 @@ class ReservaRepository(
         usuario: String,
         dia: OpcaoDia,
         horario: String,
-        mesa: OpcaoMesa
+        mesa: OpcaoMesa,
+        nome: String = ""
     ): ResultadoReservar {
         val pedido = PedidoReserva(
             restauranteId = restaurante.id,
@@ -48,7 +49,9 @@ class ReservaRepository(
             dia = dia.data,
             horario = horario,
             mesa = mesa.rotulo,
-            pessoas = mesa.lugares
+            pessoas = mesa.lugares,
+            mesaId = mesa.mesaId,
+            nome = nome
         )
         val chave = novaChave()
         return try {

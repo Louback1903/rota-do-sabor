@@ -33,7 +33,9 @@ data class PedidoReserva(
     val dia: String,
     val horario: String,
     val mesa: String,
-    val pessoas: Int
+    val pessoas: Int,
+    val mesaId: Int? = null, // mesa escolhida na planta do salão (2.2.0)
+    val nome: String = "" // nome de quem reserva → aparece no painel do restaurante
 )
 
 // Resposta do servidor ao pedido de reserva
@@ -75,6 +77,8 @@ class HttpReservasApi(
             .put("horario", pedido.horario)
             .put("mesa", pedido.mesa)
             .put("pessoas", pedido.pessoas)
+            .put("nome", pedido.nome)
+        pedido.mesaId?.let { json.put("mesaId", it) }
         val (status, corpo) = chamar("POST", "/reservas", json.toString(), chaveIdempotencia)
         return when (status) {
             200, 201 -> RespostaReserva.Criada(lerJson { JSONObject(corpo).paraReserva() })
@@ -90,44 +94,20 @@ class HttpReservasApi(
         if (status != 204 && status != 404) throw FalhaDeRede("DELETE /reservas respondeu $status")
     }
 
-    // Uma chamada HTTP. Erro de rede, timeout e 5xx viram FalhaDeRede.
+    // Uma chamada HTTP com chave, token do Google e chave de idempotência. 401 também vira FalhaDeRede.
     private fun chamar(
         metodo: String,
         caminho: String,
         corpo: String? = null,
         chaveIdempotencia: String? = null
     ): Pair<Int, String> {
-        val conexao = try {
-            URL(urlBase + caminho).openConnection() as HttpURLConnection
-        } catch (e: IOException) {
-            throw FalhaDeRede("Endereço do servidor inválido", e)
+        val cabecalhos = buildMap {
+            tokenFirebase()?.let { put("Authorization", "Bearer $it") }
+            if (chaveIdempotencia != null) put("Idempotency-Key", chaveIdempotencia)
         }
-        try {
-            conexao.requestMethod = metodo
-            conexao.connectTimeout = timeoutMs
-            conexao.readTimeout = timeoutMs
-            conexao.setRequestProperty("Accept", "application/json")
-            conexao.setRequestProperty(ConfigServidor.CABECALHO_CHAVE, ConfigServidor.API_KEY)
-            tokenFirebase()?.let { conexao.setRequestProperty("Authorization", "Bearer $it") }
-            if (chaveIdempotencia != null) conexao.setRequestProperty("Idempotency-Key", chaveIdempotencia)
-            if (corpo != null) {
-                conexao.doOutput = true
-                conexao.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-                conexao.outputStream.use { it.write(corpo.toByteArray(Charsets.UTF_8)) }
-            }
-            val status = conexao.responseCode
-            if (status == 401) throw FalhaDeRede("Chave de API ou login recusados pelo servidor (401)")
-            if (status == 429 || status >= 500) throw FalhaDeRede("Servidor respondeu $status")
-            val stream = if (status >= 400) conexao.errorStream else conexao.inputStream
-            val texto = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
-            return status to texto
-        } catch (e: FalhaDeRede) {
-            throw e
-        } catch (e: IOException) {
-            throw FalhaDeRede("Sem conexão com o servidor", e)
-        } finally {
-            conexao.disconnect()
-        }
+        val resposta = chamarServidor(urlBase, metodo, caminho, corpo, cabecalhos, timeoutMs)
+        if (resposta.first == 401) throw FalhaDeRede("Chave de API ou login recusados pelo servidor (401)")
+        return resposta
     }
 
     // JSON fora do formato esperado = contrato quebrado (Aula 4)
@@ -154,4 +134,45 @@ class HttpReservasApi(
         mesa = getString("mesa"),
         pessoas = getInt("pessoas")
     )
+}
+
+// Uma chamada HTTP ao serviço de reservas (usada também pela área do restaurante, SalaoApi.kt).
+// Sempre manda a chave de API. Erro de rede, timeout, 429 e 5xx viram FalhaDeRede; os outros status voltam para quem chamou.
+internal fun chamarServidor(
+    urlBase: String,
+    metodo: String,
+    caminho: String,
+    corpo: String? = null,
+    cabecalhos: Map<String, String> = emptyMap(),
+    timeoutMs: Int = 3000
+): Pair<Int, String> {
+    val conexao = try {
+        URL(urlBase + caminho).openConnection() as HttpURLConnection
+    } catch (e: IOException) {
+        throw FalhaDeRede("Endereço do servidor inválido", e)
+    }
+    try {
+        conexao.requestMethod = metodo
+        conexao.connectTimeout = timeoutMs
+        conexao.readTimeout = timeoutMs
+        conexao.setRequestProperty("Accept", "application/json")
+        conexao.setRequestProperty(ConfigServidor.CABECALHO_CHAVE, ConfigServidor.API_KEY)
+        cabecalhos.forEach { (nome, valor) -> conexao.setRequestProperty(nome, valor) }
+        if (corpo != null) {
+            conexao.doOutput = true
+            conexao.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            conexao.outputStream.use { it.write(corpo.toByteArray(Charsets.UTF_8)) }
+        }
+        val status = conexao.responseCode
+        if (status == 429 || status >= 500) throw FalhaDeRede("Servidor respondeu $status")
+        val stream = if (status >= 400) conexao.errorStream else conexao.inputStream
+        val texto = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
+        return status to texto
+    } catch (e: FalhaDeRede) {
+        throw e
+    } catch (e: IOException) {
+        throw FalhaDeRede("Sem conexão com o servidor", e)
+    } finally {
+        conexao.disconnect()
+    }
 }

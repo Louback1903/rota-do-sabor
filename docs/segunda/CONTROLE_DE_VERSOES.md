@@ -39,7 +39,7 @@ No app, `versionName` segue o mesmo número e `versionCode` aumenta de 1 em 1 a 
 | 2.0.0 | 2026-11-26 | Thiago Louback | Base trocada pela versão feita na disciplina de quinta: login com Google real (Firebase), sessão, SQLite, Firestore, aba Mapa e lista da API com cópia salva no aparelho. Visual aprovado mantido | Funcionalidade · Back-end · Interface · Configuração | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.0.1 | 2026-11-26 | Thiago Louback | Correções achadas no teste no celular: busca sem diferença de acento/espaço, ícones do topo legíveis no tema claro, e girar a tela não apaga mais o que foi digitado | Correção de bug · Interface | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
 | 2.1.0 | 2026-11-27 | Thiago Louback | **Projeto único das 3 disciplinas.** Entra o trabalho da sexta (Sistemas Distribuídos): serviço de reservas com balanceador e 3 cópias, token do Firebase conferido no servidor, reserva duplicada recusada (409) e regras do Firestore mais fortes. A lista de restaurantes continua na API do Render, agora com retry. Documentos separados por disciplina. Corrigido número repetido entre reserva antiga e do servidor | Back-end · Funcionalidade · Interface · Configuração · Correção de bug | Aluno (Pull Request); teste de aceitação pendente | Em revisão |
-| 2.1.0 | _(prevista)_ | Thiago Louback | _(próxima mudança, ex.: área do dono do restaurante — CM-011)_ | _(a definir)_ | _(a definir)_ | Planejada |
+| 2.2.0 | 2026-11-29 | Thiago Louback | **Área do restaurante.** O dono entra com e-mail e senha, vê quem reservou e quantas mesas, monta a planta do salão e marca mesas ocupadas com tempo de espera. O cliente escolhe a mesa na planta. Mensagem do 409 corrigida | Back-end · Funcionalidade · Interface | Aluno (Pull Request) | Em revisão |
 
 Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Request) → Aprovada → Lançada**.
 
@@ -47,6 +47,25 @@ Status possíveis: **Planejada → Em desenvolvimento → Em revisão (Pull Requ
 
 ### [Não lançado]
 _Espaço para registrar o que está sendo feito antes de virar versão. Ao lançar, esta seção vira o número da versão._
+
+---
+
+### [2.2.0] — 2026-11-29
+Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: feature/area-do-restaurante   Tag Git: v2.2.0 (depois do merge)
+**Estado:** em revisão.
+
+#### Added (Adicionado)
+- **Área do restaurante no servidor** (`backend-sd/src/salao.js`): login do dono, sessão no banco compartilhado, planta do salão, tempo de espera e cadastro de restaurantes selecionados (CM-034).
+- **Painel do restaurante no app** (reservas do dia e planta editável) e **reserva pela planta** para o cliente (CM-035).
+
+#### Changed (Alterado)
+- Mensagem da mesa já reservada (409) (CM-033); `versionName` 2.2.0 e `versionCode` 7 (CM-035).
+
+#### Observações técnicas
+- Mudanças relacionadas: CM-033 a CM-035 (CM-011 em parte).
+- Testes: 44 do app + 8 da API do catálogo + 47 do serviço de reservas = **99 testes**, todos passando.
+- Testado no Galaxy A25 em 29/11: reserva pela planta (201), login do restaurante (feito pela api-1, painel servido pela api-2 com a mesma sessão), arrastar/criar/remover mesa, marcar ocupada 30 min, cancelar pelo painel, sair; nenhum travamento.
+- Banco da 2.1.0 é atualizado sozinho ao ligar o servidor (colunas e tabelas novas; reservas antigas continuam).
 
 ---
 

@@ -36,7 +36,8 @@ App Android (Kotlin + Jetpack Compose): um guia de restaurantes do Recife. Tem f
 | Login e nuvem | [`firebase/`](firebase/) (regras) | Firebase, projeto `rota-do-sabor-f38e4` |
 | Integração contínua | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | GitHub Actions: testes, lint e build do app + testes das 2 APIs |
 
-Versão atual: **2.1.0**. O histórico está em [CONTROLE_DE_VERSOES.md](docs/segunda/CONTROLE_DE_VERSOES.md).
+Versão atual: **2.2.0** (área do restaurante: painel do dono e reserva pela planta do salão). O histórico está em [CONTROLE_DE_VERSOES.md](docs/segunda/CONTROLE_DE_VERSOES.md).
+Para testar como restaurante, use a conta de demonstração em [docs/RESTAURANTE_TESTE.md](docs/RESTAURANTE_TESTE.md).
 
 ## Limitações conhecidas
 - **Login:** só o **Google** é real. O login por e-mail é validado no aparelho. **Facebook e Apple** continuam em demonstração.

@@ -11,6 +11,9 @@ import br.edu.novaroma.rotadosabor.data.NuvemRepository
 import br.edu.novaroma.rotadosabor.data.OrigemDados
 import br.edu.novaroma.rotadosabor.data.ReservaRepository
 import br.edu.novaroma.rotadosabor.data.RestauranteRepository
+import br.edu.novaroma.rotadosabor.data.SalaoApi
+import br.edu.novaroma.rotadosabor.data.FalhaDeRede
+import br.edu.novaroma.rotadosabor.model.Mesa
 import br.edu.novaroma.rotadosabor.data.ResultadoReservar
 import br.edu.novaroma.rotadosabor.data.tokenDoFirebase
 import br.edu.novaroma.rotadosabor.model.OpcaoDia
@@ -45,6 +48,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     // Com login Google, cada pedido leva o token do Firebase, que o servidor confere.
     private val reservasRepo = ReservaRepository(HttpReservasApi(tokenFirebase = { tokenDoFirebase(app) }))
 
+    private val salao = SalaoApi()
+
     val appState = AppState(ArmazenamentoCombinado(banco, nuvem))
 
     private val _restaurantes = MutableStateFlow(EstadoRestaurantes())
@@ -75,10 +80,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     // ← "Confirmar reserva": o servidor decide (201 confirmada, 409 ocupada); sem servidor NÃO reserva
     suspend fun reservar(restaurante: Restaurante, dia: OpcaoDia, horario: String, mesa: OpcaoMesa): ResultadoReservar {
         val usuario = appState.emailUsuario
-        val resultado = withContext(Dispatchers.IO) { reservasRepo.reservar(restaurante, usuario, dia, horario, mesa) }
+        val resultado = withContext(Dispatchers.IO) { reservasRepo.reservar(restaurante, usuario, dia, horario, mesa, appState.nomeUsuario) }
         if (resultado is ResultadoReservar.Confirmada) appState.adicionarReserva(resultado.reserva)
         return resultado
     }
+
+    // ← tela de reserva: planta do salão com as mesas já reservadas no dia/horário (null = sem servidor)
+    suspend fun mesasDoSalao(restauranteId: String, dia: OpcaoDia, horario: String): List<Mesa>? =
+        withContext(Dispatchers.IO) {
+            try {
+                salao.mesas(restauranteId, dia.iso, horario)
+            } catch (e: FalhaDeRede) {
+                null
+            }
+        }
 
     // ← "Cancelar" no Perfil: libera a mesa no servidor; false = sem conexão (a reserva continua)
     suspend fun cancelarReserva(id: Int): Boolean {

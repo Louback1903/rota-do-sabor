@@ -73,6 +73,9 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | CM-029 | 2026-11-27 | Interface (texto) | Textos da reserva pelo servidor: botão "Reservando...", aviso "A mesa é conferida no servidor na hora de confirmar", mensagens de mesa ocupada (409) e de sem conexão; no Perfil, aviso quando o cancelamento não chega ao servidor | `screens/ReservationScreen.kt`, `screens/ProfileScreen.kt` | 2.1.0 | Em revisão |
 | CM-030 | 2026-11-27 | Configuração (segurança) | **Chaves e segurança do Firebase:** regras do Firestore mais fortes em `firebase/firestore.rules` (cada pessoa só mexe nos próprios dados e os campos são conferidos); guia para publicar as regras e restringir a chave de API ao app; endereço do balanceador e chave do app entram por `BuildConfig` (a chave fica fora do Git); HTTP sem criptografia liberado **só** no build de debug, para o servidor local | `firebase/firestore.rules`, `docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md`, `app/build.gradle.kts`, `app/src/debug/AndroidManifest.xml` | 2.1.0 | Em revisão |
 | CM-031 | 2026-11-27 | Configuração | **Projeto único para as 3 disciplinas** (quinta: Programação e Dispositivos Móveis; segunda: Configuração e Manutenção de SW; sexta: Sistemas Distribuídos): documentos separados em `docs/quinta`, `docs/segunda` e `docs/sexta`; CI ganha o job do serviço de reservas; `.gitignore` cobre `backend-sd/`; `versionName` 2.1.0 e `versionCode` 6 | `docs/`, `.github/workflows/ci.yml`, `.gitignore`, `app/build.gradle.kts`, `README.md` | 2.1.0 | Em revisão |
+| CM-033 | 2026-11-29 | Interface (texto) | Mensagem do 409 agora diz "Essa mesa já está reservada nesse dia e horário. Escolha outra mesa ou horário." (antes: "por outra pessoa", errado quando a própria pessoa repetia) | `backend-sd/src/app.js`, `backend-sd/test/api.test.js` | 2.2.0 | Em revisão |
+| CM-034 | 2026-11-29 | Back-end (API) | **Área do restaurante no servidor de reservas** (origem: CM-011): login do dono com senha guardada como hash **scrypt** com sal; **sessão guardada no banco compartilhado**, então qualquer cópia (api-1/2/3) confere o login; planta do salão (mesas com posição, lugares e tempo de espera); reserva por **mesa da planta** (cada mesa só tem 1 reserva por dia/horário, dentro da mesma transação); o dono só vê e mexe no próprio restaurante (403). Restaurantes selecionados são cadastrados pela equipe (`npm run conta-restaurante`); conta de teste do Bargaço em `docs/RESTAURANTE_TESTE.md`. Achado nos testes: cópias subindo juntas num banco novo disputavam a criação das colunas novas; a migração agora roda numa transação. 9 testes novos | `backend-sd/src/salao.js`, `backend-sd/src/contasTeste.json`, `backend-sd/src/contaRestaurante.js` (novos), `backend-sd/src/app.js`, `backend-sd/test/salao.test.js` | 2.2.0 | Em revisão |
+| CM-035 | 2026-11-29 | Adição de funcionalidade + Interface | **No app:** botão "Sou restaurante parceiro" no login → **painel do restaurante** com a aba Reservas (dia, quem reservou e quantas mesas, horário, pessoas, cancelar) e a aba Salão e mesas (planta: arrastar, criar, renomear, mudar lugares, remover, marcar ocupada com 15/30/45/60 min de espera). **Na reserva do cliente:** a mesa é escolhida tocando na planta do salão (mesas já reservadas aparecem apagadas) e a pessoa diz quantas pessoas vão; sem servidor, volta a lista antiga e o app avisa. `versionName` 2.2.0, `versionCode` 7. 7 testes novos (`SalaoTest`) | `screens/DonoLoginScreen.kt`, `screens/DonoScreen.kt`, `screens/PlantaDoSalao.kt`, `viewmodel/DonoViewModel.kt`, `data/SalaoApi.kt`, `model/Salao.kt` (novos), `screens/ReservationScreen.kt`, `screens/LoginScreen.kt`, `navigation/AppNavigation.kt`, `data/ReservasApi.kt`, `data/ReservaRepository.kt`, `viewmodel/AppViewModel.kt`, `model/Reserva.kt` | 2.2.0 | Em revisão |
 | CM-032 | 2026-11-27 | Correção de bug | Achado no teste no celular: uma reserva antiga, feita na 2.0 só no aparelho, podia ter o **mesmo número** de uma reserva nova do servidor. A nova apagava a antiga, e cancelar a antiga podia cancelar a outra no servidor. Agora "Minhas reservas" **espelha o servidor** (sai o que ele não tem, como uma reserva cancelada em outro aparelho) e o cancelamento confere no servidor antes de apagar | `state/AppState.kt` (`espelharServidor`), `model/Reserva.kt` (`mesmaQue`), `viewmodel/AppViewModel.kt`, teste novo em `SistemasDistribuidosTest.kt` | 2.1.0 | Em revisão |
 
 ## 3. Resumo por tipo (versão 1.0.0)
@@ -134,12 +137,20 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | Adição de funcionalidade | 1 (mista) | CM-027 |
 | Configuração | 2 | CM-030 (segurança do Firebase), CM-031 (projeto único) |
 
+## 3.6 Resumo por tipo (versão 2.2.0)
+
+| Tipo | Quantidade | IDs |
+|---|---|---|
+| Interface | 2 | CM-033 (mensagem do 409), CM-035 (painel e planta) |
+| Back-end | 1 | CM-034 (área do restaurante no servidor) |
+| Adição de funcionalidade | 1 (mista) | CM-035 |
+
 ## 4. Mudanças planejadas (ideias, ainda não aprovadas)
 
 | ID | Tipo | Descrição | Observação |
 |---|---|---|---|
-| CM-011 | Adição de funcionalidade | Área para o dono do restaurante cadastrar e divulgar o próprio restaurante | Atende o público "donos de restaurantes" |
-| CM-033 | Interface (texto) | Mensagem do 409 dizer "Essa mesa já está reservada nesse dia e horário" em vez de "por outra pessoa" (vale também quando a própria pessoa repete) | Achado no teste de aceitação da 2.1.0 (item 20) |
+| CM-011 | Adição de funcionalidade | Área para o dono do restaurante cadastrar e divulgar o próprio restaurante | **Parte feita na 2.2.0** (CM-034 e CM-035: painel, reservas e planta). Falta o dono editar a divulgação (fotos, descrição, cardápio) |
+| CM-036 | Adição de funcionalidade | Página de cadastro para restaurantes pedirem para entrar (hoje a equipe cadastra pelo `npm run conta-restaurante`) | Ideia da 2.2.0 |
 
 ## 5. Modelo para registrar uma nova mudança
 

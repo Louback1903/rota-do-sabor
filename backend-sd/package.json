@@ -1,12 +1,13 @@
 {
   "name": "rota-do-sabor-api",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "API REST do Rota do Sabor (Projeto N2 - Sistemas Distribuidos)",
   "main": "src/server.js",
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning src/server.js",
     "cluster": "node --disable-warning=ExperimentalWarning src/cluster.js",
-    "test": "node --disable-warning=ExperimentalWarning --test test/api.test.js test/balanceador.test.js test/multiprocesso.test.js test/firebase.test.js"
+    "test": "node --disable-warning=ExperimentalWarning --test test/api.test.js test/balanceador.test.js test/multiprocesso.test.js test/firebase.test.js test/salao.test.js",
+    "conta-restaurante": "node --disable-warning=ExperimentalWarning src/contaRestaurante.js"
   },
   "engines": {
     "node": ">=22.13"
