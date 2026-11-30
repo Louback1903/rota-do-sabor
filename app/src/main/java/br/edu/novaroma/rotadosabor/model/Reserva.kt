@@ -20,8 +20,9 @@ data class Reserva(
         id == outra.id && restauranteId == outra.restauranteId && dia == outra.dia && horario == outra.horario
 }
 
-// Tipo de mesa/espaço que a pessoa escolhe na reserva
-data class OpcaoMesa(val rotulo: String, val lugares: Int) : java.io.Serializable
+// Mesa que a pessoa escolhe na reserva: um tipo da lista fixa OU uma mesa da planta do salão (mesaId)
+// lugares = quantas pessoas vão (enviado como "pessoas")
+data class OpcaoMesa(val rotulo: String, val lugares: Int, val mesaId: Int? = null) : java.io.Serializable
 
 // Opções fixas da reserva (futuro: cada restaurante terá as suas)
 object OpcoesReserva {

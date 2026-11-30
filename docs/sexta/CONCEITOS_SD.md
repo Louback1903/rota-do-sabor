@@ -9,6 +9,7 @@ Resumo rápido para a apresentação. O relatório completo está em [`RELATORIO
 | 2 | **Balanceamento de Carga** (pedido do professor) | 3 cópias da API, round-robin, saúde, failover (`derrubar 2`) | `backend-sd/src/balanceador.js`, `cluster.js` |
 | 3 | Controle de concorrência (reforço) | mesma mesa para 2 pessoas → 409 | `reservarComTransacao` em `backend-sd/src/app.js` |
 | 4 | Tolerância a falhas (reforço) | timeout, retry, idempotência, lista salva sem servidor | `Resiliencia.kt`, `ReservaRepository.kt`, `RestauranteRepository.kt` |
+| 5 | Estado compartilhado (2.2.0) | login do restaurante numa cópia (api-1) vale nas outras (painel na api-2); reserva por mesa da planta na mesma transação | `backend-sd/src/salao.js`, `docs/RESTAURANTE_TESTE.md` |
 
 ## Rotas da API (porta 3000, todas com `X-API-Key`, menos `/saude`)
 
@@ -20,9 +21,11 @@ Resumo rápido para a apresentação. O relatório completo está em [`RELATORIO
 | `GET /reservas` | reservas da conta (token) ou `?usuario=email` (conta local) | 200 · 401 · 403 |
 | `DELETE /reservas/{id}` | cancela e libera a mesa | 204 · 403 · 404 |
 | `GET /balanceador/status` | cópias no ar e pedidos atendidos | 200 |
+| `GET /restaurantes/{id}/mesas` | planta do salão (2.2.0) | 200 · 404 |
+| `POST /dono/login` · `GET /dono/painel` · `PUT /dono/mesas` | área do restaurante (2.2.0), com `X-Dono-Token` | 200 · 401 · 403 |
 
 ## Como rodar
-1. `cd backend` → `npm install` (1ª vez) → `npm run cluster`.
+1. `cd backend-sd` → `npm install` (1ª vez) → `npm run cluster`.
 2. Celular no cabo USB (ou emulador): `adb reverse tcp:3000 tcp:3000`.
 3. Rodar o app pelo Android Studio (precisa de `app/google-services.json` e `backend-sd/.chave`).
 4. Roteiro da apresentação: seção 11 do relatório.

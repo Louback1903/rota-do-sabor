@@ -6,6 +6,18 @@ Detalhes e responsáveis: [docs/segunda/CONTROLE_DE_VERSOES.md](docs/segunda/CON
 
 ## [Não lançado]
 
+## [2.2.0] — 2026-11-29
+Área do restaurante e reserva pela planta do salão. Aguarda revisão no Pull Request.
+
+### Added
+- Área do restaurante no servidor de reservas: login do dono (senha com hash scrypt, sessão no banco compartilhado), planta do salão, ocupação e tempo de espera das mesas, cadastro de restaurantes selecionados por `npm run conta-restaurante` (CM-034).
+- No app: "Sou restaurante parceiro" no login → painel com as reservas do dia (quem reservou, quantas mesas, horário, pessoas, cancelar) e a planta do salão (arrastar, criar, editar e remover mesas; marcar ocupada com tempo de espera) (CM-035).
+- O cliente escolhe a mesa direto na planta do salão e informa quantas pessoas vão (CM-035).
+
+### Changed
+- Mensagem da mesa já reservada (409): "Essa mesa já está reservada nesse dia e horário" (CM-033).
+- `versionName` 2.2.0 e `versionCode` 7 (CM-035).
+
 ## [2.1.0] — 2026-11-27
 Projeto único das 3 disciplinas: entra o trabalho de Sistemas Distribuídos (sexta). Aguarda o teste de aceitação.
 

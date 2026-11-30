@@ -44,7 +44,8 @@ fun LoginScreen(
     onIrParaCadastro: () -> Unit,
     onLoginSocial: (ProvedorSocial) -> Unit,
     carregando: Boolean = false,
-    erro: String? = null
+    erro: String? = null,
+    onSouRestaurante: () -> Unit = {}
 ) {
     var email by rememberSaveable { mutableStateOf("") }
     var senha by remember { mutableStateOf("") }
@@ -181,6 +182,10 @@ fun LoginScreen(
                 color = MaterialTheme.colorScheme.secondary,
                 fontWeight = FontWeight.SemiBold
             )
+        }
+        // Área do restaurante (2.2.0) → DonoLoginScreen
+        TextButton(onClick = onSouRestaurante) {
+            Text("Sou restaurante parceiro", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     }

@@ -90,3 +90,10 @@ Como obter o SHA pelo **Método 1 (Gradle)** do quadro: no Android Studio, aba *
 - A API de restaurantes é a mesma publicada para a cadeira de Configuração e Manutenção de SW; o servidor gratuito do Render "dorme" e a 1ª chamada pode levar ~1 minuto (o app mostra a lista salva enquanto isso).
 - A posição do **Café Tão** no mapa é aproximada (centro de Casa Amarela): o endereço não foi encontrado no OpenStreetMap.
 - Reservas ainda não avisam o restaurante (ficam no aparelho e, com Google, na nuvem da pessoa).
+
+## 7. Depois da N2: versão 2.2.0 (29/11/2026)
+
+- **Área do restaurante:** na tela de login, "Sou restaurante parceiro" abre o painel do restaurante, com as abas **Reservas** (quem reservou, quantas mesas, horário, pessoas, cancelar) e **Salão e mesas** (arrastar, criar, editar e remover mesas; marcar ocupada com 15/30/45/60 min de espera).
+- **Reserva pela planta:** o cliente escolhe a mesa tocando na planta do salão e diz quantas pessoas vão.
+- **Arquivos novos:** `data/SalaoApi.kt`, `model/Salao.kt`, `viewmodel/DonoViewModel.kt`, `screens/PlantaDoSalao.kt`, `screens/DonoLoginScreen.kt`, `screens/DonoScreen.kt`. Testes do app: 44 (7 novos em `SalaoTest`).
+- **Conta de teste:** `docs/RESTAURANTE_TESTE.md`.

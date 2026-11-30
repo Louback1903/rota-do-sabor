@@ -162,10 +162,10 @@ Ana 201 (api-1) · Carla mesma mesa 409 (api-2)
 ## 12. Como executar
 
 ```bash
-cd backend
+cd backend-sd
 npm install          # só na primeira vez (Node 22.13 ou mais novo)
 npm run cluster      # balanceador + 3 cópias; deixe aberto
-npm test             # 38 testes do servidor (em outro terminal)
+npm test             # 47 testes do servidor (em outro terminal)
 adb reverse tcp:3000 tcp:3000   # celular no cabo USB (ou emulador)
 ```
 
@@ -177,3 +177,10 @@ App: abra a pasta no Android Studio. É preciso que `app/google-services.json` (
 - **Aula 02:** transparência (replicação, falha, concorrência), escalabilidade horizontal, **balanceamento de carga**, API gateway.
 - **Aula 03:** race condition, transações, timeout + retry.
 - **Aula 04:** REST, status HTTP (401, 403, 409, 429, 503), idempotência, nomeação (uid × e-mail × endereço).
+
+## 14. Versão 2.2.0 — área do restaurante (29/11/2026)
+
+- **Estado compartilhado entre as cópias:** o restaurante entra com e-mail e senha (senha guardada como hash scrypt). A sessão fica no banco único, então qualquer cópia (api-1, api-2, api-3) reconhece o login. No teste do celular, o login foi atendido pela api-1 e o painel pela api-2.
+- **Concorrência na planta do salão:** o cliente escolhe a mesa tocando na planta; a reserva continua dentro da mesma transação, e cada mesa só tem 1 reserva por dia e horário (409).
+- **Código:** `backend-sd/src/salao.js` (servidor), `data/SalaoApi.kt`, `viewmodel/DonoViewModel.kt`, `screens/PlantaDoSalao.kt` e `screens/DonoScreen.kt` (app). 9 testes novos no servidor e 7 no app.
+- **Conta de teste:** `docs/RESTAURANTE_TESTE.md` (Bargaço).

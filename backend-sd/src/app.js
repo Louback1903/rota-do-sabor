@@ -2,6 +2,7 @@
 //
 // CONCEITOS DE SD NESTE ARQUIVO
 // - Cliente-servidor / REST ........ rotas GET/POST/DELETE com JSON e status HTTP (200, 201, 400, 401, 404, 409)
+// - Área do restaurante ........... login do dono, planta do salão e tempo de espera ficam em salao.js
 // - Controle de concorrência ....... POST /reservas roda dentro de uma TRANSAÇÃO do banco (BEGIN IMMEDIATE):
 //                                    verificar e gravar são atômicos mesmo com várias cópias do servidor (Aula 3)
 // - Idempotência ................... o cabeçalho Idempotency-Key deixa o app repetir (retry) o POST
@@ -18,6 +19,7 @@ const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 const restaurantes = require('./restaurantes.json');
 const { verificarTokenFirebase, TokenInvalido, ChavesIndisponiveis } = require('./firebaseToken');
+const { criarTabelasDoSalao, semearSalao, registrarRotasDoSalao } = require('./salao');
 
 const HORARIOS = ['12:00', '13:00', '19:00', '20:00', '21:00'];
 const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -43,10 +45,15 @@ function criarApp({
     ocupadas: db.prepare(
       'SELECT COUNT(*) AS n FROM reservas WHERE restaurante_id = ? AND data = ? AND horario = ? AND mesa = ?'
     ),
+    // Mesa escolhida na planta do salão: cada mesa só pode ter UMA reserva por dia/horário
+    mesaOcupada: db.prepare(
+      'SELECT COUNT(*) AS n FROM reservas WHERE restaurante_id = ? AND data = ? AND horario = ? AND mesa_id = ?'
+    ),
+    mesaDoSalao: db.prepare('SELECT * FROM mesas WHERE id = ? AND restaurante_id = ?'),
     inserir: db.prepare(
       `INSERT INTO reservas (restaurante_id, restaurante_nome, usuario, data, dia, horario, mesa, pessoas,
-                             idempotency_key, conta_google)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+                             idempotency_key, conta_google, mesa_id, cliente_nome, cliente_email)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ),
     porId: db.prepare('SELECT * FROM reservas WHERE id = ?'),
     doUsuario: db.prepare('SELECT * FROM reservas WHERE usuario = ? ORDER BY id'),
@@ -76,6 +83,9 @@ function criarApp({
     if (!apiKey || chaveValida(req.get('X-API-Key'), apiKey)) return next();
     res.status(401).json({ erro: 'Chave de API ausente ou inválida.' });
   });
+
+  // ÁREA DO RESTAURANTE: planta do salão (cliente) e painel do dono (salao.js)
+  registrarRotasDoSalao(app, { db, restaurantes });
 
   // Quem está pedindo? Com "Authorization: Bearer <token>" o token do Firebase é conferido (assinatura do Google,
   // projeto e validade). Token falso/vencido → 401. Sem token = "conta local" (login por e-mail e senha do app).
@@ -147,11 +157,27 @@ function criarApp({
     const usuario = donoDoPedido(req, res, req.body.usuario);
     if (!usuario) return;
 
-    const dados = { ...normalizar(req.body), usuario, contaGoogle: Boolean(req.conta) };
+    const dados = {
+      ...normalizar(req.body),
+      usuario,
+      contaGoogle: Boolean(req.conta),
+      clienteNome: typeof req.body.nome === 'string' ? req.body.nome.trim().slice(0, 60) : '',
+      clienteEmail: req.conta ? req.conta.email || '' : usuario,
+    };
+    // Mesa da planta: precisa existir neste restaurante e caber as pessoas
+    if (req.body.mesaId != null) {
+      const mesa = sql.mesaDoSalao.get(req.body.mesaId, dados.restauranteId);
+      if (!mesa) return res.status(400).json({ erro: 'Essa mesa não existe mais. Atualize a planta.' });
+      if (dados.pessoas > mesa.lugares) {
+        return res.status(400).json({ erro: `A ${mesa.nome} tem só ${mesa.lugares} lugares.` });
+      }
+      dados.mesaId = Number(mesa.id);
+      dados.mesa = `${mesa.nome} (${mesa.lugares} lugares)`;
+    }
     const resultado = reservarComTransacao(db, sql, dados, req.get('Idempotency-Key'), mesasPorTipo);
     if (resultado.tipo === 'conflito') {
       return res.status(409).json({
-        erro: 'Esse horário já foi reservado por outra pessoa. Escolha outro horário ou mesa.',
+        erro: 'Essa mesa já está reservada nesse dia e horário. Escolha outra mesa ou horário.',
       });
     }
     // 201 = criada agora | 200 = pedido repetido (retry): devolve a que já existia, sem duplicar
@@ -196,14 +222,17 @@ function reservarComTransacao(db, sql, dados, chaveIdem, mesasPorTipo) {
         return { tipo: 'repetida', reserva: existente };
       }
     }
-    const { n } = sql.ocupadas.get(dados.restauranteId, dados.data, dados.horario, dados.mesa);
-    if (n >= mesasPorTipo) {
+    const { n } = dados.mesaId
+      ? sql.mesaOcupada.get(dados.restauranteId, dados.data, dados.horario, dados.mesaId)
+      : sql.ocupadas.get(dados.restauranteId, dados.data, dados.horario, dados.mesa);
+    if (n >= (dados.mesaId ? 1 : mesasPorTipo)) {
       db.exec('ROLLBACK');
       return { tipo: 'conflito' };
     }
     const info = sql.inserir.run(
       dados.restauranteId, dados.restauranteNome, dados.usuario, dados.data, dados.dia,
-      dados.horario, dados.mesa, dados.pessoas, chaveIdem || null, dados.contaGoogle ? 1 : 0
+      dados.horario, dados.mesa, dados.pessoas, chaveIdem || null, dados.contaGoogle ? 1 : 0,
+      dados.mesaId || null, dados.clienteNome, dados.clienteEmail
     );
     const reserva = sql.porId.get(Number(info.lastInsertRowid));
     db.exec('COMMIT');
@@ -247,17 +276,37 @@ function abrirBanco(dbPath) {
         mesa TEXT NOT NULL,
         pessoas INTEGER NOT NULL,
         idempotency_key TEXT UNIQUE,
-        conta_google INTEGER NOT NULL DEFAULT 0
+        conta_google INTEGER NOT NULL DEFAULT 0,
+        mesa_id INTEGER,
+        cliente_nome TEXT NOT NULL DEFAULT '',
+        cliente_email TEXT NOT NULL DEFAULT ''
       );
       CREATE INDEX IF NOT EXISTS idx_reservas_mesa ON reservas (restaurante_id, data, horario, mesa);
       CREATE INDEX IF NOT EXISTS idx_reservas_usuario ON reservas (usuario);
     `)
   );
-  // Banco criado pela versão anterior (sem a coluna conta_google): acrescenta a coluna
+  // Numa transação só (as cópias que sobem juntas não se atropelam):
+  // 1) banco criado por versão anterior ganha as colunas novas (2.1.0: conta_google; 2.2.0: mesa e cliente)
+  // 2) área do restaurante: tabelas + conta de teste + planta padrão
   comNovaTentativa(() => {
-    const colunas = db.prepare('PRAGMA table_info(reservas)').all().map((c) => c.name);
-    if (!colunas.includes('conta_google')) {
-      db.exec('ALTER TABLE reservas ADD COLUMN conta_google INTEGER NOT NULL DEFAULT 0');
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      const colunas = db.prepare('PRAGMA table_info(reservas)').all().map((c) => c.name);
+      const novas = {
+        conta_google: 'INTEGER NOT NULL DEFAULT 0',
+        mesa_id: 'INTEGER',
+        cliente_nome: "TEXT NOT NULL DEFAULT ''",
+        cliente_email: "TEXT NOT NULL DEFAULT ''",
+      };
+      for (const [nome, tipo] of Object.entries(novas)) {
+        if (!colunas.includes(nome)) db.exec(`ALTER TABLE reservas ADD COLUMN ${nome} ${tipo}`);
+      }
+      criarTabelasDoSalao(db);
+      semearSalao(db, restaurantes);
+      db.exec('COMMIT');
+    } catch (e) {
+      try { db.exec('ROLLBACK'); } catch { /* já desfeito */ }
+      throw e;
     }
   });
   return db;
@@ -283,6 +332,7 @@ function validar(b) {
   if (!HORARIOS.includes(b.horario)) return 'Horário inválido.';
   if (typeof b.mesa !== 'string' || !b.mesa.trim()) return 'Informe a mesa.';
   if (!Number.isInteger(b.pessoas) || b.pessoas < 1) return 'Quantidade de pessoas inválida.';
+  if (b.mesaId != null && !Number.isInteger(b.mesaId)) return 'Mesa inválida.';
   return null;
 }
 
@@ -312,6 +362,7 @@ function publica(linha) {
     mesa: linha.mesa,
     pessoas: Number(linha.pessoas),
     contaGoogle: Boolean(linha.conta_google),
+    mesaId: linha.mesa_id == null ? null : Number(linha.mesa_id),
   };
 }
 
