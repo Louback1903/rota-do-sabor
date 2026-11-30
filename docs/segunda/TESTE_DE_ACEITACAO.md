@@ -170,6 +170,14 @@ Executado pelo assistente de desenvolvimento contra o serviço real de reservas 
 
 > Os perfis são simulados: o teste mede o sistema com vários usuários, mas **não substitui** a aprovação do usuário final real (quadro abaixo).
 
+## Verificação geral no celular (30/11/2026, Galaxy A25)
+
+- **Versão instalada = última versão:** o APK do aparelho tem o mesmo SHA-256 do APK compilado do código atual (2.2.0, código 7).
+- **Automático:** 44 testes do app e 47 do serviço de reservas passando; lint sem erros (só avisos de rotina: recursos sem uso, versões de bibliotecas).
+- **Telas percorridas com conta de teste por e-mail:** cadastro → Home ("Lista atualizada pelo servidor"), filtro Frutos do Mar, favoritar, Busca "cafe" (acha Café Tão e Tokyo's Café), Detalhes, "Como chegar" (Google Maps, Waze, outro), Mapa (pino abre o Kojima), Favoritos, Perfil (telefone salvo), reserva pela planta no Restaurante Leite (Mesa 6, 3 pessoas → 201), a mesa aparece "já reservada", "Ver minhas reservas" → Home volta à lista, cancelar (204), Sair → login e Voltar fecha o app.
+- **Área do restaurante:** painel do Restaurante Leite e do Kojima (Reservas e Salão e mesas) e Sair.
+- **Registro de erros do Android:** nenhum travamento, nenhum ANR e nenhum erro do app. Conta e reserva de teste apagadas no fim.
+
 ## Resultado
 - ☐ **APROVADO** — a versão pode ser lançada
 - ☐ **REPROVADO** — corrigir e testar de novo (anotar quais itens falharam)
