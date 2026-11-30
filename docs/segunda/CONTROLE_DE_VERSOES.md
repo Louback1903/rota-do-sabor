@@ -15,7 +15,7 @@
 | Público final | Moradores e visitantes do Recife que procuram onde comer; donos de restaurantes que querem divulgar seus estabelecimentos |
 | Repositório | https://github.com/Louback1903/rota-do-sabor |
 | API publicada (Render) | https://rota-do-sabor-api.onrender.com (documentação em `/docs`) |
-| Última atualização deste documento | 2026-11-26 |
+| Última atualização deste documento | 2026-11-30 |
 
 ## 2. Regra de numeração (SemVer)
 
