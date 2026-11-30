@@ -5,7 +5,7 @@ Parte **manual** do processo: quem decide se a versão está boa é o **usuário
 
 | Campo | Valor |
 |---|---|
-| Versão testada | 2.1.0 (app + API no Render + Firebase + serviço de reservas) |
+| Versão testada | 2.2.0 (app + API no Render + Firebase + serviço de reservas + área do restaurante) |
 | Data do teste | ____ / ____ / ________ |
 | Quem testou (nome e perfil: visitante / morador / dono de restaurante) | ____________________ |
 | Aparelho e versão do Android | ____________________ |
@@ -29,7 +29,7 @@ Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mud
 | 5 | Abrir um restaurante | Mostra fotos, bairro, endereço e descrição | ☐ | ☐ | |
 | 6 | Tocar no coração (favoritar) e abrir a aba Favoritos | O restaurante aparece em Favoritos; ao desmarcar, sai da lista | ☐ | ☐ | |
 | 7 | Tocar em "Como chegar" | Abre a rota no Google Maps (ou Waze) | ☐ | ☐ | |
-| 8 | Reservar uma mesa (dia, horário, tipo de mesa) e confirmar | Mostra a reserva confirmada e ela aparece em "Minhas reservas" no Perfil | ☐ | ☐ | |
+| 8 | Reservar uma mesa (dia, horário, mesa na planta do salão e pessoas) e confirmar | Mostra a reserva confirmada e ela aparece em "Minhas reservas" no Perfil | ☐ | ☐ | |
 | 9 | Cancelar a reserva no Perfil | Só aquela reserva some | ☐ | ☐ | |
 | 10 | No Perfil, preencher nome, telefone e endereço e salvar | Os dados continuam preenchidos ao voltar para a aba | ☐ | ☐ | |
 | 11 | Adicionar foto de perfil da galeria; depois remover | A foto aparece e depois some | ☐ | ☐ | |
@@ -45,6 +45,11 @@ Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mud
 | 21 | **(2.1.0, balanceamento)** No terminal do servidor digitar `derrubar 1` e fazer outra reserva | A reserva é confirmada por outra cópia (failover) | ☐ | ☐ | |
 | 22 | **(2.1.0, sem servidor)** Desligar o servidor (ou tirar o cabo) e tentar reservar | "Sem conexão com o servidor. A reserva não foi feita" | ☐ | ☐ | |
 | 23 | **(2.1.0, conta e-mail)** Entrar com uma conta de e-mail e reservar | Reserva confirmada pelo servidor como conta local | ☐ | ☐ | |
+| 24 | **(2.2.0, planta)** Abrir **Bargaço → Reservar mesa**, escolher dia e horário | Aparece a planta do salão (cozinha no topo, entrada embaixo) com as mesas e os lugares | ☐ | ☐ | |
+| 25 | **(2.2.0, planta)** Tocar numa mesa livre, escolher quantas pessoas vão e confirmar | Reserva confirmada; ao abrir o mesmo dia e horário de novo, essa mesa aparece como **reservada** | ☐ | ☐ | |
+| 26 | **(2.2.0, restaurante)** Sair, tocar em **Sou restaurante parceiro** e entrar com a conta de [`docs/RESTAURANTE_TESTE.md`](../RESTAURANTE_TESTE.md) | Abre o painel do Bargaço; na aba **Reservas**, no dia escolhido, aparece a reserva do item 25 com o nome de quem reservou | ☐ | ☐ | |
+| 27 | **(2.2.0, restaurante)** Na aba **Salão e mesas**, arrastar uma mesa, tocar em **+ Mesa** e em **Salvar planta** | A mesa muda de lugar, a mesa nova aparece sem ficar em cima de outra e aparece "Planta salva." | ☐ | ☐ | |
+| 28 | **(2.2.0, restaurante)** Tocar numa mesa → **Ocupada · 30 min**; depois **Cancelar** a reserva na aba Reservas e tocar em **Sair** | A mesa mostra "~30min"; a reserva some; o app volta ao login | ☐ | ☐ | |
 
 ## Execução do roteiro — versão 2.1.0 (28/11/2026)
 

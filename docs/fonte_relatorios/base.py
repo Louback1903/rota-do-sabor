@@ -98,14 +98,14 @@ def lado_a_lado(blocos, larguras):
     return t
 
 
-def identificacao(disciplina, dia, papel):
+def identificacao(disciplina, dia, papel, versao="2.2.0 · 29/11/2026"):
     return tabela([
         ["Aluno", "Thiago Louback"],
         ["Instituição", "Faculdade Nova Roma"],
         ["Disciplina", f"{disciplina} ({dia})"],
         ["Projeto", "Rota do Sabor — projeto único da N2 de 3 disciplinas"],
         ["O que esta disciplina põe no projeto", papel],
-        ["Versão / data", "2.1.0 · 27/11/2026"],
+        ["Versão / data", versao],
         ["Código-fonte", link(REPO)],
     ], [4.6, 12.4], cabecalho=False)
 
