@@ -1,113 +1,130 @@
-# Resumo prático da quinta — Programação e Dispositivos Móveis (2 a 3 páginas)
+# Resumo formal da quinta — Programação e Dispositivos Móveis
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from base import *  # noqa: F401,F403
+from formal import *  # noqa: F401,F403
 
-h = []
-h.append(Paragraph("Rota do Sabor — Resumo prático", T))
-h.append(Paragraph("Programação e Dispositivos Móveis (quinta-feira) · N2", ST))
-h.append(identificacao("Programação e Dispositivos Móveis", "quinta-feira",
-                       "O aplicativo Android: telas, login Google, sessão, APIs, SQLite, Firebase e mapa"))
+DISCIPLINA = "Programação e Dispositivos Móveis"
+h = cabecalho(DISCIPLINA, "ROTA DO SABOR: APLICATIVO ANDROID DE GUIA GASTRONÔMICO DO RECIFE",
+              "Relatório técnico do Projeto N2")
 
-h.append(Paragraph("1. O projeto em poucas palavras", H1))
+h.append(Paragraph("1 INTRODUÇÃO", H1))
 h.append(Paragraph(
-    "O <b>Rota do Sabor</b> é um guia gastronômico do Recife para Android. A pessoa encontra restaurantes reais por "
-    "categoria, vê fotos e detalhes, favorita, <b>reserva mesa escolhendo na planta do salão</b>, vê tudo no "
-    "<b>mapa</b> e abre a rota no Google Maps ou no Waze. O mesmo projeto serve às 3 disciplinas da N2: a quinta "
-    "constrói o app; a segunda versiona, testa e publica; a sexta deixa as reservas distribuídas.", P))
+    "O presente relatório descreve o aplicativo <b>Rota do Sabor</b>, um guia gastronômico do Recife desenvolvido "
+    "para a plataforma Android. O aplicativo permite consultar restaurantes por categoria, visualizar fotos e "
+    "detalhes, registrar favoritos, localizar os estabelecimentos em mapa, traçar rotas e reservar mesas escolhendo "
+    "o lugar na planta do salão. O mesmo projeto foi adotado como trabalho integrador da N2 de três disciplinas; "
+    "nesta disciplina, foi desenvolvido o aplicativo propriamente dito, conforme o roteiro da 2ª unidade.", P))
 
-h.append(Paragraph("2. O que o professor pediu e o que foi feito", H1))
-h.append(tabela([
-    ["Road Map da N2 (quadro de 22/10)", "Como ficou no app", "Arquivos principais"],
-    ["<b>1. Google Auth</b>", "Botão “G” abre a escolha de conta (Credential Manager), recebe o token de identidade e "
-     "entra no FirebaseAuth. O Perfil mostra nome, e-mail e foto da conta.",
-     kt("auth/AuthRepository.kt") + " · " + kt("auth/AuthViewModel.kt")],
-    ["<b>2. Controle de sessão</b>", "Quem entrou fica lembrado: fechar e abrir o app vai direto para a Home. "
-     "“Sair” encerra a sessão no Firebase e no Google e limpa a pilha de telas.",
-     kt("data/SessaoRepository.kt") + " · " + kt("navigation/AppNavigation.kt")],
-    ["<b>3. APIs em Android</b>", "Lista de restaurantes vem da API REST publicada no Render (3 tentativas). "
-     "Reservas vão para o serviço de reservas (balanceador). JSON lido e enviado pelo app.",
-     kt("data/RestauranteRepository.kt") + " · " + kt("data/ReservasApi.kt")],
-    ["<b>4a. Persistência local (SQLite)</b>", "Banco <font face='Mono'>rotadosabor.db</font> com perfil, favoritos, "
-     "reservas e cache da API. Sem internet, o app mostra a última lista salva.", kt("data/BancoLocal.kt")],
-    ["<b>4b. Persistência na nuvem (Firebase)</b>", "Com login Google, perfil, favoritos e reservas também vão para o "
-     "Cloud Firestore e voltam ao entrar em outro aparelho.",
-     kt("data/NuvemRepository.kt") + " · " + kt("data/ArmazenamentoCombinado.kt")],
-    ["<b>5. Mapas</b>", "Aba Mapa (OpenStreetMap/osmdroid) com um pino por restaurante; tocar no pino abre os "
-     "detalhes; “Como chegar” abre Google Maps ou Waze.", kt("screens/MapaScreen.kt") + " · " + kt("screens/ComoChegar.kt")],
-    ["<b>Arquitetura do quadro</b>", "View → ViewModel → AuthRepository → Credential Manager → token → FirebaseAuth. "
-     "As telas não falam direto com banco nem rede.", kt("viewmodel/AppViewModel.kt")],
-    ["<b>SHA-1 / SHA-256</b>", "Tiradas com <font face='Mono'>./gradlew signingReport</font> e cadastradas no Firebase "
-     "(debug e release) para o login Google funcionar.", gh("app/build.gradle.kts")],
-], [3.6, 8.4, 5.0]))
+h.append(Paragraph("2 REQUISITOS SOLICITADOS E ATENDIMENTO", H1))
+h.append(Paragraph(
+    "O roteiro apresentado em sala (22/10/2026) definiu cinco itens para a 2ª unidade. O Quadro 1 relaciona cada "
+    "requisito à solução implementada e aos arquivos correspondentes.", P))
+h += quadro(1, "Requisitos da disciplina e solução implementada", [
+    ["Requisito", "Solução implementada", "Arquivos principais"],
+    ["Autenticação com Google", "Seleção de conta pelo Credential Manager, obtenção do token de identidade e acesso "
+     "ao FirebaseAuth, que fornece identificador, nome, e-mail e foto do usuário.",
+     kt("auth/AuthRepository.kt") + "<br/>" + kt("auth/AuthViewModel.kt")],
+    ["Controle de sessão", "Sessão persistida no aparelho; ao reabrir, o aplicativo segue direto para a tela "
+     "inicial. A saída encerra a sessão no Firebase e no Google e limpa a pilha de telas.",
+     kt("data/SessaoRepository.kt") + "<br/>" + kt("navigation/AppNavigation.kt")],
+    ["Consumo de APIs", "Lista de restaurantes obtida de API REST publicada no Render, com novas tentativas; "
+     "reservas enviadas ao serviço de reservas em formato JSON.",
+     kt("data/RestauranteRepository.kt") + "<br/>" + kt("data/ReservasApi.kt")],
+    ["Persistência local (SQLite)", "Banco <font face='Mono'>rotadosabor.db</font> com perfil, favoritos, reservas "
+     "e cópia da última lista recebida, o que permite o uso sem conexão.", kt("data/BancoLocal.kt")],
+    ["Persistência em nuvem (Firebase)", "Com autenticação Google, perfil, favoritos e reservas são gravados também "
+     "no Cloud Firestore e recuperados em novo acesso.",
+     kt("data/NuvemRepository.kt") + "<br/>" + kt("data/ArmazenamentoCombinado.kt")],
+    ["Mapas", "Mapa do OpenStreetMap (biblioteca osmdroid) com um marcador por restaurante e acesso a rotas no "
+     "Google Maps ou Waze.", kt("screens/MapaScreen.kt") + "<br/>" + kt("screens/ComoChegar.kt")],
+], [3.4, 8.8, 4.8])
+h.append(Paragraph(
+    "Foram observadas, ainda, as orientações complementares da disciplina: a arquitetura de autenticação "
+    "View → ViewModel → AuthRepository → Credential Manager → token → FirebaseAuth e o cadastro das impressões "
+    "digitais SHA-1 e SHA-256 do certificado do aplicativo no Firebase, obtidas pelo comando "
+    "<font face='Mono'>signingReport</font> do Gradle.", P))
 
-h.append(Paragraph("3. Passo a passo de como o projeto foi construído", H1))
-h += itens([
-    "<b>1ª unidade (até 28/10):</b> telas de Login, Cadastro, Home, Busca, Detalhes, Reserva, Favoritos e Perfil, com "
-    "navegação e estado compartilhado. Aprovado e guardado como base (<font face='Mono'>baseline-aprovado</font>).",
-    "<b>Versão 2.0 (26/11):</b> todos os itens do Road Map (Google Auth, sessão, API, SQLite, Firestore e mapa), sem "
-    "mudar o visual aprovado. Testada num Samsung Galaxy A25.",
-    "<b>Versão 2.1.0 (27/11):</b> o app vira o centro do projeto das 3 disciplinas: lê o catálogo publicado (segunda) "
-    "e reserva pelo servidor distribuído (sexta).",
-    "<b>Versão 2.2.0 (29/11):</b> área do restaurante (“Sou restaurante parceiro”: reservas do dia e planta do salão "
-    "editável) e o cliente escolhe a mesa tocando na planta.",
+h.append(Paragraph("3 DESENVOLVIMENTO", H1))
+h.append(Paragraph("O projeto foi conduzido em etapas incrementais, cada uma registrada como versão:", P))
+h += topicos([
+    "<b>Primeira unidade (até 28/10/2026):</b> construção das telas de login, cadastro, início, busca, detalhes, "
+    "reserva, favoritos e perfil, com navegação e estado compartilhado. O estado aprovado foi preservado como base.",
+    "<b>Versão 2.0 (26/11/2026):</b> implementação de todos os itens do roteiro da 2ª unidade, sem alteração do "
+    "visual aprovado, com testes em aparelho Samsung Galaxy A25.",
+    "<b>Versão 2.1.0 (27/11/2026):</b> integração com as demais disciplinas, passando o aplicativo a consumir o "
+    "catálogo publicado e o serviço distribuído de reservas.",
+    "<b>Versão 2.2.0 (29/11/2026):</b> inclusão da área do restaurante (painel com reservas do dia e planta do "
+    "salão editável) e da escolha da mesa pelo cliente diretamente na planta.",
 ])
 
-h.append(Paragraph("4. O que cada parte do código faz e como se liga", H1))
-h.append(codigo("""
- TELA (screens/)            ViewModel (viewmodel/)        REPOSITÓRIOS (auth/ e data/)        ONDE OS DADOS FICAM
- ─────────────────          ──────────────────────        ────────────────────────────        ───────────────────
- LoginScreen ─────────────► AuthViewModel ──────────────► AuthRepository ─────────────────► Google + FirebaseAuth
- Home/Busca/Detalhes ─────► AppViewModel ───────────────► RestauranteRepository ──────────► API do Render → cache SQLite
- Favoritos/Perfil ────────► AppViewModel → AppState ────► ArmazenamentoCombinado ─────────► SQLite + Firestore
- ReservationScreen ───────► AppViewModel ───────────────► ReservaRepository + SalaoApi ───► serviço de reservas (PC)
- MapaScreen ──────────────► AppViewModel (lista) ───────► osmdroid ───────────────────────► mapa do OpenStreetMap
- DonoLogin/DonoScreen ────► DonoViewModel ──────────────► SalaoApi ───────────────────────► serviço de reservas (PC)
-"""))
-h.append(tabela([
-    ["Pasta", "O que faz", "Liga com"],
-    [gh(KT + "screens/", "screens/"), "As telas em Jetpack Compose. Só mostram o estado e avisam os toques.",
+h.append(Paragraph("4 ARQUITETURA E COMPONENTES", H1))
+h.append(Paragraph(
+    "O aplicativo segue a separação em camadas apresentada em aula: as telas apenas exibem o estado e repassam as "
+    "ações do usuário; os ViewModels mantêm o estado e coordenam as operações; os repositórios isolam cada fonte de "
+    "dados. A Figura 1 resume essas ligações e o Quadro 2 descreve a responsabilidade de cada pacote.", P))
+h += figura(1, "Ligações entre telas, ViewModels, repositórios e fontes de dados", """
+ TELA (screens/)           VIEWMODEL (viewmodel/)      REPOSITÓRIO (auth/, data/)        FONTE DE DADOS
+ LoginScreen ............. AuthViewModel ............. AuthRepository .................. Google + FirebaseAuth
+ Home / Busca / Detalhes . AppViewModel .............. RestauranteRepository ........... API REST (Render) + SQLite
+ Favoritos / Perfil ...... AppViewModel + AppState ... ArmazenamentoCombinado .......... SQLite + Cloud Firestore
+ Reserva ................. AppViewModel .............. ReservaRepository / SalaoApi .... serviço de reservas
+ Mapa .................... AppViewModel .............. osmdroid ........................ OpenStreetMap
+ Área do restaurante ..... DonoViewModel ............. SalaoApi ........................ serviço de reservas
+""")
+h += quadro(2, "Responsabilidade de cada pacote do código-fonte", [
+    ["Pacote", "Responsabilidade", "Relaciona-se com"],
+    [gh(KT + "screens/", "screens/"), "Telas em Jetpack Compose; exibem o estado e comunicam as ações do usuário.",
      "ViewModels"],
-    [gh(KT + "viewmodel/", "viewmodel/"), "AppViewModel (dados das telas), AuthViewModel (login/sessão) e "
-     "DonoViewModel (painel do restaurante). Sobrevivem a girar a tela.", "telas ↔ repositórios"],
-    [gh(KT + "auth/", "auth/"), "Login com Google: Credential Manager → token → FirebaseAuth.", "Firebase"],
-    [gh(KT + "data/", "data/"), "Um repositório por fonte de dados: SQLite, Firestore, API do catálogo, serviço de "
-     "reservas, sessão. Também o “tentar de novo” (Resiliencia.kt).", "bancos e servidores"],
-    [gh(KT + "state/", "state/"), "AppState: quem está logado, perfil, favoritos e reservas; toda mudança é gravada.",
-     "AppViewModel, data/"],
-    [gh(KT + "model/", "model/"), "Restaurante, Reserva, Mesa, busca sem acento e fotos.", "todo o app"],
-    [gh(KT + "navigation/", "navigation/"), "Mapa das telas, barra inferior e tela inicial pela sessão.",
-     "telas, AuthViewModel"],
-], [3.2, 10.0, 3.8]))
+    [gh(KT + "viewmodel/", "viewmodel/"), "AppViewModel (dados das telas), AuthViewModel (autenticação e sessão) e "
+     "DonoViewModel (área do restaurante); preservam o estado na rotação da tela.", "telas e repositórios"],
+    [gh(KT + "auth/", "auth/"), "Autenticação Google por meio do Credential Manager e do FirebaseAuth.", "Firebase"],
+    [gh(KT + "data/", "data/"), "Um repositório por fonte de dados (SQLite, Firestore, API do catálogo, serviço de "
+     "reservas, sessão) e a política de novas tentativas.", "bancos e servidores"],
+    [gh(KT + "state/", "state/"), "Estado da aplicação: usuário, perfil, favoritos e reservas.", "AppViewModel"],
+    [gh(KT + "model/", "model/"), "Entidades do domínio: restaurante, reserva, mesa e regras de busca.", "todo o app"],
+    [gh(KT + "navigation/", "navigation/"), "Rotas, barra inferior e definição da tela inicial pela sessão.",
+     "telas"],
+], [2.8, 10.4, 3.8])
 
-h.append(Paragraph("5. Fluxos principais (o que acontece por trás)", H1))
-h += itens([
-    "<b>Abrir o app:</b> AppNavigation pergunta ao AuthViewModel se há sessão. Com sessão abre na Home; sem, no Login.",
-    "<b>Entrar com Google:</b> “G” → Credential Manager → token → FirebaseAuth → uid, nome, e-mail e foto → os dados "
-    "da nuvem e as reservas do servidor são juntados com os do aparelho.",
-    "<b>Ver restaurantes:</b> API do Render → salva no SQLite. Sem internet: última lista salva; sem nada: lista fixa.",
-    "<b>Reservar:</b> escolhe dia, horário e a mesa na planta → o servidor confirma (201) ou recusa a mesa já "
-    "reservada (409) → a reserva vai para o SQLite e o Firestore.",
-    "<b>Restaurante:</b> “Sou restaurante parceiro” → e-mail e senha → painel com quem reservou e a planta do salão.",
+h.append(Paragraph("5 FUNCIONAMENTO DOS PRINCIPAIS FLUXOS", H1))
+h += topicos([
+    "<b>Abertura:</b> o componente de navegação consulta o AuthViewModel; havendo sessão, abre a tela inicial; caso "
+    "contrário, a tela de login.",
+    "<b>Autenticação:</b> o usuário escolhe a conta Google; o token obtido é validado pelo FirebaseAuth e os dados "
+    "da nuvem são combinados com os do aparelho.",
+    "<b>Consulta de restaurantes:</b> a lista é obtida da API e gravada no SQLite; sem conexão, utiliza-se a última "
+    "lista salva.",
+    "<b>Reserva:</b> o usuário seleciona dia, horário e mesa na planta do salão; o servidor confirma (HTTP 201) ou "
+    "recusa mesa já ocupada (HTTP 409), e a reserva confirmada é gravada localmente e na nuvem.",
 ])
 
-h.append(Paragraph("6. Testes e demonstração", H1))
+h.append(Paragraph("6 VALIDAÇÃO", H1))
 h.append(Paragraph(
-    "<b>44 testes automáticos do app</b> (estado, busca, persistência, reservas pelo servidor e planta do salão), "
-    "lint sem erros e o GitHub Actions rodando tudo a cada mudança. Testado no Galaxy A25 (Android 16) em 27/11 e "
-    "29/11, sem travamentos.", P))
-h += itens([
-    "<b>Google + sessão:</b> entrar com Google → Perfil com nome e foto → fechar e abrir: entra direto.",
-    "<b>API + SQLite:</b> Home mostra “Lista atualizada pelo servidor”; no modo avião, “última lista salva”.",
-    "<b>Firebase:</b> favoritar e mostrar o dado em " + link(FB + "/firestore", "Firebase → Firestore") + ".",
-    "<b>Mapa:</b> aba Mapa → tocar num pino → Detalhes → “Como chegar”.",
-])
-h.append(Paragraph(
-    "Relatório completo: " + gh("docs/quinta/RELATORIO_QUINTA_PROGRAMACAO_MOVEL.pdf", "RELATORIO_QUINTA") +
-    " · Código: " + link(REPO), NOTA))
+    "O aplicativo conta com <b>44 testes automatizados</b> (estado, busca, persistência, reservas e planta do "
+    "salão), executados a cada alteração pelo GitHub Actions, além da análise estática (lint) sem erros. Os testes "
+    "manuais foram realizados em aparelho Samsung Galaxy A25 com Android 16, nos dias 27 e 29/11/2026, abrangendo "
+    "autenticação, sessão, uso sem conexão, mapa, reservas e área do restaurante, sem ocorrência de falhas.", P))
 
-gerar(os.path.join(RAIZ, "docs", "quinta", "RESUMO_QUINTA_PROGRAMACAO_MOVEL.pdf"),
-      "Rota do Sabor — Resumo de Programação e Dispositivos Móveis",
-      "Thiago Louback · Rota do Sabor · Programação e Dispositivos Móveis · Faculdade Nova Roma", h)
+h.append(Paragraph("7 CONSIDERAÇÕES FINAIS", H1))
+h.append(Paragraph(
+    "Todos os itens do roteiro da 2ª unidade foram implementados e integrados a um produto funcional, mantendo o "
+    "visual aprovado na unidade anterior. A organização em camadas facilitou a integração com o catálogo publicado "
+    "e com o serviço distribuído de reservas, desenvolvidos nas demais disciplinas. Como limitações, registram-se a "
+    "autenticação por Facebook e Apple em modo de demonstração e a dependência do serviço de reservas em execução "
+    "local para a realização de reservas.", P))
+
+h += referencias([
+    "ANDROID DEVELOPERS. <i>Jetpack Compose</i>. Disponível em: https://developer.android.com/compose. "
+    "Acesso em: 30 nov. 2026.",
+    "ANDROID DEVELOPERS. <i>Credential Manager</i>. Disponível em: "
+    "https://developer.android.com/identity/sign-in/credential-manager. Acesso em: 30 nov. 2026.",
+    "FIREBASE. <i>Firebase Authentication e Cloud Firestore</i>. Disponível em: https://firebase.google.com/docs. "
+    "Acesso em: 30 nov. 2026.",
+    "OSMDROID. <i>osmdroid: OpenStreetMap-Tools for Android</i>. Disponível em: https://github.com/osmdroid/osmdroid. "
+    "Acesso em: 30 nov. 2026.",
+])
+
+gerar_formal(os.path.join(RAIZ, "docs", "quinta", "RESUMO_QUINTA_PROGRAMACAO_MOVEL.pdf"),
+             "Rota do Sabor — Relatório técnico de Programação e Dispositivos Móveis", DISCIPLINA, h)
