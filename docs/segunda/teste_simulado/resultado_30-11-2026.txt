@@ -1,0 +1,79 @@
+Ana Souza: lista com 14 restaurantes
+Ana Souza: reserva Mesa 1 em bargaco (2026-12-02 19:00, 1 pessoas) → 201 via api-2
+Bruno Lima: lista com 14 restaurantes
+Bruno Lima: reserva Mesa 1 em leite (2026-12-03 19:00, 2 pessoas) → 201 via api-2
+Carla Melo: lista com 14 restaurantes
+Carla Melo: reserva Mesa 4 em kojima (2026-12-02 19:00, 3 pessoas) → 201 via api-2
+Diego Rocha: lista com 14 restaurantes
+Diego Rocha: reserva Mesa 4 em bargaco (2026-12-03 19:00, 4 pessoas) → 201 via api-2
+Elisa Costa: lista com 14 restaurantes
+Elisa Costa: reserva Mesa 1 em leite (2026-12-02 19:00, 1 pessoas) → 201 via api-2
+Fábio Nunes: lista com 14 restaurantes
+Fábio Nunes: reserva Mesa 1 em kojima (2026-12-03 19:00, 2 pessoas) → 201 via api-2
+Gabriela Reis: lista com 14 restaurantes
+Gabriela Reis: reserva Mesa 4 em bargaco (2026-12-02 20:00, 3 pessoas) → 201 via api-2
+Heitor Alves: lista com 14 restaurantes
+Heitor Alves: reserva Mesa 4 em leite (2026-12-03 20:00, 4 pessoas) → 201 via api-2
+Isabela Dias: lista com 14 restaurantes
+Isabela Dias: reserva Mesa 1 em kojima (2026-12-02 20:00, 1 pessoas) → 201 via api-2
+João Pedro Silva: lista com 14 restaurantes
+João Pedro Silva: reserva Mesa 1 em bargaco (2026-12-03 20:00, 2 pessoas) → 201 via api-2
+Karina Torres: lista com 14 restaurantes
+Karina Torres: reserva Mesa 4 em leite (2026-12-02 20:00, 3 pessoas) → 201 via api-2
+Lucas Barros: lista com 14 restaurantes
+Lucas Barros: reserva Mesa 4 em kojima (2026-12-03 20:00, 4 pessoas) → 201 via api-2
+Marina Freitas: lista com 14 restaurantes
+Marina Freitas: reserva Mesa 1 em bargaco (2026-12-02 21:00, 1 pessoas) → 201 via api-3
+Nicolas Pinto: lista com 14 restaurantes
+Nicolas Pinto: reserva Mesa 1 em leite (2026-12-03 21:00, 2 pessoas) → 201 via api-1
+Olívia Ramos: lista com 14 restaurantes
+Olívia Ramos: reserva Mesa 4 em kojima (2026-12-02 21:00, 3 pessoas) → 201 via api-3
+Paulo Cardoso: lista com 14 restaurantes
+Paulo Cardoso: reserva Mesa 4 em bargaco (2026-12-03 21:00, 4 pessoas) → 201 via api-1
+Quésia Monteiro: lista com 14 restaurantes
+Quésia Monteiro: reserva Mesa 1 em leite (2026-12-02 21:00, 1 pessoas) → 201 via api-3
+Rafael Gomes: lista com 14 restaurantes
+Rafael Gomes: reserva Mesa 1 em kojima (2026-12-03 21:00, 2 pessoas) → 201 via api-1
+Sabrina Lopes: lista com 14 restaurantes
+Sabrina Lopes: reserva Mesa 4 em bargaco (2026-12-02 12:00, 3 pessoas) → 201 via api-3
+Tiago Moura: lista com 14 restaurantes
+Tiago Moura: reserva Mesa 4 em leite (2026-12-03 12:00, 4 pessoas) → 201 via api-3
+Úrsula Prado: lista com 14 restaurantes
+Úrsula Prado: reserva Mesa 1 em kojima (2026-12-02 12:00, 1 pessoas) → 201 via api-3
+Vinícius Araújo: lista com 14 restaurantes
+Vinícius Araújo: reserva Mesa 1 em bargaco (2026-12-03 12:00, 2 pessoas) → 201 via api-3
+Wanessa Farias: lista com 14 restaurantes
+Wanessa Farias: reserva Mesa 4 em leite (2026-12-02 12:00, 3 pessoas) → 201 via api-3
+Xavier Brito: lista com 14 restaurantes
+Xavier Brito: reserva Mesa 4 em kojima (2026-12-03 12:00, 4 pessoas) → 201 via api-3
+Yasmin Cunha: lista com 14 restaurantes
+Yasmin Cunha: reserva Mesa 1 em bargaco (2026-12-02 13:00, 1 pessoas) → 201 via api-3
+Zeca Batista: lista com 14 restaurantes
+Zeca Batista: reserva Mesa 1 em leite (2026-12-03 13:00, 2 pessoas) → 201 via api-3
+Amanda Vieira: lista com 14 restaurantes
+Amanda Vieira: reserva Mesa 4 em kojima (2026-12-02 13:00, 3 pessoas) → 201 via api-3
+Bianca Leal: lista com 14 restaurantes
+Bianca Leal: reserva Mesa 4 em bargaco (2026-12-03 13:00, 4 pessoas) → 201 via api-3
+Caio Teixeira: lista com 14 restaurantes
+Caio Teixeira: reserva Mesa 1 em leite (2026-12-02 13:00, 1 pessoas) → 201 via api-3
+Daniela Ribeiro: lista com 14 restaurantes
+Daniela Ribeiro: reserva Mesa 1 em kojima (2026-12-03 13:00, 2 pessoas) → 201 via api-3
+Outro perfil tenta a mesma mesa/dia/horário → 409 (esperado 409)
+Mesmo pedido repetido (idempotência) → 200, mesma reserva
+6 pessoas numa mesa de 2 lugares → 400 (esperado 400)
+Perfil tenta cancelar reserva de outra pessoa → 403 (esperado 403)
+10 perfis ao mesmo tempo na mesma mesa → 1×201 e 9×409, atendidos por api-3, api-1, api-2
+"Minhas reservas" só traz as do próprio perfil (1)
+Restaurante com senha errada → 401 (esperado 401)
+Login Bargaço → 200 via api-3
+Painel bargaco: 10 reservas nos 2 dias (esperado 10), nenhuma de outro restaurante; sessão aceita por api-1, api-2
+Login Restaurante Leite → 200 via api-3
+Painel leite: 10 reservas nos 2 dias (esperado 10), nenhuma de outro restaurante; sessão aceita por api-1, api-2
+Login Kojima → 200 via api-3
+Painel kojima: 10 reservas nos 2 dias (esperado 10), nenhuma de outro restaurante; sessão aceita por api-1, api-2
+Bargaço tenta cancelar reserva do Leite → 403 (esperado 403)
+Painel sem login → 401 (esperado 401)
+Leite marca Mesa 2 ocupada 30 min → cliente vê espera de 30 min
+Leite cancela a própria reserva (cliente não apareceu) → 204
+
+FALHAS:

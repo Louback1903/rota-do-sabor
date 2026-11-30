@@ -4,5 +4,17 @@
     "restauranteId": "bargaco",
     "sal": "c4b98ec6cddf2bfcf761a28117122edb",
     "senhaHash": "1dd23f3718f90ce3350d27370e3654a4f4ef690a731693848d79c85c70e00b62"
+  },
+  {
+    "email": "dono.leite@rotadosabor.teste",
+    "restauranteId": "leite",
+    "sal": "d182550431735e669ee07873e20d5c60",
+    "senhaHash": "65c0de4d9f2cc54e3d905bce2cf178d4d4e909c9f86c342295ea7a8f96b5b080"
+  },
+  {
+    "email": "dono.kojima@rotadosabor.teste",
+    "restauranteId": "kojima",
+    "sal": "49f467872e1f633a0c6607c6bc47bc4c",
+    "senhaHash": "32b6e855407efb86f7ce119f38dd180d45184c5584e0ba2997ec0b8446ab3304"
   }
 ]

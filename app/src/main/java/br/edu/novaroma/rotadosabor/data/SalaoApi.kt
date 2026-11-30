@@ -17,7 +17,7 @@ data class PainelDono(val restauranteNome: String, val reservas: List<ReservaDoP
 
 // ÁREA DO RESTAURANTE — planta do salão (cliente) e painel do dono, no mesmo serviço de reservas (backend-sd/src/salao.js)
 // Métodos bloqueantes (rodar em Dispatchers.IO). Falha de rede → FalhaDeRede.
-class SalaoApi(private val urlBase: String = ConfigServidor.URL_BASE, private val timeoutMs: Int = 4000) {
+class SalaoApi(private val urlBase: String = ConfigServidor.URL_BASE, private val timeoutMs: Int = 8000) {
 
     // GET /restaurantes/:id/mesas — planta com as mesas já reservadas no dia/horário
     fun mesas(restauranteId: String, dataIso: String, horario: String): List<Mesa> {

@@ -16,9 +16,9 @@ if (file("google-services.json").exists()) {
 val chaveDaApi: String = rootProject.file("backend-sd/.chave")
     .takeIf { it.exists() }?.readText()?.trim().orEmpty()
 
-// Endereço do balanceador de reservas visto pelo aparelho. Padrão 127.0.0.1:3000 + "adb reverse tcp:3000 tcp:3000"
-// (funciona no celular pelo cabo USB e no emulador). Pelo Wi-Fi: servidorUrl=http://IP-DO-PC:3000 no gradle.properties
-val servidorUrl: String = (findProperty("servidorUrl") as String?) ?: "http://127.0.0.1:3000"
+// Endereço do balanceador de reservas. Padrão (2.3.0): serviço na nuvem (Render), funciona em qualquer rede, sem cabo.
+// Demonstração no PC: -PservidorUrl=http://127.0.0.1:3000 + "adb reverse tcp:3000 tcp:3000" (cabo USB ou emulador)
+val servidorUrl: String = (findProperty("servidorUrl") as String?) ?: "https://rota-do-sabor-reservas.onrender.com"
 
 android {
     namespace = "br.edu.novaroma.rotadosabor"
@@ -32,8 +32,8 @@ android {
         applicationId = "br.edu.novaroma.rotadosabor"
         minSdk = 24
         targetSdk = 36
-        versionCode = 7
-        versionName = "2.2.0"
+        versionCode = 8
+        versionName = "2.3.0"
 
         buildConfigField("String", "API_KEY", "\"$chaveDaApi\"")
         buildConfigField("String", "SERVIDOR_URL", "\"$servidorUrl\"")
