@@ -15,6 +15,7 @@ function criarBalanceador({
   limitePorMinuto = 300,
   intervaloSaudeMs = 2000,
   timeoutMs = 5000,
+  confiarProxy = false, // na nuvem (Render) todos chegam pelo proxy: o IP real vem no X-Forwarded-For
   log = false,
 }) {
   const nos = alvos.map((alvo, i) => {
@@ -98,7 +99,8 @@ function criarBalanceador({
 
   const servidor = http.createServer((req, res) => {
     if (req.url === '/balanceador/status') return responderJson(res, 200, estado());
-    const ip = req.socket.remoteAddress || 'desconhecido';
+    const repassado = confiarProxy && String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    const ip = repassado || req.socket.remoteAddress || 'desconhecido';
     if (limitado(ip)) {
       return responderJson(res, 429, { erro: 'Muitos pedidos. Tente de novo em instantes.' }, { 'Retry-After': '60' });
     }

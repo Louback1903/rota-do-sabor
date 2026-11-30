@@ -60,6 +60,7 @@ Regra do projeto: uma versão só vira **Lançada** depois do teste de aceitaç�
 | 2.0.1 | 2026-11-26 | Correções do teste no celular: busca sem acento, ícones do topo no tema claro, girar a tela sem perder o que foi digitado | Correção de bug, Interface | `fix/2.0.1-busca-tema-girar` · `v2.0.1` | Em revisão |
 | 2.1.0 | 2026-11-27 | Projeto único das 3 disciplinas: serviço de reservas distribuído (sexta), token do Firebase conferido no servidor, reserva duplicada recusada (409), regras do Firestore mais fortes | Back-end, Funcionalidade, Interface, Configuração, Correção de bug | PR #6 · `v2.1.0` | Em revisão |
 | 2.2.0 | 2026-11-29 | Área do restaurante (painel, reservas do dia, planta do salão) e reserva do cliente pela planta | Back-end, Funcionalidade, Interface | PR #9 · `v2.2.0` | Em revisão |
+| 2.3.0 | 2026-11-30 | Serviço de reservas na nuvem (Render): o app reserva por qualquer rede, sem cabo nem PC ligado | Back-end, Configuração | `feature/reservas-na-nuvem` | Em desenvolvimento |
 
 Autor de todas as versões: Thiago Louback. Revisão e aprovação técnica: o próprio aluno, nos Pull Requests.
 
@@ -68,6 +69,29 @@ Autor de todas as versões: Thiago Louback. Revisão e aprovação técnica: o p
 ### [Não lançado]
 
 Espaço para anotar o que está sendo feito antes de virar versão. Ao lançar, esta seção recebe o número da versão.
+
+---
+
+### [2.3.0] — em desenvolvimento (previsto para 03/12/2026)
+
+| Campo | Valor |
+|---|---|
+| Autor | Thiago Louback |
+| Ramo | `feature/reservas-na-nuvem` |
+| Mudanças | CM-037, CM-038 |
+| Situação | Em desenvolvimento: falta criar o serviço no Render e testar no celular fora do cabo |
+
+#### Adicionado
+- **Serviço de reservas no Render** (balanceador + 3 cópias), no mesmo `render.yaml` da API do catálogo (CM-037).
+- O app "acorda" o serviço ao abrir, porque no plano gratuito ele dorme sem uso (CM-038).
+
+#### Alterado
+- Endereço padrão das reservas: nuvem em vez de `127.0.0.1:3000` pelo cabo (CM-038).
+- Limite de pedidos conta pelo IP real de cada pessoa atrás do proxy do Render (CM-037).
+- Tempo limite dos pedidos do app: 8 s (CM-038). `versionName` 2.3.0 e `versionCode` 8.
+
+#### Testes
+- 48 testes do serviço (1 novo, limite atrás de proxy) e 44 do app passando.
 
 ---
 

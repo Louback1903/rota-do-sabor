@@ -118,6 +118,15 @@ O código veio do app feito na disciplina de Programação e Dispositivos Móvei
 | CM-034 | 2026-11-29 | Back-end (API) | **Área do restaurante no servidor de reservas** (origem: CM-011): login do dono com senha guardada como **hash scrypt com sal** (a senha nunca fica salva em texto); **sessão guardada no banco compartilhado**, então qualquer cópia (api-1/2/3) confere o login; planta do salão (mesas com posição, lugares e tempo de espera); reserva por **mesa da planta** (cada mesa só tem 1 reserva por dia e horário, na mesma transação); o dono só vê e mexe no próprio restaurante (403). Restaurantes cadastrados pela equipe (`npm run conta-restaurante`); contas de teste em `docs/RESTAURANTE_TESTE.md`. Achado nos testes: cópias subindo juntas num banco novo disputavam a criação das colunas novas; a migração agora roda numa transação. 9 testes novos | `backend-sd/src/salao.js`, `backend-sd/src/contasTeste.json`, `backend-sd/src/contaRestaurante.js` (novos), `backend-sd/src/app.js`, `backend-sd/test/salao.test.js` | 2.2.0 | Em revisão |
 | CM-035 | 2026-11-29 | Adição de funcionalidade + Interface | **No app:** botão "Sou restaurante parceiro" no login → **painel do restaurante** com a aba Reservas (dia, quem reservou, quantas mesas, horário, pessoas, cancelar) e a aba Salão e mesas (planta: arrastar, criar, renomear, mudar lugares, remover, marcar ocupada com 15/30/45/60 min de espera). **Na reserva do cliente:** a mesa é escolhida tocando na planta (mesas reservadas aparecem apagadas) e a pessoa diz quantas pessoas vão; sem servidor, volta a lista antiga e o app avisa. `versionName` 2.2.0, `versionCode` 7. 7 testes novos (`SalaoTest`) | `screens/DonoLoginScreen.kt`, `screens/DonoScreen.kt`, `screens/PlantaDoSalao.kt`, `viewmodel/DonoViewModel.kt`, `data/SalaoApi.kt`, `model/Salao.kt` (novos), `screens/ReservationScreen.kt`, `screens/LoginScreen.kt`, `navigation/AppNavigation.kt`, `data/ReservasApi.kt`, `data/ReservaRepository.kt`, `viewmodel/AppViewModel.kt`, `model/Reserva.kt` | 2.2.0 | Em revisão |
 
+### 4.7 Versão 2.3.0 — reservas na nuvem (o app funciona sem cabo)
+
+Motivo: na 2.2.0 o serviço de reservas rodava só no PC do aluno, e o celular chegava nele pelo cabo USB (`adb reverse`). Se o PC, o servidor ou o cabo caíssem, a reserva mostrava "servidor fora do ar". Para a apresentação pública de 03/12/2026, qualquer pessoa precisa conseguir reservar pela internet.
+
+| ID | Data | Tipo | Descrição | Arquivos principais | Versão | Situação |
+|---|---|---|---|---|---|---|
+| CM-037 | 2026-11-30 | Back-end (API) + Configuração | **Serviço de reservas publicado no Render**, no mesmo Blueprint da API do catálogo: balanceador + 3 cópias num só serviço (`npm run cluster`), chave do app pela variável `API_KEY`, verificação de saúde em `/saude`. **Limite de pedidos atrás de proxy:** na nuvem todos chegam pelo proxy do Render, então o balanceador passa a contar o limite pelo IP real (`X-Forwarded-For`, ligado por `CONFIAR_PROXY=1`); sem isso, o público inteiro dividiria os 300 pedidos/min. 1 teste novo (48 no serviço) | `render.yaml`, `backend-sd/src/balanceador.js`, `backend-sd/src/cluster.js`, `backend-sd/test/balanceador.test.js` | 2.3.0 | Em desenvolvimento |
+| CM-038 | 2026-11-30 | Configuração + Back-end (API) | **App aponta para a nuvem:** endereço padrão do serviço de reservas passa a ser `https://rota-do-sabor-reservas.onrender.com` (demonstração no PC continua com `-PservidorUrl=http://127.0.0.1:3000`). Ao abrir, o app "acorda" o serviço (`GET /saude`), porque no plano gratuito ele dorme sem uso; tempo limite dos pedidos de 3–4 s para 8 s (rede móvel). `versionName` 2.3.0, `versionCode` 8 | `app/build.gradle.kts`, `data/ReservasApi.kt`, `data/SalaoApi.kt`, `viewmodel/AppViewModel.kt` | 2.3.0 | Em desenvolvimento |
+
 ## 5. Resumo por tipo
 
 ### 5.1 Por versão
@@ -136,18 +145,18 @@ Observações:
 - Na 1.1.0 não houve mudança visual: o app aprovado foi mantido.
 - A CM-013 aparece na 1.1.1 e é reaplicada na 2.0.0. No total geral ela conta uma vez só.
 
-### 5.2 Total geral (1.0.0 a 2.2.0)
+### 5.2 Total geral (1.0.0 a 2.3.0)
 
 Mudanças mistas contam em mais de um tipo. CM-011 e CM-036 são só planejadas (seção 6).
 
 | Tipo pedido | Quantidade | IDs |
 |---|---|---|
 | Interface (layout, cor e texto) | 10 | CM-001, CM-002, CM-003, CM-007, CM-019, CM-020, CM-023, CM-029, CM-033, CM-035 |
-| Back-end (banco de dados e API) | 8 | CM-010, CM-016, CM-017, CM-018, CM-026, CM-027, CM-028, CM-034 |
+| Back-end (banco de dados e API) | 10 | CM-010, CM-016, CM-017, CM-018, CM-026, CM-027, CM-028, CM-034, CM-037, CM-038 |
 | Correção de bugs | 6 | CM-008, CM-013, CM-022, CM-023, CM-024, CM-032 |
 | Adição de funcionalidades | 9 | CM-004, CM-005, CM-006, CM-007, CM-014, CM-015, CM-019, CM-027, CM-035 |
-| Configuração (complemento) | 6 | CM-009, CM-012, CM-021, CM-025, CM-030, CM-031 |
-| **Total de mudanças registradas** | **34** | CM-001 a CM-035 (exceto CM-011, planejada) |
+| Configuração (complemento) | 8 | CM-009, CM-012, CM-021, CM-025, CM-030, CM-031, CM-037, CM-038 |
+| **Total de mudanças registradas** | **36** | CM-001 a CM-038 (exceto CM-011 e CM-036, planejadas) |
 
 ## 6. Mudanças planejadas (ideias ainda não aprovadas)
 

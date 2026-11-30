@@ -16,6 +16,7 @@ import br.edu.novaroma.rotadosabor.data.FalhaDeRede
 import br.edu.novaroma.rotadosabor.model.Mesa
 import br.edu.novaroma.rotadosabor.data.ResultadoReservar
 import br.edu.novaroma.rotadosabor.data.tokenDoFirebase
+import br.edu.novaroma.rotadosabor.data.acordarServidor
 import br.edu.novaroma.rotadosabor.model.OpcaoDia
 import br.edu.novaroma.rotadosabor.model.OpcaoMesa
 import br.edu.novaroma.rotadosabor.model.DadosRestaurantes
@@ -57,6 +58,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         atualizarRestaurantes()
+        viewModelScope.launch(Dispatchers.IO) { acordarServidor() }
     }
 
     // ← abertura do app e botão "Tentar de novo" da Home

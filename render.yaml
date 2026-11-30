@@ -1,4 +1,4 @@
-# Blueprint do Render: cria a API e o banco de dados de uma vez (Dashboard → New → Blueprint).
+# Blueprint do Render: cria a API do catálogo, o banco e o serviço de reservas (Dashboard → New → Blueprint).
 # Planos "free": a API dorme sem uso (primeira resposta demora ~1 min) e o banco gratuito expira depois de um tempo.
 databases:
   - name: rota-do-sabor-db
@@ -19,3 +19,22 @@ services:
         fromDatabase:
           name: rota-do-sabor-db
           property: connectionString
+
+  # Serviço de reservas (Sistemas Distribuídos): balanceador + 3 cópias da API num só serviço.
+  # O app fala só com o balanceador (porta $PORT); as cópias ficam internas. Banco SQLite no disco do serviço:
+  # no plano gratuito ele é apagado quando o serviço reinicia (reservas de teste somem; contas e mesas voltam sozinhas).
+  - type: web
+    name: rota-do-sabor-reservas
+    runtime: node
+    plan: free
+    rootDir: backend-sd
+    buildCommand: npm ci
+    startCommand: npm run cluster
+    healthCheckPath: /saude
+    envVars:
+      - key: API_KEY # mesma chave do arquivo backend-sd/.chave do PC (o app é compilado com ela)
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        value: rota-do-sabor-f38e4
+      - key: CONFIAR_PROXY
+        value: "1"

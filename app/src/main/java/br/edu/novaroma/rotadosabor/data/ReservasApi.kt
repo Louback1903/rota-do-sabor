@@ -58,7 +58,7 @@ interface ReservasApi {
 // "Authorization: Bearer ..." e o servidor confere a assinatura do Google (SEGURANÇA DO FIREBASE).
 class HttpReservasApi(
     private val urlBase: String = ConfigServidor.URL_BASE,
-    private val timeoutMs: Int = 3000,
+    private val timeoutMs: Int = 8000, // nuvem: margem para a rede móvel
     private val tokenFirebase: () -> String? = { null }
 ) : ReservasApi {
 
@@ -137,6 +137,12 @@ class HttpReservasApi(
 }
 
 // Uma chamada HTTP ao serviço de reservas (usada também pela área do restaurante, SalaoApi.kt).
+// ← AppViewModel na abertura do app: "acorda" o serviço na nuvem (plano grátis dorme sem uso e leva ~1 min
+// para voltar), assim ele já está de pé quando a pessoa chega na reserva. Falha aqui é ignorada.
+fun acordarServidor(urlBase: String = ConfigServidor.URL_BASE) {
+    runCatching { chamarServidor(urlBase, "GET", "/saude", timeoutMs = 90_000) }
+}
+
 // Sempre manda a chave de API. Erro de rede, timeout, 429 e 5xx viram FalhaDeRede; os outros status voltam para quem chamou.
 internal fun chamarServidor(
     urlBase: String,

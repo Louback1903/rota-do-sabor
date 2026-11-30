@@ -28,6 +28,25 @@ O app já vem apontando para a API do Render, nos builds `debug` e `release`. O 
 | A API "dorme" depois de uns 15 minutos sem uso | A primeira resposta pode levar cerca de 1 minuto | Abrir `/saude` antes de apresentar ou testar |
 | O banco gratuito expira depois de algumas semanas | Os dados do Render somem | Publicar perto da data da apresentação e conferir o `/saude` |
 
+## 1.1 Deploy do serviço de reservas no Render (2.3.0)
+
+O serviço de reservas (`backend-sd/`, da cadeira de sexta) está no mesmo `render.yaml`. Na nuvem, o celular reserva por Wi-Fi ou 4G, sem cabo e sem o PC ligado.
+
+| Item | Valor |
+|---|---|
+| Nome do serviço | `rota-do-sabor-reservas` |
+| Pasta | `backend-sd/` |
+| Build / início | `npm ci` / `npm run cluster` (balanceador + 3 cópias no mesmo serviço) |
+| Saúde | `GET /saude` |
+| Variáveis | `API_KEY` = conteúdo de `backend-sd/.chave` do PC (o app é compilado com essa chave) · `FIREBASE_PROJECT_ID=rota-do-sabor-f38e4` · `CONFIAR_PROXY=1` |
+| Endereço usado pelo app | `https://rota-do-sabor-reservas.onrender.com` |
+
+| Limite do plano gratuito | Efeito | Como o projeto lida |
+|---|---|---|
+| Dorme depois de ~15 min sem uso | A primeira resposta demora até ~1 min | O app chama `/saude` ao abrir, para acordar o serviço antes da reserva |
+| Disco apagado ao reiniciar | Reservas de teste somem | Contas dos restaurantes e mesas são recriadas sozinhas ao ligar |
+| Sem terminal interativo | Os comandos `derrubar` / `subir` não existem na nuvem | A demonstração de tolerância a falhas continua no PC (`npm run cluster`) |
+
 ## 2. Checklist antes de publicar
 
 | Item | Como conferir |

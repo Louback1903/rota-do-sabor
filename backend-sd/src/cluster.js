@@ -51,6 +51,7 @@ const alvos = Array.from({ length: quantidade }, (_, i) => `http://127.0.0.1:${p
 const { servidor, estado, verificarSaude } = criarBalanceador({
   alvos,
   limitePorMinuto: Number(process.env.LIMITE_POR_MINUTO) || 300,
+  confiarProxy: process.env.CONFIAR_PROXY === '1',
   log: true,
 });
 servidor.listen(porta, '0.0.0.0', () => {

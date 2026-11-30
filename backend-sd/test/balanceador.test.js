@@ -8,7 +8,7 @@ const { criarApp } = require('../src/app');
 const { criarBalanceador } = require('../src/balanceador');
 
 // Sobe N cópias da API (cada uma com seu nome, todas no MESMO banco) e um balanceador na frente
-async function comCluster(fn, { copias = 3, limitePorMinuto = 1000 } = {}) {
+async function comCluster(fn, { copias = 3, limitePorMinuto = 1000, confiarProxy = false } = {}) {
   const dbPath = path.join(os.tmpdir(), `rota-teste-${crypto.randomUUID()}.db`);
   const servidores = [];
   for (let i = 1; i <= copias; i++) {
@@ -17,7 +17,7 @@ async function comCluster(fn, { copias = 3, limitePorMinuto = 1000 } = {}) {
     servidores.push(s);
   }
   const alvos = servidores.map((s) => `http://127.0.0.1:${s.address().port}`);
-  const bal = criarBalanceador({ alvos, limitePorMinuto, intervaloSaudeMs: 100_000 });
+  const bal = criarBalanceador({ alvos, limitePorMinuto, confiarProxy, intervaloSaudeMs: 100_000 });
   await new Promise((r) => bal.servidor.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${bal.servidor.address().port}`;
   try {
@@ -111,6 +111,18 @@ test('THROTTLING: acima do limite por minuto responde 429', () =>
       assert.deepEqual(status, [200, 200, 200, 200, 200, 429, 429]);
     },
     { limitePorMinuto: 5 }
+  ));
+
+test('THROTTLING atrás de proxy (nuvem): cada pessoa tem o próprio limite pelo X-Forwarded-For', () =>
+  comCluster(
+    async ({ base }) => {
+      const pedir = (ip) => fetch(`${base}/restaurantes`, { headers: { 'X-Forwarded-For': `${ip}, 10.0.0.1` } });
+      const ana = [];
+      for (let i = 0; i < 3; i++) ana.push((await pedir('200.1.1.1')).status);
+      assert.deepEqual(ana, [200, 200, 429]);
+      assert.equal((await pedir('200.2.2.2')).status, 200);
+    },
+    { limitePorMinuto: 2, confiarProxy: true }
   ));
 
 test('GET /balanceador/status lista as cópias e quantos pedidos cada uma atendeu', () =>
