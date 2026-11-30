@@ -1,43 +1,72 @@
 # Rota do Sabor
 
-App Android (Kotlin + Jetpack Compose): um guia de restaurantes do Recife. Tem favoritos, reserva de mesa, perfil, mapa e "Como chegar".
-**Projeto único da N2 de 3 disciplinas** da Faculdade Nova Roma (Thiago Louback):
+**Guia de restaurantes do Recife para Android**: encontre onde comer, veja fotos, salve favoritos, trace a rota e **reserve a mesa escolhendo o lugar na planta do salão**. O restaurante tem um painel próprio para acompanhar as reservas e organizar o salão.
 
-| Disciplina | O que ela pede | O que ela pôs no projeto | Documentos |
+[![CI](https://github.com/Louback1903/rota-do-sabor/actions/workflows/ci.yml/badge.svg)](https://github.com/Louback1903/rota-do-sabor/actions/workflows/ci.yml)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-2.2.0-8A4B12)
+![Android](https://img.shields.io/badge/Android-Kotlin%20%2B%20Compose-3DDC84?logo=android&logoColor=white)
+![API](https://img.shields.io/badge/API-FastAPI%20no%20Render-009688?logo=fastapi&logoColor=white)
+![Reservas](https://img.shields.io/badge/reservas-Node.js%20%2B%20balanceador-339933?logo=nodedotjs&logoColor=white)
+![Firebase](https://img.shields.io/badge/login-Firebase%20%2B%20Google-FFCA28?logo=firebase&logoColor=black)
+![Testes](https://img.shields.io/badge/testes-99%20passando-2E7D32)
+
+> Projeto integrador da N2 da **Faculdade Nova Roma** (Recife, 2026), feito por **Thiago Louback**. Um único projeto atende a **3 disciplinas**.
+
+## Para o professor: comece por aqui
+
+| Disciplina | Dia | O que esta disciplina construiu | Relatório |
 |---|---|---|---|
-| **Programação e Dispositivos Móveis** (quinta) | Road Map: Google Auth, sessão, APIs, SQLite, Firebase, mapas | O app Android inteiro | [docs/quinta](docs/quinta/) |
-| **Configuração e Manutenção de SW** (segunda) | Git, deploy, controle de versões e de mudanças, manual x automação | Git/GitHub, CI, API do catálogo publicada no Render, documentos | [docs/segunda](docs/segunda/) |
-| **Sistemas Distribuídos** (sexta) | 2 conceitos de SD no projeto mobile | Serviço de reservas com balanceador, segurança do Firebase, concorrência e tolerância a falhas | [docs/sexta](docs/sexta/) |
+| **Programação e Dispositivos Móveis** | quinta | O app Android: login Google, sessão, SQLite, Firebase, API, mapa | [docs/quinta](docs/quinta/README.md) · [PDF](docs/quinta/RELATORIO_QUINTA_PROGRAMACAO_MOVEL.pdf) |
+| **Configuração e Manutenção de Software** | segunda | Git e GitHub, CI, deploy no Render, controle de versões e de mudanças | [docs/segunda](docs/segunda/README.md) · [PDF](docs/segunda/RELATORIO_SEGUNDA_CONFIG_MANUTENCAO.pdf) |
+| **Sistemas Distribuídos** | sexta | Serviço de reservas com balanceador de carga, 3 réplicas e segurança do Firebase | [docs/sexta](docs/sexta/README.md) · [PDF](docs/sexta/RELATORIO_SEXTA_SISTEMAS_DISTRIBUIDOS.pdf) |
 
-## O ecossistema
+Atalhos: [Commits](https://github.com/Louback1903/rota-do-sabor/commits/main) · [Pull Requests](https://github.com/Louback1903/rota-do-sabor/pulls?q=is%3Apr) · [Tags de versão](https://github.com/Louback1903/rota-do-sabor/tags) · [Integração contínua](https://github.com/Louback1903/rota-do-sabor/actions) · [API no ar](https://rota-do-sabor-api.onrender.com/docs)
 
+## O app
+
+| Início | Detalhes | Busca |
+|:---:|:---:|:---:|
+| <img src="docs/imagens/app_home.jpg" width="230" alt="Tela inicial com a lista de restaurantes"> | <img src="docs/imagens/app_detalhes.jpg" width="230" alt="Detalhes do restaurante"> | <img src="docs/imagens/app_busca.jpg" width="230" alt="Busca por nome, categoria ou bairro"> |
+| **Mapa** | **Reserva pela planta do salão** | **Painel do restaurante** |
+| <img src="docs/imagens/app_mapa.jpg" width="230" alt="Mapa com os restaurantes"> | <img src="docs/imagens/app_planta_reserva.jpg" width="230" alt="Cliente escolhe a mesa na planta"> | <img src="docs/imagens/app_painel_restaurante.jpg" width="230" alt="Dono organiza o salão e marca mesa ocupada"> |
+
+## Em números
+
+| Versões | Mudanças registradas | Pull Requests | Testes automáticos | Restaurantes |
+|:---:|:---:|:---:|:---:|:---:|
+| **7** (1.0.0 → 2.2.0) | **35** (CM-001 a CM-035) | **9** | **99** (44 app · 8 catálogo · 47 reservas) | **14** do Recife |
+
+## Como as peças conversam
+
+```mermaid
+flowchart LR
+    APP["📱 App Android<br/>Kotlin + Compose<br/>SQLite no aparelho"]
+    FB["🔐 Firebase<br/>Login Google + Firestore"]
+    CAT["🍽️ API do catálogo<br/>FastAPI + PostgreSQL<br/>(Render)"]
+    LB["⚖️ Balanceador :3000"]
+    A1["api-1"]
+    A2["api-2"]
+    A3["api-3"]
+    DB[("🗄️ Banco único<br/>transação → 409")]
+
+    APP -- "login" --> FB
+    APP -- "GET /restaurantes" --> CAT
+    APP -- "POST /reservas<br/>token + chave do app" --> LB
+    LB --> A1 & A2 & A3
+    A1 & A2 & A3 --> DB
+    A1 & A2 & A3 -. "confere o token" .-> FB
 ```
-                         ┌──────────────── Firebase (Google) ───────────────┐
-                         │  Authentication (login Google) · Cloud Firestore  │
-                         └──────▲──────────────────────────────▲────────────┘
-                                │ token do login                │ chaves públicas
-                                │ + dados da pessoa             │ (confere o token)
-┌──────────────────────┐        │                               │
-│   App Android        │────────┘                               │
-│   (quinta)           │── GET /restaurantes ──► API do catálogo (segunda)
-│   SQLite no aparelho │                         FastAPI + PostgreSQL · Render
-│   Mapa (osmdroid)    │
-│                      │── POST /reservas ─────► Balanceador :3000 (sexta)
-└──────────────────────┘   (token + X-API-Key)    ├─► api-1 ┐
-                                                  ├─► api-2 ├─► banco único (transação → 409)
-                                                  └─► api-3 ┘
-```
 
-| Peça | Pasta | Onde roda |
-|---|---|---|
-| App Android | [`app/`](app/) | Celular (APK de debug ou release) |
-| API do catálogo (restaurantes) | [`backend/`](backend/) | **Render**: https://rota-do-sabor-api.onrender.com (saúde em `/saude`, documentação em `/docs`) |
-| Serviço de reservas (SD) | [`backend-sd/`](backend-sd/) | PC do aluno: balanceador na porta 3000 + 3 cópias (`npm run cluster`) |
-| Login e nuvem | [`firebase/`](firebase/) (regras) | Firebase, projeto `rota-do-sabor-f38e4` |
-| Integração contínua | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | GitHub Actions: testes, lint e build do app + testes das 2 APIs |
+| Peça | Pasta | Disciplina | Onde roda |
+|---|---|---|---|
+| App Android | [`app/`](app/) | quinta | Celular |
+| API do catálogo (restaurantes) | [`backend/`](backend/) | segunda | **Render**: https://rota-do-sabor-api.onrender.com (documentação em `/docs`) |
+| Serviço de reservas | [`backend-sd/`](backend-sd/) | sexta | Balanceador na porta 3000 + 3 réplicas (`npm run cluster`) |
+| Regras do Firestore | [`firebase/`](firebase/) | sexta | Firebase |
+| Integração contínua | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | segunda | GitHub Actions: testes, lint e build a cada envio |
+| Documentos das disciplinas | [`docs/`](docs/) | todas | Relatórios, controles de versão e de mudança, testes |
 
-Versão atual: **2.2.0** (área do restaurante: painel do dono e reserva pela planta do salão). O histórico está em [CONTROLE_DE_VERSOES.md](docs/segunda/CONTROLE_DE_VERSOES.md).
-Para testar como restaurante, use a conta de demonstração em [docs/RESTAURANTE_TESTE.md](docs/RESTAURANTE_TESTE.md).
+Para testar como restaurante, use as contas de demonstração em [docs/RESTAURANTE_TESTE.md](docs/RESTAURANTE_TESTE.md).
 
 ## Limitações conhecidas
 - **Login:** só o **Google** é real. O login por e-mail é validado no aparelho. **Facebook e Apple** continuam em demonstração.
