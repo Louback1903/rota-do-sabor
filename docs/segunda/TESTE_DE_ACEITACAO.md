@@ -162,6 +162,14 @@ Antes do teste com o usuário final, o roteiro foi executado pelo cabo USB (adb)
 
 Dados de teste: conta e reservas de teste criadas durante o teste foram canceladas/apagadas no servidor ao final.
 
+## Teste simulado com 30 perfis e 3 restaurantes (30/11/2026)
+
+Executado pelo assistente de desenvolvimento contra o serviço real de reservas (balanceador + 3 cópias), com **30 perfis de cliente fictícios** e **3 restaurantes** (Bargaço, Restaurante Leite e Kojima). Cada perfil abriu a lista e a planta do salão e reservou uma mesa; depois foram provocados mesa repetida, repetição do mesmo pedido, grupo maior que a mesa, cancelamento de reserva alheia, 10 perfis disputando a mesma mesa ao mesmo tempo, senha errada e um restaurante mexendo em outro. A cópia api-2 foi desligada e religada durante o teste.
+
+**Resultado: 157 requisições, 77 de 77 verificações aprovadas, nenhuma falha;** todas as reservas de teste foram canceladas no fim. Gráficos e quadro por perfil em [`teste_simulado/QUADRO_ESTATISTICO_TESTE_SIMULADO.pdf`](teste_simulado/QUADRO_ESTATISTICO_TESTE_SIMULADO.pdf).
+
+> Os perfis são simulados: o teste mede o sistema com vários usuários, mas **não substitui** a aprovação do usuário final real (quadro abaixo).
+
 ## Resultado
 - ☐ **APROVADO** — a versão pode ser lançada
 - ☐ **REPROVADO** — corrigir e testar de novo (anotar quais itens falharam)

@@ -1,15 +1,15 @@
 # Restaurante de teste — área do restaurante (versão 2.2.0)
 
-Conta de **demonstração** para entrar no painel do restaurante. Ela só existe no servidor de reservas que roda
-no seu PC (`backend-sd`). Não é uma conta do Google nem de nenhum serviço de fora.
+Contas de **demonstração** para entrar no painel do restaurante. Elas só existem no servidor de reservas que roda
+no seu PC (`backend-sd`). Não são contas do Google nem de nenhum serviço de fora.
 
-| Campo | Valor |
-|---|---|
-| Restaurante | **Bargaço** |
-| E-mail | `dono.bargaco@rotadosabor.teste` |
-| Senha | `Bargaco@2026` |
+| Restaurante | E-mail | Senha |
+|---|---|---|
+| **Bargaço** | `dono.bargaco@rotadosabor.teste` | `Bargaco@2026` |
+| **Restaurante Leite** | `dono.leite@rotadosabor.teste` | `Leite@2026` |
+| **Kojima** | `dono.kojima@rotadosabor.teste` | `Kojima@2026` |
 
-> A senha fica no servidor só como hash scrypt (`backend-sd/src/contasTeste.json`). Use esta conta apenas para
+> A senha fica no servidor só como hash scrypt (`backend-sd/src/contasTeste.json`). Use estas contas apenas para
 > teste e apresentação.
 
 ## Antes de entrar (o servidor precisa estar ligado)
