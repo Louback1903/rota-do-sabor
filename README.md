@@ -61,20 +61,20 @@ adb reverse tcp:3000 tcp:3000                      # celular no cabo USB alcanç
 Pelo Wi-Fi, ponha `servidorUrl=http://IP-DO-PC:3000` no `gradle.properties` e gere o APK de novo. O APK de **release** (assinado) é gerado conforme [DEPLOY.md](docs/segunda/DEPLOY.md).
 
 ## Fluxo de trabalho no Git
-- `main` está sempre estável. Cada versão recebe uma tag (`v1.0.0` … `v2.0.1`, `v2.1.0`), pela regra SemVer.
+- `main` está sempre estável. Cada versão recebe uma tag (`v1.0.0` … `v2.2.0`), pela regra SemVer.
 - As mudanças são feitas em branches `feature/*`, `fix/*`, `release/*`, `docs/*` ou `chore/*` e entram por **Pull Request**. O modelo está em `.github/pull_request_template.md`.
 - Commits em português, um assunto por commit, citando o ID da mudança (ex.: `CM-026`).
 
 ## Documentos (`docs/`)
-- **Quinta:**
-  - [N2_PROGRAMACAO_DISPOSITIVOS_MOVEIS.md](docs/quinta/N2_PROGRAMACAO_DISPOSITIVOS_MOVEIS.md): itens do Road Map e onde estão no código.
-- **Segunda:**
-  - [CONTROLE_DE_VERSOES.md](docs/segunda/CONTROLE_DE_VERSOES.md)
-  - [CONTROLE_DE_MUDANCAS.md](docs/segunda/CONTROLE_DE_MUDANCAS.md)
-  - [TESTE_DE_ACEITACAO.md](docs/segunda/TESTE_DE_ACEITACAO.md)
-  - [DEPLOY.md](docs/segunda/DEPLOY.md)
-- **Sexta:**
-  - [CONCEITOS_SD.md](docs/sexta/CONCEITOS_SD.md)
-  - [RELATORIO_IMPLEMENTACAO.md](docs/sexta/RELATORIO_IMPLEMENTACAO.md)
-  - [PASSO_A_PASSO_FIREBASE_SEXTA.md](docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md)
+
+Cada cadeira tem uma pasta. Ao abrir a pasta no GitHub, o **README** dela é o relatório principal. O PDF é a mesma coisa pronta para imprimir.
+
+| Cadeira | Relatório principal | PDF | Outros documentos |
+|---|---|---|---|
+| **Quinta**: Programação e Dispositivos Móveis | [docs/quinta](docs/quinta/README.md) | [RELATORIO_QUINTA_PROGRAMACAO_MOVEL.pdf](docs/quinta/RELATORIO_QUINTA_PROGRAMACAO_MOVEL.pdf) | [Guia técnico do app](docs/quinta/N2_PROGRAMACAO_DISPOSITIVOS_MOVEIS.md) |
+| **Segunda**: Configuração e Manutenção de Software | [docs/segunda](docs/segunda/README.md) | [RELATORIO_SEGUNDA_CONFIG_MANUTENCAO.pdf](docs/segunda/RELATORIO_SEGUNDA_CONFIG_MANUTENCAO.pdf) | [Controle de Versões](docs/segunda/CONTROLE_DE_VERSOES.md) ([PDF](docs/segunda/DOCUMENTO_CONTROLE_DE_VERSOES.pdf)) · [Controle de Mudanças](docs/segunda/CONTROLE_DE_MUDANCAS.md) ([PDF](docs/segunda/DOCUMENTO_CONTROLE_DE_MUDANCAS.pdf)) · [Deploy](docs/segunda/DEPLOY.md) · [Teste de aceitação](docs/segunda/TESTE_DE_ACEITACAO.md) |
+| **Sexta**: Sistemas Distribuídos | [docs/sexta](docs/sexta/README.md) | [RELATORIO_SEXTA_SISTEMAS_DISTRIBUIDOS.pdf](docs/sexta/RELATORIO_SEXTA_SISTEMAS_DISTRIBUIDOS.pdf) | [Conceitos de SD](docs/sexta/CONCEITOS_SD.md) · [Relatório de implementação](docs/sexta/RELATORIO_IMPLEMENTACAO.md) · [Segurança do Firebase](docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md) |
+
 - [CHANGELOG.md](CHANGELOG.md): resumo por versão.
+- [docs/RESTAURANTE_TESTE.md](docs/RESTAURANTE_TESTE.md): contas de demonstração dos restaurantes.
+- Os PDFs são gerados a partir dos `.md` por `python docs/fonte_relatorios/md_para_pdf.py`.
