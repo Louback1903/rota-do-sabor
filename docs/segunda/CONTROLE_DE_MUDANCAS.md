@@ -139,6 +139,7 @@ Mudanças CM-001 a CM-008 foram feitas **antes** do Git, durante o desenvolvimen
 | ID | Tipo | Descrição | Observação |
 |---|---|---|---|
 | CM-011 | Adição de funcionalidade | Área para o dono do restaurante cadastrar e divulgar o próprio restaurante | Atende o público "donos de restaurantes" |
+| CM-033 | Interface (texto) | Mensagem do 409 dizer "Essa mesa já está reservada nesse dia e horário" em vez de "por outra pessoa" (vale também quando a própria pessoa repete) | Achado no teste de aceitação da 2.1.0 (item 20) |
 
 ## 5. Modelo para registrar uma nova mudança
 

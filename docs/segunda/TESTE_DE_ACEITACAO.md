@@ -5,7 +5,7 @@ Parte **manual** do processo: quem decide se a versão está boa é o **usuário
 
 | Campo | Valor |
 |---|---|
-| Versão testada | 2.0.1 (app + API no Render + Firebase) |
+| Versão testada | 2.1.0 (app + API no Render + Firebase + serviço de reservas) |
 | Data do teste | ____ / ____ / ________ |
 | Quem testou (nome e perfil: visitante / morador / dono de restaurante) | ____________________ |
 | Aparelho e versão do Android | ____________________ |
@@ -15,6 +15,7 @@ Parte **manual** do processo: quem decide se a versão está boa é o **usuário
 - A API gratuita do Render "dorme" sem uso. Se o app estiver parado há um tempo, a **primeira abertura pode demorar até 1 minuto** para trazer os dados do servidor; nesse intervalo o app já mostra os restaurantes do aparelho. Isso é esperado, não é falha.
 - **Login:** o botão **Google** usa a conta Google de verdade de quem testa (item 18). O cadastro por **e-mail** é validado só no aparelho (aceita qualquer e-mail com "@"), e os botões **Facebook e Apple** continuam em demonstração (entram com conta de exemplo). Isso é esperado (limitação conhecida, ver README) e **não é falha**.
 - Antes de testar, abra uma vez `https://rota-do-sabor-api.onrender.com/saude` no navegador do celular para "acordar" a API.
+- **Desde a 2.1.0** as reservas passam pelo serviço de reservas: no PC, `cd backend-sd` → `npm run cluster`; com o celular no cabo, `adb reverse tcp:3000 tcp:3000`.
 
 ## Roteiro
 Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mudança (tipo *Correção de bug*) no [CONTROLE_DE_MUDANCAS.md](CONTROLE_DE_MUDANCAS.md).
@@ -40,6 +41,45 @@ Marque **OK** ou **Falhou** e anote o que viu. Se falhar, registre como nova mud
 | 17 | Fazer uma reserva, tocar em **"Ver minhas reservas"** e depois na aba **Home** | A aba Home mostra a lista de restaurantes (não o Perfil) — correção CM-013 | ☐ | ☐ | |
 | 18 | **(2.0.0, Google)** Sair, tocar no **G** e escolher a própria conta Google | Entra com o **nome, e-mail e foto** da conta Google no Perfil, com o aviso "Conta Google · dados salvos no aparelho e na nuvem" | ☐ | ☐ | |
 | 19 | **(2.0.0, nuvem)** Logado com Google, favoritar um restaurante, **Sair** e entrar de novo com o Google | O favorito volta (veio do Firestore) | ☐ | ☐ | |
+| 20 | **(2.1.0, concorrência)** Reservar de novo a mesma mesa, dia e horário | Aviso de horário já reservado (servidor responde 409); nada é criado | ☐ | ☐ | |
+| 21 | **(2.1.0, balanceamento)** No terminal do servidor digitar `derrubar 1` e fazer outra reserva | A reserva é confirmada por outra cópia (failover) | ☐ | ☐ | |
+| 22 | **(2.1.0, sem servidor)** Desligar o servidor (ou tirar o cabo) e tentar reservar | "Sem conexão com o servidor. A reserva não foi feita" | ☐ | ☐ | |
+| 23 | **(2.1.0, conta e-mail)** Entrar com uma conta de e-mail e reservar | Reserva confirmada pelo servidor como conta local | ☐ | ☐ | |
+
+## Execução do roteiro — versão 2.1.0 (28/11/2026)
+
+Roteiro completo executado pelo cabo USB no **Galaxy A25 (Android 16)**, com o serviço de reservas ligado no PC (balanceador + 3 cópias) e a API do Render no ar. Conta Google do aluno; ele mesmo escolheu a conta na janela do Google (item 18). Registro de erros do Android acompanhado: **nenhum travamento e nenhum erro de permissão do Firestore** (regras novas publicadas em 28/11).
+Quem executou: o aluno, com apoio do assistente pelo cabo USB. **A aprovação final continua sendo do usuário final** (quadro "Resultado" no fim).
+
+| # | Resultado | O que foi visto |
+|---|---|---|
+| 1 | OK | Tela de login com a logomarca |
+| 2 | OK | Cadastro (conta de teste) levou à Home com "Lista atualizada pelo servidor" |
+| 3 | OK | Categoria Pizza: só Magalhães Pizza e Lupi Pizzeria |
+| 4 | OK | Busca "Tio": só o Tio Pepe |
+| 5 | OK | Detalhes com foto, endereço com bairro, descrição e galeria |
+| 6 | OK | Tio Pepe entrou em Favoritos e saiu ao desmarcar |
+| 7 | OK | "Como chegar" → Google Maps abriu (pediu o ponto de partida porque o Maps está sem permissão de localização) |
+| 8 | OK | Bargaço, Dom. 29/11, 12:00, mesa para 2: "Reserva confirmada" (201) e em "Minhas reservas" |
+| 9 | OK | Com 2 reservas, cancelar a das 13:00 removeu só ela (204 no servidor) |
+| 10 | OK | Endereço salvo ("Dados salvos.") e mantido depois de fechar e abrir o app; depois voltou ao valor original |
+| 11 | Não testado | Abriria a galeria de fotos pessoal do dono do aparelho |
+| 12 | OK | "Sair" levou ao login; o Voltar fechou o app |
+| 13 | OK | Tema claro e escuro legíveis, com terracota, oliva e dourado |
+| 14 | OK | Fechado à força e aberto de novo: entrou direto na Home, com reserva e favoritos |
+| 15 | OK | Modo avião: "Sem conexão: mostrando a última lista salva" com a lista; sem modo avião, "Tentar de novo" → "Lista atualizada pelo servidor" |
+| 16 | OK | Pino no Pina abriu os Detalhes do Kojima |
+| 17 | OK | Depois de "Ver minhas reservas", a aba Home mostrou a lista |
+| 18 | OK | Entrou pelo **G** com a conta Google: nome, foto e "Conta Google · dados salvos no aparelho e na nuvem" |
+| 19 | OK | Depois de Sair e entrar de novo pelo Google, os favoritos voltaram do Firestore e a reserva voltou do servidor |
+| 20 | OK | Mesma mesa de novo: "Esse horário já foi reservado…" (409 na api-2) |
+| 21 | OK | `derrubar 1` → api-1 saiu da fila; a reserva foi confirmada pela api-3 |
+| 22 | OK | Sem o servidor: "Sem conexão com o servidor. A reserva não foi feita" |
+| 23 | OK | Conta de e-mail reservou (201) e cancelou (204) como conta local |
+
+**Resumo: 22 OK, 1 não testado (11), nenhuma falha.**
+**Observação (não é falha):** no item 20, a mensagem diz "reservado por outra pessoa" mesmo quando é a própria pessoa repetindo a reserva. Registrada como melhoria planejada **CM-033** no [CONTROLE_DE_MUDANCAS.md](CONTROLE_DE_MUDANCAS.md).
+Dados de teste: todas as reservas de teste foram canceladas; o favorito e o endereço de teste foram desfeitos; o modo avião e o tema voltaram como estavam.
 
 ## Teste da versão 2.0.1 sem internet (26/11/2026, manhã)
 
