@@ -20,7 +20,7 @@ h += itens([
     "ecossistema.",
     "<b>Deploy:</b> a <b>API do catálogo</b> (FastAPI + PostgreSQL) está publicada no <b>Render</b> e é de onde o app "
     "tira a lista de restaurantes. O APK de release é assinado com uma chave que fica fora do Git.",
-    "<b>Controle de versões e de mudanças:</b> cada mudança tem um ID (CM-001 a CM-031), tipo (Interface, Back-end, "
+    "<b>Controle de versões e de mudanças:</b> cada mudança tem um ID (CM-001 a CM-035), tipo (Interface, Back-end, "
     "Correção de bug, Funcionalidade, Configuração), versão SemVer e estado.",
     "<b>Manual x automação</b> e <b>teste de aceitação</b> com o usuário final.",
 ])
@@ -49,7 +49,7 @@ h.append(tabela([
      "Roda a cada push e PR", "GitHub Actions"],
     [gh(".github/pull_request_template.md"), "Checklist de todo Pull Request (ID da mudança, testes, documentos).",
      "GitHub", "GitHub"],
-    [gh("app/build.gradle.kts"), "Número da versão (2.1.0 / código 6) e assinatura do APK de release lendo "
+    [gh("app/build.gradle.kts"), "Número da versão (2.2.0 / código 7) e assinatura do APK de release lendo "
                                  "<font face='Mono'>keystore.properties</font> (fora do Git).", "Gradle", "PC / CI"],
     [gh(".gitignore") + " · " + gh(".gitattributes"), "Mantêm chaves, senhas e arquivos gerados fora do Git; "
                                                      "imagens, PDFs e DOCX tratados como binários.", "Git", "—"],
@@ -109,10 +109,18 @@ h.append(tabela([
      "CM-022 a CM-025", link(f"{REPO}/pull/5", "#5")],
     [link(f"{REPO}/tree/v2.1.0", "v2.1.0"), "27/11", "<b>Projeto único das 3 disciplinas</b>: serviço de reservas da sexta, segurança do "
      "Firebase, CI do serviço de reservas, documentos por disciplina", "CM-026 a CM-032",
-     link(f"{REPO}/pull/6", "#6") + " (teste de aceitação pendente)"],
+     link(f"{REPO}/pull/6", "#6") + " · documentos " + link(f"{REPO}/pull/7", "#7") + " e " +
+     link(f"{REPO}/pull/8", "#8")],
+    [link(f"{REPO}/tree/v2.2.0", "v2.2.0"), "29/11", "<b>Área do restaurante</b>: o dono entra com e-mail e senha, "
+     "vê quem reservou e quantas mesas, monta a planta do salão e marca mesas ocupadas com tempo de espera; o cliente "
+     "escolhe a mesa na planta", "CM-033 a CM-035", link(f"{REPO}/pull/9", "#9")],
 ], [2.8, 1.2, 6.6, 2.6, 3.8]))
+h.append(Paragraph(
+    "Estado das versões 2.0.0 a 2.2.0: <b>em revisão</b> até o teste de aceitação com o usuário final "
+    "(" + gh("docs/segunda/TESTE_DE_ACEITACAO.md", "TESTE_DE_ACEITACAO.md") + "). Depois dele passam a "
+    "<i>Lançada</i>.", NOTA))
 
-h.append(Paragraph("7. Controle de mudanças da versão 2.1.0", H1))
+h.append(Paragraph("7. Controle de mudanças das versões 2.1.0 e 2.2.0", H1))
 h.append(tabela([
     ["ID", "Tipo", "Mudança"],
     ["CM-026", "Back-end", "Serviço de reservas (Node): balanceador, 3 cópias, transação (409), token do Firebase (401)"],
@@ -122,6 +130,12 @@ h.append(tabela([
     ["CM-030", "Configuração (segurança)", "Regras do Firestore, chave do app e endereço do balanceador via BuildConfig"],
     ["CM-031", "Configuração", "Projeto único: documentos por disciplina, CI, .gitignore, versão 2.1.0"],
     ["CM-032", "Correção de bug", "Achado no teste no celular: “Minhas reservas” passa a espelhar o servidor (reserva antiga do aparelho não se mistura com outra de mesmo número)"],
+    ["CM-033", "Interface (texto)", "<b>2.2.0</b> · Mensagem da mesa já reservada (409) corrigida, achada no teste "
+                                    "de aceitação da 2.1.0"],
+    ["CM-034", "Back-end", "<b>2.2.0</b> · Área do restaurante no servidor: login do dono (senha com hash), sessão no "
+                           "banco compartilhado, planta do salão, tempo de espera, reserva por mesa da planta"],
+    ["CM-035", "Funcionalidade + Interface", "<b>2.2.0</b> · No app: “Sou restaurante parceiro” → painel com "
+                                             "reservas do dia e planta editável; cliente escolhe a mesa na planta"],
 ], [1.8, 4.2, 11.0]))
 h.append(Paragraph(
     "Histórico completo em " + gh("docs/segunda/CONTROLE_DE_MUDANCAS.md", "CONTROLE_DE_MUDANCAS.md") + " e " +
@@ -130,11 +144,11 @@ h.append(Paragraph(
 h.append(Paragraph("8. Integração contínua", H1))
 h.append(tabela([
     ["Job", "Parte do ecossistema", "O que a máquina faz", "Testes"],
-    ["build", "App Android (quinta)", "Testes unitários, lint e APK de debug; guarda APK e relatórios", "37"],
+    ["build", "App Android (quinta)", "Testes unitários, lint e APK de debug; guarda APK e relatórios", "44"],
     ["backend", "API do catálogo (segunda)", "Instala Python e roda pytest", "8"],
-    ["reservas-sd", "Serviço de reservas (sexta)", "Instala Node 24 e roda npm test", "38"],
+    ["reservas-sd", "Serviço de reservas (sexta)", "Instala Node 24 e roda npm test", "47"],
 ], [2.4, 4.2, 8.2, 2.2]))
-h.append(Paragraph("Total: <b>83 testes automáticos</b> a cada push e Pull Request.", P))
+h.append(Paragraph("Total: <b>99 testes automáticos</b> a cada push e Pull Request.", P))
 
 h.append(Paragraph("9. Manual x automação", H1))
 h.append(tabela([
@@ -153,7 +167,8 @@ h.append(Paragraph("10. Links", H1))
 h.append(tabela([
     ["O quê", "Link"],
     ["Repositório", link(REPO)],
-    ["Pull Requests", link(f"{REPO}/pulls?q=is%3Apr") + " · versão 2.1.0: " + link(f"{REPO}/pull/6", "#6")],
+    ["Pull Requests", link(f"{REPO}/pulls?q=is%3Apr") + " · versão 2.1.0: " + link(f"{REPO}/pull/6", "#6") +
+     " · versão 2.2.0: " + link(f"{REPO}/pull/9", "#9")],
     ["Execuções do CI", link(f"{REPO}/actions")],
     ["Tags das versões", link(f"{REPO}/tags")],
     ["API publicada (Render)", link(f"{API}/restaurantes") + " · " + link(f"{API}/docs", "/docs")],

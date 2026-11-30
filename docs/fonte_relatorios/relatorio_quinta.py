@@ -39,6 +39,9 @@ h.append(tabela([
     ["27/11", "Versão 2.1.0 — projeto único",
      "O app passa a ser o centro do projeto das 3 disciplinas: lê o catálogo publicado na disciplina de segunda e "
      "reserva pelo servidor distribuído da disciplina de sexta."],
+    ["29/11", "Versão 2.2.0 — área do restaurante",
+     "“Sou restaurante parceiro” no login abre o painel do restaurante (reservas do dia e planta do salão). "
+     "O cliente passa a escolher a mesa tocando na planta."],
 ], [3.0, 3.6, 10.4]))
 h.append(Paragraph("Decisões que guiaram o código", H2))
 h += itens([
@@ -131,11 +134,15 @@ grupos = [
         ("data/ReservaRepository.kt", "Traduz a resposta do servidor para a tela: confirmada, mesa ocupada, "
                                       "inválida ou sem conexão."),
         ("data/Resiliencia.kt", "Tenta de novo quando a rede falha, com espera crescente."),
+        ("data/SalaoApi.kt", "Planta do salão e painel do restaurante no serviço de reservas; guarda a sessão do "
+                             "restaurante (SharedPreferences “sessao_dono”)."),
     ]),
     ("model/ — dados do domínio", [
         ("model/Restaurante.kt", "Restaurante e Categoria (texto, ícone e cor)."),
         ("model/DadosRestaurantes.kt", "Lista fixa de restaurantes reais do Recife com coordenadas (último recurso)."),
         ("model/Reserva.kt", "Reserva, opções de dia, horário e mesa."),
+        ("model/Salao.kt", "Mesa da planta (posição, lugares, ocupada), reserva vista pelo restaurante e regras da "
+                           "planta (resumo, lugar livre para mesa nova)."),
         ("model/Busca.kt", "Busca sem diferença de acento, maiúscula ou espaço."),
         ("model/Fotos.kt", "Acha capa e galeria de cada restaurante em res/drawable."),
     ]),
@@ -146,6 +153,8 @@ grupos = [
                                    "dados do aparelho e da nuvem sem perder nada."),
         ("viewmodel/AppViewModel.kt", "Dono dos dados das telas: cria SQLite, nuvem, API do catálogo e serviço de "
                                       "reservas; carrega a lista, reserva, cancela e sincroniza."),
+        ("viewmodel/DonoViewModel.kt", "Painel do restaurante: login, reservas do dia, mover/criar/editar mesas, "
+                                       "tempo de espera e salvar a planta."),
     ]),
     ("navigation/ — rotas", [
         ("navigation/AppNavigation.kt", "Mapa de todas as telas; decide a tela inicial pela sessão; faz o “Sair”."),
@@ -158,7 +167,11 @@ grupos = [
         ("screens/HomeScreen.kt", "Lista com filtro de categorias e aviso de onde veio a lista."),
         ("screens/SearchScreen.kt", "Busca por nome, categoria ou bairro."),
         ("screens/DetailsScreen.kt", "Detalhes, galeria, “Reservar mesa” e “Como chegar”."),
-        ("screens/ReservationScreen.kt", "Escolha de dia, horário e mesa; o servidor confirma ou recusa."),
+        ("screens/ReservationScreen.kt", "Escolha de dia, horário, mesa na planta do salão e pessoas; o servidor "
+                                         "confirma ou recusa."),
+        ("screens/PlantaDoSalao.kt", "Desenho da planta: o cliente toca numa mesa livre; o restaurante arrasta."),
+        ("screens/DonoLoginScreen.kt", "Login do restaurante parceiro (e-mail e senha)."),
+        ("screens/DonoScreen.kt", "Painel do restaurante: abas Reservas e Salão e mesas."),
         ("screens/FavoritesScreen.kt", "Restaurantes marcados com coração."),
         ("screens/MapaScreen.kt", "Mapa do Recife com um pino por restaurante; tocar abre os detalhes."),
         ("screens/ProfileScreen.kt", "Dados da pessoa, foto, minhas reservas (cancelar) e Sair."),
@@ -177,7 +190,7 @@ for titulo, arquivos in grupos:
 h.append(Paragraph("Fora do código Kotlin", H2))
 h.append(tabela([
     ["Arquivo", "O que compõe no projeto"],
-    [gh("app/build.gradle.kts"), "Versão do app (2.1.0 / código 6), dependências, Firebase opcional, assinatura de "
+    [gh("app/build.gradle.kts"), "Versão do app (2.2.0 / código 7), dependências, Firebase opcional, assinatura de "
                                  "release e os campos <font face='Mono'>BuildConfig</font> do serviço de reservas."],
     [gh("app/src/main/AndroidManifest.xml"), "Permissão de internet e a tela de entrada."],
     [gh("app/src/main/res/"), "Logo, ícones do login, pino do mapa, fotos dos restaurantes e temas."],
@@ -197,6 +210,9 @@ fluxos = [
     "<b>Reservar:</b> ReservationScreen → AppViewModel.reservar → ReservaRepository → serviço de reservas com o "
     "token. 201: grava no SQLite e no Firestore e mostra “Reserva confirmada”. 409: “horário já reservado”. "
     "Sem conexão: avisa e não reserva.",
+    "<b>Área do restaurante:</b> Login → “Sou restaurante parceiro” → DonoLoginScreen → DonoViewModel → SalaoApi "
+    "(POST /dono/login) → sessão salva → DonoScreen com as reservas do dia e a planta. Arrastar uma mesa muda só no "
+    "aparelho até “Salvar planta”.",
     "<b>Sair:</b> encerra a sessão no Firebase e no Google, apaga os dados do aparelho e esvazia a pilha de telas. "
     "Com Google, tudo volta ao entrar de novo.",
 ]
@@ -209,6 +225,8 @@ h.append(tabela([
     ["Lugar", "O que guarda", "Arquivo"],
     ["SQLite do aparelho (rotadosabor.db)", "perfil, favoritos, reservas, cache da API", kt("data/BancoLocal.kt")],
     ["SharedPreferences “sessao”", "quem está logado e como entrou", kt("data/SessaoRepository.kt")],
+    ["SharedPreferences “sessao_dono”", "sessão do restaurante parceiro (token do servidor)",
+     kt("data/SalaoApi.kt")],
     ["Cloud Firestore (Firebase)", "usuarios/{uid} e usuarios/{uid}/reservas — só a própria pessoa lê e grava "
                                    f"({gh('firebase/firestore.rules', 'regras')})", kt("data/NuvemRepository.kt")],
     ["API do catálogo (Render)", "lista oficial de restaurantes", kt("data/RestauranteRepository.kt")],
@@ -227,7 +245,10 @@ h.append(tabela([
      "Dados sobrevivem a fechar o app, junção aparelho + nuvem, sair apaga o aparelho, JSON da API, mapa."],
     [gh("app/src/test/java/br/edu/novaroma/rotadosabor/SistemasDistribuidosTest.kt", "SistemasDistribuidosTest.kt"),
      "14", "Reserva pelo servidor: 201, 409, sem conexão, retry, idempotência, envio do token do Firebase e lista igual à do servidor."],
-    ["<b>Total</b>", "<b>37</b>", "Todos passando; lint sem erros; o GitHub Actions roda tudo a cada mudança."],
+    [gh("app/src/test/java/br/edu/novaroma/rotadosabor/SalaoTest.kt", "SalaoTest.kt"), "7",
+     "Planta do salão: mesas livres agora, quem reservou quantas mesas, nome e lugar da mesa nova, arrastar sem sair "
+     "da planta."],
+    ["<b>Total</b>", "<b>44</b>", "Todos passando; lint sem erros; o GitHub Actions roda tudo a cada mudança."],
 ], [6.0, 1.4, 9.6]))
 h.append(Spacer(1, 6))
 h.append(Paragraph(
@@ -238,11 +259,19 @@ h.append(Paragraph(
     "com toque no pino abrindo o restaurante. Um defeito achado nesse teste foi corrigido (CM-032).", P))
 h.append(lado_a_lado([imagem("reserva_201.jpg", 4.6), imagem("reserva_409.jpg", 4.6)], [7.5, 7.5]))
 h.append(Paragraph("À esquerda, reserva confirmada. À direita, a mesma mesa recusada pelo servidor.", NOTA))
+h.append(Spacer(1, 6))
+h.append(Paragraph(
+    "<b>Teste no celular da 2.2.0 (29/11/2026):</b> o cliente escolheu a mesa 5 na planta para 3 pessoas (201); "
+    "o restaurante entrou, viu a reserva com o nome de quem reservou, arrastou e criou mesas, marcou a mesa 2 "
+    "ocupada por 30 min, salvou a planta, cancelou a reserva e saiu. A sessão continuou depois de fechar o app. "
+    "Nenhum travamento.", P))
+h.append(lado_a_lado([imagem("planta_cliente.jpg", 4.6), imagem("planta_dono.jpg", 4.6)], [7.5, 7.5]))
+h.append(Paragraph("À esquerda, o cliente escolhe a mesa. À direita, o painel do restaurante.", NOTA))
 
 # 10 --------------------------------------------------------------------------------------------
 h.append(Paragraph("10. Como rodar e demonstrar", H1))
 h.append(codigo("""
-./gradlew testDebugUnitTest assembleDebug     # 37 testes + APK em app/build/outputs/apk/debug/
+./gradlew testDebugUnitTest assembleDebug     # 44 testes + APK em app/build/outputs/apk/debug/
 cd backend-sd && npm run cluster              # liga o serviço de reservas (para reservar)
 adb reverse tcp:3000 tcp:3000                 # celular no cabo USB alcança o PC
 """))
@@ -252,6 +281,8 @@ h += itens([
     "<b>API + SQLite</b> → “Lista atualizada pelo servidor”; no modo avião, “mostrando a última lista salva”.",
     "<b>Mapa</b> → aba Mapa → tocar num pino → Detalhes → “Como chegar”.",
     f"<b>Nuvem</b> → favoritar/reservar e mostrar em {link(FB + '/firestore', 'Firebase → Firestore')}.",
+    "<b>Restaurante</b> → Login → “Sou restaurante parceiro” → conta de teste em " + gh("docs/RESTAURANTE_TESTE.md") +
+    " → reservas do dia e planta do salão.",
 ])
 
 h.append(Paragraph("11. Limitações", H1))

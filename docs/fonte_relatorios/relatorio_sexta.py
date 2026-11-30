@@ -17,7 +17,7 @@ h.append(Paragraph("1. O pedido e o que foi feito", H1))
 h.append(Paragraph(
     "O professor pediu <b>2 conceitos de Sistemas Distribuídos no projeto mobile</b> e deu como exemplos "
     "<i>Chaves e Segurança do Firebase</i> e <i>Balanceamento de Carga</i>. Os dois foram feitos e ligados ao app, "
-    "com mais 2 conceitos de reforço.", P))
+    "com mais 2 conceitos de reforço. Na versão 2.2.0, a área do restaurante usa os mesmos conceitos.", P))
 h.append(tabela([
     ["Conceito", "Como aparece no projeto", "Prova"],
     ["<b>1. Chaves e Segurança do Firebase</b>",
@@ -31,6 +31,10 @@ h.append(tabela([
                               "consegue.", "mesa repetida → <b>409</b>"],
     ["Reforço: tolerância a falhas", "Timeout, nova tentativa com espera crescente, chave de idempotência (repetir "
                                      "não duplica) e limite de pedidos.", "cópia derrubada, app segue; excesso → <b>429</b>"],
+    ["Reforço (2.2.0): estado compartilhado", "O login do restaurante cria uma sessão guardada no banco único. "
+     "Qualquer cópia reconhece a sessão, então o balanceador pode mandar cada pedido para uma cópia diferente. "
+     "A reserva pela planta usa a mesma transação: cada mesa só tem 1 reserva por dia e horário.",
+     "login na api-1, painel na api-2 (<b>200</b>)"],
 ], [3.8, 9.6, 3.6]))
 
 h.append(Paragraph("2. Onde esta parte está no ecossistema", H1))
@@ -78,10 +82,13 @@ h.append(tabela([
     [gh(SD + "src/firebaseToken.js", "firebaseToken.js"), "<b>Segurança do Firebase</b>: confere o JWT do login "
      "Google (assinatura RS256 com a chave pública do Google, projeto <font face='Mono'>rota-do-sabor-f38e4</font>, "
      "validade e uid). Feito à mão com o módulo crypto do Node para ficar visível.", "chaves públicas do Google"],
+    [gh(SD + "src/salao.js", "salao.js"), "<b>2.2.0</b> · Área do restaurante: login do dono (senha com hash "
+     "scrypt), sessão no banco compartilhado (12 h), planta do salão, tempo de espera e cadastro de restaurantes "
+     "selecionados (<font face='Mono'>npm run conta-restaurante</font>).", "app.js, banco único"],
     [gh(SD + "src/chave.js", "chave.js"), "Cria ou lê a chave do app (X-API-Key).", "app/build.gradle.kts"],
     [gh(SD + "src/restaurantes.json", "restaurantes.json"), "Lista de restaurantes para validar as reservas.", "app.js"],
-    [gh(SD + "test/", "test/"), "38 testes: API (14), balanceador (9), token do Firebase (13) e várias cópias ao "
-     "mesmo tempo (2).", "CI"],
+    [gh(SD + "test/", "test/"), "47 testes: API (14), balanceador (9), token do Firebase (13), várias cópias ao "
+     "mesmo tempo (2) e área do restaurante (9).", "CI"],
 ], [3.4, 10.0, 3.6]))
 
 h.append(Paragraph("Rotas (todas passam pelo balanceador; menos /saude, todas exigem a chave do app)", H2))
@@ -93,6 +100,13 @@ h.append(tabela([
     ["POST /reservas", "Cria a reserva dentro de uma transação", "201 criada · 200 repetida (idempotência) · 400 · "
                                                                  "401 · 403 · <b>409 mesa ocupada</b>"],
     ["DELETE /reservas/:id", "Cancela e libera a mesa (só o dono)", "204 · 403 · 404"],
+    ["GET /restaurantes/:id/mesas", "<b>2.2.0</b> · Planta do salão com as mesas já reservadas no dia/horário",
+     "200 · 404"],
+    ["POST /dono/login · POST /dono/sair", "<b>2.2.0</b> · Entrada e saída do restaurante (sessão no banco)",
+     "200 · 401 · 204"],
+    ["GET /dono/painel · PUT /dono/mesas · PATCH /dono/mesas/:id · DELETE /dono/reservas/:id",
+     "<b>2.2.0</b> · Reservas do dia, salvar a planta, tempo de espera e cancelar (exige o cabeçalho "
+     "<font face='Mono'>X-Dono-Token</font>)", "200 · 204 · 400 · 401 · 403"],
 ], [5.0, 6.4, 5.6]))
 
 h.append(Paragraph("5. O código no app (onde o serviço se liga ao celular)", H1))
@@ -115,6 +129,10 @@ h.append(tabela([
      "servidor local."],
     [gh("app/src/test/java/br/edu/novaroma/rotadosabor/SistemasDistribuidosTest.kt", "SistemasDistribuidosTest.kt"),
      "14 testes: retry, 201, 409, sem conexão, idempotência, envio do token e lista igual à do servidor."],
+    [kt("data/SalaoApi.kt") + " · " + kt("viewmodel/DonoViewModel.kt"), "<b>2.2.0</b> · Planta do salão e painel do "
+     "restaurante pelo mesmo balanceador; sessão vencida (401) volta ao login."],
+    [kt("screens/PlantaDoSalao.kt") + " · " + kt("screens/DonoScreen.kt"), "<b>2.2.0</b> · Desenho da planta "
+     "(cliente toca, dono arrasta) e painel com as abas Reservas e Salão e mesas."],
 ], [6.2, 10.8]))
 
 h.append(Paragraph("6. Conceito 1 em detalhe — Chaves e Segurança do Firebase", H1))
@@ -171,12 +189,24 @@ h.append(lado_a_lado([imagem("reserva_201.jpg", 4.4), imagem("reserva_409.jpg", 
 h.append(Paragraph(
     "Mais evidências (lista do servidor, cancelamento com a api-2 caída, login Google) em " +
     gh("docs/sexta/evidencias/") + ".", NOTA))
+h.append(Paragraph("Versão 2.2.0 — área do restaurante (Galaxy A25, 29/11/2026)", H2))
+h.append(codigo("""
+[balanceador] POST /dono/login -> api-1 (200)              restaurante entra
+[balanceador] GET /dono/painel?data=2026-11-29 -> api-2 (200)  outra cópia reconhece a sessão
+[balanceador] PATCH /dono/mesas/2 -> api-1 (200)           mesa 2 ocupada, ~30 min
+[balanceador] PUT /dono/mesas -> api-2 (200)               planta salva
+[balanceador] GET /restaurantes/bargaco/mesas?... -> api-3 (200)   cliente vê a planta
+"""))
+h.append(lado_a_lado([imagem("planta_cliente.jpg", 4.4), imagem("planta_dono.jpg", 4.4)], [7.5, 7.5]))
+h.append(Paragraph(
+    "À esquerda, o cliente escolhe a mesa na planta. À direita, o restaurante vê a planta com a mesa 2 ocupada "
+    "(~30 min). Conta de teste do restaurante: " + gh("docs/RESTAURANTE_TESTE.md") + ".", NOTA))
 
 h.append(Paragraph("9. Como rodar e demonstrar", H1))
 h.append(codigo("""
 cd backend-sd
 npm ci            # instala o Express
-npm test          # 38 testes
+npm test          # 47 testes
 npm run cluster   # balanceador :3000 + api-1, api-2, api-3
 adb reverse tcp:3000 tcp:3000     # em outro terminal, com o celular no cabo USB
 """))
@@ -188,6 +218,7 @@ h.append(tabela([
     ["Conceitos de SD (resumo)", gh("docs/sexta/CONCEITOS_SD.md")],
     ["Relatório de implementação (versão da sexta)", gh("docs/sexta/RELATORIO_IMPLEMENTACAO.md")],
     ["Passo a passo do Firebase", gh("docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md")],
+    ["Restaurante de teste (2.2.0)", gh("docs/RESTAURANTE_TESTE.md")],
     ["Regras do Firestore", gh("firebase/firestore.rules")],
     ["Como o Google manda conferir o token", link("https://firebase.google.com/docs/auth/admin/verify-id-tokens")],
     ["Relatórios das outras disciplinas", gh("docs/quinta/RELATORIO_QUINTA_PROGRAMACAO_MOVEL.pdf", "quinta") +

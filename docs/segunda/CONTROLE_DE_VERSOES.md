@@ -51,7 +51,7 @@ _Espaço para registrar o que está sendo feito antes de virar versão. Ao lanç
 ---
 
 ### [2.2.0] — 2026-11-29
-Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: feature/area-do-restaurante   Tag Git: v2.2.0 (depois do merge)
+Autor: Thiago Louback   Revisor/Aprovador: Thiago Louback   Pull Request: #9 (feature/area-do-restaurante)   Tag Git: v2.2.0
 **Estado:** em revisão.
 
 #### Added (Adicionado)
