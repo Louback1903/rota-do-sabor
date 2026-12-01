@@ -31,7 +31,27 @@
 | P4 | Entrar no app com Google, abrir a aba Mapa e aproximar no Pina e em Boa Viagem; depois Perfil → Sair | Lista salva no SQLite e ruas do mapa no cache; app parado na tela de Login |
 | P5 | (Opcional) No PC, abrir o console do Firebase: Authentication → Usuários e Firestore → `usuarios` | Pronto para mostrar a conta e o documento na nuvem |
 
-## 3. Demonstração no celular
+## 3. Versão de 8 a 10 minutos (a apresentação)
+
+Mostra os 5 itens do Road Map sem cansar. Os números de "Passos" são da demonstração completa (seção 4), que fica como reserva para perguntas.
+
+| Tempo | Bloco | O que mostrar | Passos | Prova |
+|---|---|---|---|---|
+| 0:00–1:00 | Abertura (slide) | Problema: onde comer bem no Recife e reservar sem ligar. Solução: app com 14 restaurantes, mapa e reserva pela planta do salão | — | Contexto |
+| 1:00–2:00 | Arquitetura (slide) | App → Firebase (login e nuvem) → API do catálogo e serviço de reservas no Render; os 5 itens do Road Map | — | Visão geral |
+| 2:00–3:30 | Login e sessão | Entrar com Google → Perfil com nome, e-mail e foto → fechar e abrir: abre direto na Home | 1, 2, 3, 7 | 1. Google Auth; 2. Sessão |
+| 3:30–4:30 | API | Home com "Lista atualizada pelo servidor"; Busca `japonesa` | 4, 8 | 3. APIs |
+| 4:30–6:00 | Persistência | Favoritar um restaurante; Perfil → telefone → "Salvar dados" ("Dados salvos ✓"); modo avião → reabrir → "mostrando a última lista salva" | 5, 6, 12 | 4a. SQLite; 4b. Firebase |
+| 6:00–7:30 | Mapas | Aba Mapa com os pinos → aproximar → nome no pino → cartão → "Ver restaurante" → "Como chegar" | 9, 10 | 5. Mapas |
+| 7:30–8:30 | Reserva | Reservar mesa → planta do salão → mesa livre → "Reserva confirmada" | 11 | 3. APIs (serviço de reservas) |
+| 8:30–9:30 | Encerramento (slide) | 45 testes automáticos, código no GitHub, versão 2.3.1 com o feedback dos testadores | — | Qualidade |
+
+Dicas:
+- Desligue o modo avião logo depois do bloco de persistência; a reserva precisa de internet.
+- Se o tempo apertar, corte o modo avião e o "Como chegar"; os 5 itens continuam provados.
+- Sugestão de slides com prints (pasta [docs/imagens](../imagens)): Home, Detalhes, Mapa (nome no pino + cartão), Planta do salão, Painel do restaurante.
+
+## 4. Demonstração completa (reserva para perguntas)
 
 | Passo | Ação | Resultado esperado | Prova |
 |---|---|---|---|
@@ -55,7 +75,7 @@
 
 Fazer o passo 17 logo depois da demonstração: as reservas do Render somem se o serviço reiniciar (plano grátis).
 
-## 4. Plano B
+## 5. Plano B
 
 | Problema | O que fazer | O que ainda dá para provar |
 |---|---|---|
@@ -67,7 +87,7 @@ Fazer o passo 17 logo depois da demonstração: as reservas do Render somem se o
 | Mapa sem ruas (cinza) | Sem internet o mapa só mostra as ruas já guardadas; os pinos, nomes e cartão continuam funcionando | Pinos, cartão e "Ver restaurante" |
 | Celular com problema | Mostrar os prints em [docs/imagens](../imagens) e o código pelos links do relatório | Implementação no código e testes (45) |
 
-## 5. Respostas rápidas para perguntas prováveis
+## 6. Respostas rápidas para perguntas prováveis
 
 | Pergunta | Resposta curta |
 |---|---|
