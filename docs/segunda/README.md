@@ -153,7 +153,7 @@ Conceito da aula: **manual** é o que depende de decisão ou intervenção human
 | Escrever e corrigir o código; fazer os commits | Manual | Aluno | [Commits](https://github.com/Louback1903/rota-do-sabor/commits/main) |
 | Abrir o pull request, preencher o checklist, revisar e mesclar | Manual | Aluno (autor e revisor) | [pull_request_template.md](../../.github/pull_request_template.md) · [Pull requests](https://github.com/Louback1903/rota-do-sabor/pulls?q=is%3Apr) |
 | Testes, lint e build a cada push na `main` e a cada PR | **Automático** | GitHub Actions: jobs `build`, `backend`, `reservas-sd` | [ci.yml](../../.github/workflows/ci.yml) · [Actions](https://github.com/Louback1903/rota-do-sabor/actions) |
-| Republicar os serviços no Render a cada push na `main` | **Automático** | Render (deploy contínuo) | [render.yaml](../../render.yaml) |
+| Republicar o serviço no Render quando um push na `main` muda a pasta dele | **Automático** | Render (deploy contínuo) | [render.yaml](../../render.yaml) |
 | Criar o serviço de reservas e cadastrar as variáveis de ambiente | Manual (uma vez) | Aluno, no painel do Render | [DEPLOY.md, seção 3](DEPLOY.md) |
 | Criar a tag da versão e gerar o APK de release | Manual | Aluno (a chave de assinatura é secreta) | [DEPLOY.md, seção 4](DEPLOY.md) |
 | Teste no aparelho (roteiro) | Manual | Desenvolvedor | [TESTE_DE_ACEITACAO.md, seção 6](TESTE_DE_ACEITACAO.md) |

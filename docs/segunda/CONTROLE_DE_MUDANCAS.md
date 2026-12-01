@@ -68,7 +68,7 @@ Cada mudança passa pelas etapas abaixo. São automáticos o passo 4 (CI) e a re
 | 4 | **CI** (integração contínua): testes, **lint** (análise estática) e build a cada push/PR | GitHub Actions ([ci.yml](../../.github/workflows/ci.yml)) | Automático |
 | 5 | Revisão do **pull request** com o [checklist](../../.github/pull_request_template.md) e **merge** na `main` | Aluno / revisor | Manual |
 | 6 | Registro nos documentos e **tag** da versão | Aluno | Manual |
-| 7 | **Deploy**: Render republica a cada push na `main`; APK de release gerado pelo aluno | Render + aluno | Automático (Render) + manual (APK) ([DEPLOY.md](DEPLOY.md)) |
+| 7 | **Deploy**: Render republica a cada push na `main` que muda a pasta do serviço; APK de release gerado pelo aluno | Render + aluno | Automático (Render) + manual (APK) ([DEPLOY.md](DEPLOY.md)) |
 | 8 | Teste de aceitação ([TESTE_DE_ACEITACAO.md](TESTE_DE_ACEITACAO.md)): aprovada → Concluída; reprovada → nova mudança | Usuário final | Manual |
 
 ```text

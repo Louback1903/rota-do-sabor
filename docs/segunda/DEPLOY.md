@@ -59,7 +59,7 @@ O app fala com dois serviços no Render e com o Firebase; nenhum depende do PC d
 | Health check | `/saude` |
 | Banco | `rota-do-sabor-db` (PostgreSQL Free), ligado por `DATABASE_URL` (`fromDatabase`) |
 | Endereço no app | `URL_PADRAO` em `app/.../data/RestauranteRepository.kt` (builds `debug` e `release`) |
-| Deploy contínuo | Cada push na `main` publica de novo automaticamente |
+| Deploy contínuo | Cada push na `main` que muda a pasta `backend/` publica de novo automaticamente |
 
 | Passo | Ação | Resultado esperado |
 |---|---|---|
@@ -88,7 +88,7 @@ Criado **manualmente** no painel como Web Service, não via Blueprint; o bloco `
 | Start | `npm run cluster` (balanceador + 3 cópias no mesmo serviço) |
 | Health check | `/saude` (público; retorna `status`, `instancia` e total de `reservas`) |
 | Plano / região | Free / Virginia |
-| Deploy contínuo | Auto-Deploy do Render: cada push na `main` publica de novo |
+| Deploy contínuo | Auto-Deploy do Render ligado (conferido no painel em 01/12/2026): cada push na `main` que muda a pasta do serviço (`rootDir`: `backend-sd`) publica de novo. Ex.: o merge do PR #11 republicou com gatilho "Auto-Deploy"; o PR #12 (só app e docs) não precisou |
 | Endereço no app | `SERVIDOR_URL` em `app/build.gradle.kts` (padrão = URL real; PC: `-PservidorUrl=http://127.0.0.1:3000`) |
 
 ### 3.1 Variáveis de ambiente
@@ -232,7 +232,7 @@ gh release create vX.Y.Z app/build/outputs/apk/release/app-release.apk --title "
 | Etapa | Executor | Modo |
 |---|---|---|
 | Testes, lint e APK de debug a cada push/PR (artefato no Actions) | CI (GitHub Actions) | Automático |
-| Republicar os dois serviços a cada push na `main` | Render (deploy contínuo) | Automático |
+| Republicar o serviço quando um push na `main` muda a pasta dele (`backend/` ou `backend-sd/`) | Render (deploy contínuo) | Automático |
 | Criar e configurar o serviço de reservas (variáveis, health check) | Aluno, no painel do Render | Manual (uma vez) |
 | Gerar e distribuir o APK | Aluno | Manual (o de release depende da chave secreta) |
 | Criar tag e Release | Aluno | Manual |
