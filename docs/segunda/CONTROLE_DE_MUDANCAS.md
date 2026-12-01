@@ -124,20 +124,21 @@ Motivo: na 2.2.0 o serviço de reservas rodava só no PC do aluno, e o celular c
 
 | ID | Data | Tipo | Descrição | Arquivos principais | Versão | Situação |
 |---|---|---|---|---|---|---|
-| CM-037 | 2026-11-30 | Back-end (API) + Configuração | **Serviço de reservas publicado no Render**, no mesmo Blueprint da API do catálogo: balanceador + 3 cópias num só serviço (`npm run cluster`), chave do app pela variável `API_KEY`, verificação de saúde em `/saude`. **Limite de pedidos atrás de proxy:** na nuvem todos chegam pelo proxy do Render, então o balanceador passa a contar o limite pelo IP real (`X-Forwarded-For`, ligado por `CONFIAR_PROXY=1`); sem isso, o público inteiro dividiria os 300 pedidos/min. 1 teste novo (48 no serviço) | `render.yaml`, `backend-sd/src/balanceador.js`, `backend-sd/src/cluster.js`, `backend-sd/test/balanceador.test.js` | 2.3.0 | Em desenvolvimento |
-| CM-038 | 2026-11-30 | Configuração + Back-end (API) | **App aponta para a nuvem:** endereço padrão do serviço de reservas passa a ser `https://rota-do-sabor-reservas.onrender.com` (demonstração no PC continua com `-PservidorUrl=http://127.0.0.1:3000`). Ao abrir, o app "acorda" o serviço (`GET /saude`), porque no plano gratuito ele dorme sem uso; tempo limite dos pedidos de 3–4 s para 8 s (rede móvel). `versionName` 2.3.0, `versionCode` 8 | `app/build.gradle.kts`, `data/ReservasApi.kt`, `data/SalaoApi.kt`, `viewmodel/AppViewModel.kt` | 2.3.0 | Em desenvolvimento |
+| CM-037 | 2026-11-30 | Back-end (API) + Configuração | **Serviço de reservas publicado no Render**, no mesmo Blueprint da API do catálogo: balanceador + 3 cópias num só serviço (`npm run cluster`), chave do app pela variável `API_KEY`, verificação de saúde em `/saude`. **Limite de pedidos atrás de proxy:** na nuvem todos chegam pelo proxy do Render, então o balanceador passa a contar o limite pelo IP real (`X-Forwarded-For`, ligado por `CONFIAR_PROXY=1`); sem isso, o público inteiro dividiria os 300 pedidos/min. 1 teste novo (48 no serviço) | `render.yaml`, `backend-sd/src/balanceador.js`, `backend-sd/src/cluster.js`, `backend-sd/test/balanceador.test.js` | 2.3.0 | Em revisão |
+| CM-038 | 2026-11-30 | Configuração + Back-end (API) | **App aponta para a nuvem:** endereço padrão do serviço de reservas passa a ser `https://rota-do-sabor-reservas-b0yd.onrender.com` (demonstração no PC continua com `-PservidorUrl=http://127.0.0.1:3000`). Ao abrir, o app "acorda" o serviço (`GET /saude`), porque no plano gratuito ele dorme sem uso; tempo limite dos pedidos de 3–4 s para 8 s (rede móvel). `versionName` 2.3.0, `versionCode` 8 | `app/build.gradle.kts`, `data/ReservasApi.kt`, `data/SalaoApi.kt`, `viewmodel/AppViewModel.kt` | 2.3.0 | Em revisão |
+| CM-039 | 2026-11-30 | Correção de bug + Configuração + Back-end (API) | **Publicação no Render, ajustes finais:** (1) o servidor ignora espaços e quebras de linha em volta da `API_KEY`, que o painel do Render pode guardar junto com a chave; (2) o nome `rota-do-sabor-reservas.onrender.com` já era de outra conta, então o Render deu o endereço `rota-do-sabor-reservas-b0yd.onrender.com` e o app passou a usá-lo. Testado no Galaxy A25 **sem cabo**: planta do salão carregou e a reserva foi criada na nuvem | `backend-sd/src/chave.js`, `app/build.gradle.kts`, `docs/segunda/DEPLOY.md` | 2.3.0 | Em revisão |
 
 ## 5. Resumo por tipo
 
 ### 5.1 Por versão
 
-| Tipo | 1.0.0 | 1.1.0 | 1.1.1 | 2.0.0 | 2.0.1 | 2.1.0 | 2.2.0 |
-|---|---|---|---|---|---|---|---|
-| Interface | 4 (CM-001, 002, 003, 007) | 0 | 0 | 2 (CM-019, 020) | 1 (CM-023) | 1 (CM-029) | 2 (CM-033, 035) |
-| Back-end | 0 | 1 (CM-010) | 0 | 3 (CM-016, 017, 018) | 0 | 3 (CM-026, 027, 028) | 1 (CM-034) |
-| Correção de bug | 1 (CM-008) | 0 | 1 (CM-013) | 1 (CM-013 reaplicada) | 3 (CM-022, 023, 024) | 1 (CM-032) | 0 |
-| Adição de funcionalidade | 4 (CM-004, 005, 006, 007) | 0 | 0 | 3 (CM-014, 015, 019) | 0 | 1 (CM-027) | 1 (CM-035) |
-| Configuração | 1 (CM-009) | 1 (CM-012) | 0 | 1 (CM-021) | 1 (CM-025) | 2 (CM-030, 031) | 0 |
+| Tipo | 1.0.0 | 1.1.0 | 1.1.1 | 2.0.0 | 2.0.1 | 2.1.0 | 2.2.0 | 2.3.0 |
+|---|---|---|---|---|---|---|---|---|
+| Interface | 4 (CM-001, 002, 003, 007) | 0 | 0 | 2 (CM-019, 020) | 1 (CM-023) | 1 (CM-029) | 2 (CM-033, 035) | 0 |
+| Back-end | 0 | 1 (CM-010) | 0 | 3 (CM-016, 017, 018) | 0 | 3 (CM-026, 027, 028) | 1 (CM-034) | 3 (CM-037, 038, 039) |
+| Correção de bug | 1 (CM-008) | 0 | 1 (CM-013) | 1 (CM-013 reaplicada) | 3 (CM-022, 023, 024) | 1 (CM-032) | 0 | 1 (CM-039) |
+| Adição de funcionalidade | 4 (CM-004, 005, 006, 007) | 0 | 0 | 3 (CM-014, 015, 019) | 0 | 1 (CM-027) | 1 (CM-035) | 0 |
+| Configuração | 1 (CM-009) | 1 (CM-012) | 0 | 1 (CM-021) | 1 (CM-025) | 2 (CM-030, 031) | 0 | 3 (CM-037, 038, 039) |
 
 Observações:
 
@@ -152,11 +153,11 @@ Mudanças mistas contam em mais de um tipo. CM-011 e CM-036 são só planejadas 
 | Tipo pedido | Quantidade | IDs |
 |---|---|---|
 | Interface (layout, cor e texto) | 10 | CM-001, CM-002, CM-003, CM-007, CM-019, CM-020, CM-023, CM-029, CM-033, CM-035 |
-| Back-end (banco de dados e API) | 10 | CM-010, CM-016, CM-017, CM-018, CM-026, CM-027, CM-028, CM-034, CM-037, CM-038 |
-| Correção de bugs | 6 | CM-008, CM-013, CM-022, CM-023, CM-024, CM-032 |
+| Back-end (banco de dados e API) | 11 | CM-010, CM-016, CM-017, CM-018, CM-026, CM-027, CM-028, CM-034, CM-037, CM-038, CM-039 |
+| Correção de bugs | 7 | CM-008, CM-013, CM-022, CM-023, CM-024, CM-032, CM-039 |
 | Adição de funcionalidades | 9 | CM-004, CM-005, CM-006, CM-007, CM-014, CM-015, CM-019, CM-027, CM-035 |
-| Configuração (complemento) | 8 | CM-009, CM-012, CM-021, CM-025, CM-030, CM-031, CM-037, CM-038 |
-| **Total de mudanças registradas** | **36** | CM-001 a CM-038 (exceto CM-011 e CM-036, planejadas) |
+| Configuração (complemento) | 9 | CM-009, CM-012, CM-021, CM-025, CM-030, CM-031, CM-037, CM-038, CM-039 |
+| **Total de mudanças registradas** | **37** | CM-001 a CM-039 (exceto CM-011 e CM-036, planejadas) |
 
 ## 6. Mudanças planejadas (ideias ainda não aprovadas)
 

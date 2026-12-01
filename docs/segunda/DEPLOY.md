@@ -39,7 +39,7 @@ O serviço de reservas (`backend-sd/`, da cadeira de sexta) está no mesmo `rend
 | Build / início | `npm ci` / `npm run cluster` (balanceador + 3 cópias no mesmo serviço) |
 | Saúde | `GET /saude` |
 | Variáveis | `API_KEY` = conteúdo de `backend-sd/.chave` do PC (o app é compilado com essa chave) · `FIREBASE_PROJECT_ID=rota-do-sabor-f38e4` · `CONFIAR_PROXY=1` |
-| Endereço usado pelo app | `https://rota-do-sabor-reservas.onrender.com` |
+| Endereço usado pelo app | `https://rota-do-sabor-reservas-b0yd.onrender.com` |
 
 | Limite do plano gratuito | Efeito | Como o projeto lida |
 |---|---|---|

@@ -11,8 +11,11 @@ Detalhes e responsáveis: [docs/segunda/CONTROLE_DE_VERSOES.md](docs/segunda/CON
 - O app "acorda" o serviço de reservas ao abrir (plano gratuito dorme sem uso) (CM-038).
 
 ### Changed
-- Endereço padrão das reservas no app: `https://rota-do-sabor-reservas.onrender.com`; demonstração no PC com `-PservidorUrl=http://127.0.0.1:3000` (CM-038).
+- Endereço padrão das reservas no app: `https://rota-do-sabor-reservas-b0yd.onrender.com`; demonstração no PC com `-PservidorUrl=http://127.0.0.1:3000` (CM-038).
 - Limite de pedidos do balanceador conta pelo IP real (`X-Forwarded-For`) quando está atrás de proxy (CM-037).
+
+### Fixed
+- Servidor recusava o app na nuvem (401) quando a `API_KEY` do Render tinha espaço ou quebra de linha no fim; o app usava um endereço do Render que pertence a outra conta (CM-039).
 - Tempo limite dos pedidos do app: 8 s; `versionName` 2.3.0 e `versionCode` 8 (CM-038).
 
 ## [2.2.0] — 2026-11-29
