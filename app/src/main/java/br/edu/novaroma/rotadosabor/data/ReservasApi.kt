@@ -10,8 +10,8 @@ import java.net.URL
 import java.net.URLEncoder
 
 // Endereço do serviço de reservas (pasta backend-sd/): é o BALANCEADOR (porta 3000), que reparte os pedidos entre as cópias.
-// Vem do app/build.gradle.kts (BuildConfig.SERVIDOR_URL). Padrão: http://127.0.0.1:3000 com o comando
-// "adb reverse tcp:3000 tcp:3000" (celular no cabo USB ou emulador: a porta 3000 do aparelho vira a do PC).
+// Vem do app/build.gradle.kts (BuildConfig.SERVIDOR_URL). Padrão: Render (nuvem). Demo no PC: -PservidorUrl=http://127.0.0.1:3000
+// + "adb reverse tcp:3000 tcp:3000" (a porta 3000 do celular vira a do PC).
 object ConfigServidor {
     val URL_BASE: String = BuildConfig.SERVIDOR_URL
 

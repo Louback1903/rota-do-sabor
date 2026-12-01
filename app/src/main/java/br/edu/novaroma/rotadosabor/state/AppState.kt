@@ -51,13 +51,13 @@ class AppState(private val armazenamento: Armazenamento = SemArmazenamento) {
         nomeUsuario = nome.trim()
         telefoneUsuario = telefone.trim()
         enderecoUsuario = endereco.trim()
-        gravarPerfil()
+        gravarPerfil(editadoPelaPessoa = true)
     }
 
     // ← "Adicionar/Alterar foto" e "Remover foto" do Perfil
     fun definirFoto(foto: String?) {
         fotoUsuario = foto
-        gravarPerfil()
+        gravarPerfil(editadoPelaPessoa = true)
     }
 
     // ← botão "Sair" do Perfil: limpa a tela e os dados do aparelho (a nuvem continua guardando)
@@ -130,6 +130,7 @@ class AppState(private val armazenamento: Armazenamento = SemArmazenamento) {
             telefoneUsuario = it.telefone
             enderecoUsuario = it.endereco
             fotoUsuario = it.foto
+            perfilAtualizadoEm = it.atualizadoEm
         }
         favoritos.addAll(dados.favoritos)
         reservas.addAll(dados.reservas)
@@ -142,13 +143,21 @@ class AppState(private val armazenamento: Armazenamento = SemArmazenamento) {
         nomeUsuario = ""
         telefoneUsuario = ""
         enderecoUsuario = ""
+        perfilAtualizadoEm = 0
         favoritos.clear()
         reservas.clear()
         proximoIdReserva = 1
     }
 
-    private fun perfilAtual() =
-        PerfilSalvo(nomeUsuario, emailUsuario, telefoneUsuario, enderecoUsuario, fotoUsuario)
+    // Quando a pessoa mexeu no perfil pela última vez (← salvarPerfil/definirFoto | → juntar)
+    private var perfilAtualizadoEm = 0L
 
-    private fun gravarPerfil() = armazenamento.salvarPerfil(perfilAtual())
+    private fun perfilAtual() =
+        PerfilSalvo(nomeUsuario, emailUsuario, telefoneUsuario, enderecoUsuario, fotoUsuario, perfilAtualizadoEm)
+
+    // editadoPelaPessoa: true só em "Salvar dados" e foto (o login não marca o perfil como mais novo)
+    private fun gravarPerfil(editadoPelaPessoa: Boolean = false) {
+        if (editadoPelaPessoa) perfilAtualizadoEm = System.currentTimeMillis()
+        armazenamento.salvarPerfil(perfilAtual())
+    }
 }

@@ -18,7 +18,7 @@ class BancoLocal(context: Context) :
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
             "CREATE TABLE perfil (id INTEGER PRIMARY KEY CHECK (id = 1), nome TEXT, email TEXT, " +
-                "telefone TEXT, endereco TEXT, foto TEXT)"
+                "telefone TEXT, endereco TEXT, foto TEXT, atualizado_em INTEGER NOT NULL DEFAULT 0)"
         )
         db.execSQL("CREATE TABLE favoritos (restaurante_id TEXT PRIMARY KEY)")
         db.execSQL(
@@ -29,21 +29,26 @@ class BancoLocal(context: Context) :
         db.execSQL("CREATE TABLE cache_api (chave TEXT PRIMARY KEY, conteudo TEXT NOT NULL, salvo_em INTEGER NOT NULL)")
     }
 
-    // Versão nova do banco no futuro → recria as tabelas
+    // 1 → 2 (2.3.1): só acrescenta a coluna, sem perder os dados | outras versões → recria as tabelas
     override fun onUpgrade(db: SQLiteDatabase, antiga: Int, nova: Int) {
+        if (antiga == 1 && nova == 2) {
+            db.execSQL("ALTER TABLE perfil ADD COLUMN atualizado_em INTEGER NOT NULL DEFAULT 0")
+            return
+        }
         listOf("perfil", "favoritos", "reservas", "cache_api").forEach { db.execSQL("DROP TABLE IF EXISTS $it") }
         onCreate(db)
     }
 
     override fun carregar(): DadosSalvos {
         val db = readableDatabase
-        val perfil = db.rawQuery("SELECT nome, email, telefone, endereco, foto FROM perfil WHERE id = 1", null).use {
+        val perfil = db.rawQuery("SELECT nome, email, telefone, endereco, foto, atualizado_em FROM perfil WHERE id = 1", null).use {
             if (it.moveToFirst()) PerfilSalvo(
                 nome = it.getString(0) ?: "",
                 email = it.getString(1) ?: "",
                 telefone = it.getString(2) ?: "",
                 endereco = it.getString(3) ?: "",
-                foto = it.getString(4)
+                foto = it.getString(4),
+                atualizadoEm = it.getLong(5)
             ) else null
         }
         val favoritos = db.rawQuery("SELECT restaurante_id FROM favoritos", null).use {
@@ -77,6 +82,7 @@ class BancoLocal(context: Context) :
             put("telefone", perfil.telefone)
             put("endereco", perfil.endereco)
             put("foto", perfil.foto)
+            put("atualizado_em", perfil.atualizadoEm)
         }
         writableDatabase.insertWithOnConflict("perfil", null, valores, SQLiteDatabase.CONFLICT_REPLACE)
     }
@@ -134,6 +140,6 @@ class BancoLocal(context: Context) :
 
     private companion object {
         const val NOME = "rotadosabor.db"
-        const val VERSAO = 1
+        const val VERSAO = 2
     }
 }

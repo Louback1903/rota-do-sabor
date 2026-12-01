@@ -26,7 +26,8 @@ class NuvemRepository {
             email = doc.getString("email") ?: "",
             telefone = doc.getString("telefone") ?: "",
             endereco = doc.getString("endereco") ?: "",
-            foto = doc.getString("foto")
+            foto = doc.getString("foto"),
+            atualizadoEm = doc.getLong("atualizadoEm") ?: 0
         )
         @Suppress("UNCHECKED_CAST")
         val favoritos = (doc.get("favoritos") as? List<String>) ?: emptyList()
@@ -59,7 +60,7 @@ class NuvemRepository {
             "telefone" to perfil.telefone,
             "endereco" to perfil.endereco,
             "foto" to perfil.foto,
-            "atualizadoEm" to System.currentTimeMillis()
+            "atualizadoEm" to perfil.atualizadoEm
         )
         ref.set(campos, SetOptions.merge())
     }

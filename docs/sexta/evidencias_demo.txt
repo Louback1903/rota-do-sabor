@@ -1,3 +1,12 @@
+== Nota de leitura (01/12/2026) ==
+Registro bruto, copiado do terminal em 26 e 27/11/2026; o texto abaixo da nota não foi alterado.
+Diferenças em relação ao projeto atual (2.3.1):
+- Prints: hoje ficam em docs/sexta/evidencias/ (o log cita docs/evidencias/).
+- Banco: hoje fica em backend-sd/data/rota.db (o log cita backend/data/rota.db).
+- Mensagem do 409: desde a 2.2.0 é "Essa mesa já está reservada nesse dia e horário. Escolha outra mesa ou horário."
+- Mesas: desde a 2.2.0 a reserva usa a mesa da planta do salão (ex.: "Mesa 5 (4 lugares)").
+Relatório principal: docs/sexta/README.md | Roteiro da demonstração: docs/sexta/ROTEIRO.md
+
 == Evidências — execução real (npm run cluster) em 26/11/2026 19:43 ==
 
 --- 1. SEGURANÇA: chave do app (X-API-Key) ---

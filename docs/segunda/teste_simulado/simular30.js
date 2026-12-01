@@ -1,8 +1,12 @@
 // Teste simulado: 30 perfis de cliente + 3 restaurantes contra o cluster real (balanceador :3000)
 const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const BASE = 'http://127.0.0.1:3000';
-const CHAVE = fs.readFileSync('D:/Pasta do ClaudeCode/RotaDoSabor/backend-sd/.chave', 'utf8').trim();
-const CMDS = 'C:/Users/thg-p/AppData/Local/Temp/n2/cmds.txt';
+// chave do app: backend-sd/.chave na raiz do repositório (fora do Git)
+const CHAVE = fs.readFileSync(path.join(__dirname, '..', '..', '..', 'backend-sd', '.chave'), 'utf8').trim();
+// arquivo lido pelo terminal do cluster para os comandos "derrubar N" / "subir N" (variável CMDS ou pasta temporária)
+const CMDS = process.env.CMDS || path.join(os.tmpdir(), 'n2', 'cmds.txt');
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const nomes = ['Ana Souza', 'Bruno Lima', 'Carla Melo', 'Diego Rocha', 'Elisa Costa', 'Fábio Nunes', 'Gabriela Reis',

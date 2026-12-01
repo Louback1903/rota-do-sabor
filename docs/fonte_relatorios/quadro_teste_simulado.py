@@ -62,7 +62,7 @@ for l in linhas:
 NOME_R = {"bargaco": "Bargaço", "leite": "Restaurante Leite", "kojima": "Kojima"}
 cont = lambda chave: [(k, sum(1 for p in perfis if chave(p) == k)) for k in sorted({chave(p) for p in perfis})]
 
-h = cabecalho("Configuração e Manutenção de Software · Sistemas Distribuídos",
+h = cabecalho("Configuração e Manutenção de Sistemas Cloud · Sistemas Distribuídos",
               "QUADRO ESTATÍSTICO DO TESTE SIMULADO COM 30 PERFIS E 3 RESTAURANTES",
               "Rota do Sabor — versão 2.2.0")
 

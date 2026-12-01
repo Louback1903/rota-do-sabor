@@ -29,7 +29,7 @@ LINHA = colors.HexColor("#B9B9B9")
 # cadeira -> (nome da disciplina, cor de destaque)
 CADEIRAS = {
     "quinta": ("Programação e Dispositivos Móveis", colors.HexColor("#9A4A22")),
-    "segunda": ("Configuração e Manutenção de Software", colors.HexColor("#4E5A26")),
+    "segunda": ("Configuração e Manutenção de Sistemas Cloud", colors.HexColor("#4E5A26")),
     "sexta": ("Sistemas Distribuídos", colors.HexColor("#1F4E79")),
 }
 

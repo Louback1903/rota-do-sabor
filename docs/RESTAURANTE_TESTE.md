@@ -1,7 +1,9 @@
-# Restaurante de teste — área do restaurante (versão 2.2.0)
+# Restaurante de teste — área do restaurante
 
-Contas de **demonstração** para entrar no painel do restaurante. Elas só existem no servidor de reservas que roda
-no seu PC (`backend-sd`). Não são contas do Google nem de nenhum serviço de fora.
+Contas de **demonstração** para entrar no painel do restaurante (criado na versão 2.2.0). Não são contas do Google
+nem de nenhum serviço de fora: existem só no **serviço de reservas** ([backend-sd](../backend-sd/README.md)).
+O servidor cria estas contas sozinho toda vez que liga (`semearSalao` em [salao.js](../backend-sd/src/salao.js)),
+então elas funcionam tanto **na nuvem** (Render, desde a 2.3.0) quanto no **servidor do PC**.
 
 | Restaurante | E-mail | Senha |
 |---|---|---|
@@ -12,7 +14,13 @@ no seu PC (`backend-sd`). Não são contas do Google nem de nenhum serviço de f
 > A senha fica no servidor só como hash scrypt (`backend-sd/src/contasTeste.json`). Use estas contas apenas para
 > teste e apresentação.
 
-## Antes de entrar (o servidor precisa estar ligado)
+## Antes de entrar
+
+**Na nuvem (padrão do app 2.3.x):** nada a fazer; só precisa de internet. O plano gratuito do Render "dorme" sem uso:
+o primeiro pedido pode levar até ~1 minuto. Reservas feitas na nuvem somem quando o serviço reinicia (disco temporário).
+
+**No PC (demonstração da sexta com o cluster local):** o app precisa ter sido compilado com
+`-PservidorUrl=http://127.0.0.1:3000` (ver [docs/sexta](sexta/README.md)).
 1. Ligue o celular no PC pelo cabo USB.
 2. Num PowerShell, ligue o servidor de reservas e deixe a janela aberta:
    ```powershell
@@ -46,7 +54,7 @@ no seu PC (`backend-sd`). Não são contas do Google nem de nenhum serviço de f
 4. Entre de novo como restaurante: a reserva aparece na aba **Reservas**, no dia escolhido.
 
 ## Cadastrar outro restaurante selecionado
-Só a equipe do Rota do Sabor cadastra (restaurantes parceiros selecionados). No PowerShell, dentro de `backend-sd`:
+Só a equipe do Rota do Sabor cadastra (restaurantes parceiros selecionados). No PowerShell, dentro de `backend-sd` (vale para o servidor do PC; na nuvem a conta extra some quando o serviço reinicia):
 ```powershell
 npm run conta-restaurante -- dono@restaurante.com.br SenhaForte123 leite
 ```
