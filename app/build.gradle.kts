@@ -18,7 +18,7 @@ val chaveDaApi: String = rootProject.file("backend-sd/.chave")
 
 // Endereço do balanceador de reservas. Padrão (2.3.0): serviço na nuvem (Render), funciona em qualquer rede, sem cabo.
 // Demonstração no PC: -PservidorUrl=http://127.0.0.1:3000 + "adb reverse tcp:3000 tcp:3000" (cabo USB ou emulador)
-val servidorUrl: String = (findProperty("servidorUrl") as String?) ?: "https://rota-do-sabor-reservas.onrender.com"
+val servidorUrl: String = (findProperty("servidorUrl") as String?) ?: "https://rota-do-sabor-reservas-b0yd.onrender.com"
 
 android {
     namespace = "br.edu.novaroma.rotadosabor"
