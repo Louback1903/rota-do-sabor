@@ -1,4 +1,4 @@
-# Configuração e Manutenção de Software — Projeto N2
+# Configuração e Manutenção de Sistemas Cloud — Projeto N2
 
 [Relatório](README.md) · [Controle de Versões](CONTROLE_DE_VERSOES.md) · [Controle de Mudanças](CONTROLE_DE_MUDANCAS.md) · [Deploy](DEPLOY.md) · [Teste de Aceitação](TESTE_DE_ACEITACAO.md) · [Página inicial](../../README.md)
 
@@ -16,7 +16,7 @@ Objetivo: mostrar, item por item, como o projeto Rota do Sabor atende ao pedido 
 | Campo | Valor |
 |---|---|
 | Aluno | Thiago Louback |
-| Disciplina | Configuração e Manutenção de Software (segunda-feira) |
+| Disciplina | Configuração e Manutenção de Sistemas Cloud (segunda-feira); no Classroom: `2026.2-ConfigManutSistemasCloud` |
 | Projeto | Rota do Sabor: app Android, guia de restaurantes do Recife (mesmo projeto das 3 cadeiras) |
 | Versão atual | 2.3.1 (`versionCode` 9), no branch `feature/2.3.1-feedback` (commit [`e5e5306`](https://github.com/Louback1903/rota-do-sabor/commit/e5e5306)), entra pelo PR #13 |
 | Versão na `main` | 2.3.0 (`versionCode` 8), merge do [PR #12](https://github.com/Louback1903/rota-do-sabor/pull/12) ([`ff761c4`](https://github.com/Louback1903/rota-do-sabor/commit/ff761c4)) |

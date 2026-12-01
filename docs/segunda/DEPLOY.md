@@ -15,7 +15,7 @@ Objetivo: documentar como cada parte do sistema é publicada (Render e APK Andro
 
 | Campo | Valor |
 |---|---|
-| Disciplina | Configuração e Manutenção de Software — Projeto N2 (Parte 2: Deploy) |
+| Disciplina | Configuração e Manutenção de Sistemas Cloud — Projeto N2 (Parte 2: Deploy) |
 | Servidores no ar | Código da `main` (versão 2.3.0); a 2.3.1 só muda o app |
 | API do catálogo | https://rota-do-sabor-api.onrender.com (FastAPI + PostgreSQL, `backend/`) |
 | Serviço de reservas | https://rota-do-sabor-reservas-b0yd.onrender.com (Node.js, `backend-sd/`) |

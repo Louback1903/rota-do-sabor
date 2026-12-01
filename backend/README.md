@@ -4,7 +4,7 @@ API em Python (FastAPI) com banco de dados. Entrega ao app a lista dos 14 restau
 Local usa SQLite (arquivo); no Render usa PostgreSQL (variável `DATABASE_URL`).
 
 - No ar (Render): https://rota-do-sabor-api.onrender.com (rotas testáveis em `/docs`).
-- Cadeira: Configuração e Manutenção de Software (segunda) — deploy em [docs/segunda/DEPLOY.md](../docs/segunda/DEPLOY.md).
+- Cadeira: Configuração e Manutenção de Sistemas Cloud (segunda) — deploy em [docs/segunda/DEPLOY.md](../docs/segunda/DEPLOY.md).
 - No app: `RestauranteRepository` (`GET /restaurantes`, com cache no SQLite do aparelho).
 
 ## Rodar no seu computador

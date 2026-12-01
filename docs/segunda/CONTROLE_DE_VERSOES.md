@@ -19,7 +19,7 @@ Objetivo: listar cada versão do app (número, data, pull request, tag, status) 
 | Pacote | `br.edu.novaroma.rotadosabor` |
 | Tecnologia | Kotlin + Jetpack Compose (minSdk 24, targetSdk 36) |
 | Responsável | Thiago Louback (autor, revisor e aprovador técnico nos PRs) |
-| Disciplina | Configuração e Manutenção de Software — Projeto N2 |
+| Disciplina | Configuração e Manutenção de Sistemas Cloud — Projeto N2 |
 | Público final | Moradores e visitantes do Recife que procuram onde comer; donos de restaurantes |
 | Versão atual | 2.3.1 (`versionCode` 9), branch `feature/2.3.1-feedback` (commit [`e5e5306`](https://github.com/Louback1903/rota-do-sabor/commit/e5e5306)), entra pelo PR #13 |
 | Versão na `main` | 2.3.0 (`versionCode` 8), merge [`ff761c4`](https://github.com/Louback1903/rota-do-sabor/commit/ff761c4) do [PR #12](https://github.com/Louback1903/rota-do-sabor/pull/12) |

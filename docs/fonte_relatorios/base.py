@@ -168,7 +168,7 @@ def ecossistema(destaque):
 def legenda_ecossistema():
     return Paragraph(
         "<font color='#B5562B'>■</font> quinta: Programação e Dispositivos Móveis   "
-        "<font color='#55612F'>■</font> segunda: Configuração e Manutenção de SW   "
+        "<font color='#55612F'>■</font> segunda: Configuração e Manutenção de Sistemas Cloud   "
         "<font color='#1F4E79'>■</font> sexta: Sistemas Distribuídos   "
         "<font color='#B8860B'>■</font> serviço do Google", NOTA)
 

@@ -17,7 +17,7 @@
 | Disciplina | Dia | O que esta disciplina construiu | Relatório |
 |---|---|---|---|
 | **Programação e Dispositivos Móveis** | quinta | O app Android: login Google, sessão, SQLite, Firebase, API, mapa | [docs/quinta](docs/quinta/README.md) · [PDF](docs/quinta/RELATORIO_QUINTA_PROGRAMACAO_MOVEL.pdf) · [Roteiro](docs/quinta/ROTEIRO.md) |
-| **Configuração e Manutenção de Software** | segunda | Git e GitHub, CI, deploy no Render, controle de versões e de mudanças | [docs/segunda](docs/segunda/README.md) · [PDF](docs/segunda/RELATORIO_SEGUNDA_CONFIG_MANUTENCAO.pdf) |
+| **Configuração e Manutenção de Sistemas Cloud** | segunda | Git e GitHub, CI, deploy no Render, controle de versões e de mudanças | [docs/segunda](docs/segunda/README.md) · [PDF](docs/segunda/RELATORIO_SEGUNDA_CONFIG_MANUTENCAO.pdf) |
 | **Sistemas Distribuídos** | sexta | Serviço de reservas com balanceador de carga, 3 réplicas e segurança do Firebase | [docs/sexta](docs/sexta/README.md) · [PDF](docs/sexta/RELATORIO_SEXTA_SISTEMAS_DISTRIBUIDOS.pdf) · [Roteiro](docs/sexta/ROTEIRO.md) |
 
 Atalhos: [Commits](https://github.com/Louback1903/rota-do-sabor/commits/main) · [Pull Requests](https://github.com/Louback1903/rota-do-sabor/pulls?q=is%3Apr) · [Tags de versão](https://github.com/Louback1903/rota-do-sabor/tags) · [Integração contínua](https://github.com/Louback1903/rota-do-sabor/actions) · [API no ar](https://rota-do-sabor-api.onrender.com/docs)
@@ -101,7 +101,7 @@ Cada cadeira tem uma pasta. Ao abrir a pasta no GitHub, o **README** dela é o r
 | Cadeira | Relatório principal | PDF | Outros documentos |
 |---|---|---|---|
 | **Quinta**: Programação e Dispositivos Móveis | [docs/quinta](docs/quinta/README.md) | [RELATORIO_QUINTA_PROGRAMACAO_MOVEL.pdf](docs/quinta/RELATORIO_QUINTA_PROGRAMACAO_MOVEL.pdf) | [Guia técnico do app](docs/quinta/N2_PROGRAMACAO_DISPOSITIVOS_MOVEIS.md) |
-| **Segunda**: Configuração e Manutenção de Software | [docs/segunda](docs/segunda/README.md) | [RELATORIO_SEGUNDA_CONFIG_MANUTENCAO.pdf](docs/segunda/RELATORIO_SEGUNDA_CONFIG_MANUTENCAO.pdf) | [Controle de Versões](docs/segunda/CONTROLE_DE_VERSOES.md) ([PDF](docs/segunda/DOCUMENTO_CONTROLE_DE_VERSOES.pdf)) · [Controle de Mudanças](docs/segunda/CONTROLE_DE_MUDANCAS.md) ([PDF](docs/segunda/DOCUMENTO_CONTROLE_DE_MUDANCAS.pdf)) · [Deploy](docs/segunda/DEPLOY.md) · [Teste de aceitação](docs/segunda/TESTE_DE_ACEITACAO.md) |
+| **Segunda**: Configuração e Manutenção de Sistemas Cloud | [docs/segunda](docs/segunda/README.md) | [RELATORIO_SEGUNDA_CONFIG_MANUTENCAO.pdf](docs/segunda/RELATORIO_SEGUNDA_CONFIG_MANUTENCAO.pdf) | [Controle de Versões](docs/segunda/CONTROLE_DE_VERSOES.md) ([PDF](docs/segunda/DOCUMENTO_CONTROLE_DE_VERSOES.pdf)) · [Controle de Mudanças](docs/segunda/CONTROLE_DE_MUDANCAS.md) ([PDF](docs/segunda/DOCUMENTO_CONTROLE_DE_MUDANCAS.pdf)) · [Deploy](docs/segunda/DEPLOY.md) · [Teste de aceitação](docs/segunda/TESTE_DE_ACEITACAO.md) |
 | **Sexta**: Sistemas Distribuídos | [docs/sexta](docs/sexta/README.md) | [RELATORIO_SEXTA_SISTEMAS_DISTRIBUIDOS.pdf](docs/sexta/RELATORIO_SEXTA_SISTEMAS_DISTRIBUIDOS.pdf) | [Conceitos de SD](docs/sexta/CONCEITOS_SD.md) · [Relatório de implementação](docs/sexta/RELATORIO_IMPLEMENTACAO.md) · [Segurança do Firebase](docs/sexta/PASSO_A_PASSO_FIREBASE_SEXTA.md) |
 
 - [CHANGELOG.md](CHANGELOG.md): resumo por versão.

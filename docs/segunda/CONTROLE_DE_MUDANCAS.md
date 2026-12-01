@@ -15,7 +15,7 @@ Objetivo: registrar cada mudança do projeto (ID, data, tipo, arquivos, versão,
 | Campo | Valor |
 |---|---|
 | Projeto | Rota do Sabor (app Android + API do catálogo + serviço de reservas) |
-| Disciplina | Configuração e Manutenção de Software — Projeto N2 |
+| Disciplina | Configuração e Manutenção de Sistemas Cloud — Projeto N2 |
 | IDs usados | CM-001 a CM-041 |
 | Mudanças registradas | 39 (CM-011 e CM-036 são só planejadas) |
 | Versões cobertas | 1.0.0 a 2.3.1 |
