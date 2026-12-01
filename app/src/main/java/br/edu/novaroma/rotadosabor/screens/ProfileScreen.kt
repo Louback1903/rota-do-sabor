@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -33,6 +34,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import android.widget.Toast
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -52,15 +56,22 @@ fun ProfileScreen(
 ) {
     val escopo = rememberCoroutineScope()
     var avisoCancelar by remember { mutableStateOf<String?>(null) }
-    var nome by remember { mutableStateOf(appState.nomeUsuario) }
-    var telefone by remember { mutableStateOf(appState.telefoneUsuario) }
-    var endereco by remember { mutableStateOf(appState.enderecoUsuario) }
+    val context = LocalContext.current
+    val foco = LocalFocusManager.current
+    // key: se os dados chegarem da nuvem depois de abrir a tela, os campos se atualizam
+    var nome by remember(appState.nomeUsuario) { mutableStateOf(appState.nomeUsuario) }
+    var telefone by remember(appState.telefoneUsuario) { mutableStateOf(appState.telefoneUsuario) }
+    var endereco by remember(appState.enderecoUsuario) { mutableStateOf(appState.enderecoUsuario) }
     var salvo by remember { mutableStateOf(false) }
+    val alterado = nome.trim() != appState.nomeUsuario ||
+        telefone.trim() != appState.telefoneUsuario ||
+        endereco.trim() != appState.enderecoUsuario
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .imePadding() // com o teclado aberto a tela rola até o botão "Salvar dados"
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -130,17 +141,19 @@ fun ProfileScreen(
                     onClick = {
                         appState.salvarPerfil(nome, telefone, endereco)
                         salvo = true
+                        foco.clearFocus() // fecha o teclado
+                        Toast.makeText(context, "Dados salvos", Toast.LENGTH_SHORT).show()
                     },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(50.dp),
                     shape = RoundedCornerShape(14.dp)
                 ) {
-                    Text("Salvar dados")
+                    Text(if (salvo && !alterado) "Dados salvos ✓" else "Salvar dados")
                 }
-                if (salvo) {
+                if (salvo && !alterado) {
                     Text(
-                        "Dados salvos.",
+                        "Dados salvos no aparelho" + if (sincronizandoNuvem) " e na nuvem." else ".",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.primary
                     )

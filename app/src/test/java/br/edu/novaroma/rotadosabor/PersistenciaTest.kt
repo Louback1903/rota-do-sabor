@@ -108,6 +108,22 @@ class PersistenciaTest {
     }
 
     @Test
+    fun juntarUsaOPerfilMaisRecente() {
+        val aparelho = DadosSalvos(PerfilSalvo("Ana", "a@g.com", "81 99999-0000", "Rua Nova, 1", null, atualizadoEm = 200))
+        val nuvem = DadosSalvos(PerfilSalvo("Ana", "a@g.com", "81 98888-1111", "", null, atualizadoEm = 100))
+
+        val juntos = juntar(aparelho, nuvem).perfil!!
+
+        assertEquals("81 99999-0000", juntos.telefone) // aparelho é mais novo → vence
+        assertEquals("Rua Nova, 1", juntos.endereco)
+        assertEquals(200, juntos.atualizadoEm)
+        // nuvem mais nova → vence inteira (endereço apagado lá continua apagado)
+        val inverso = juntar(aparelho.copy(perfil = aparelho.perfil!!.copy(atualizadoEm = 50)), nuvem).perfil!!
+        assertEquals("81 98888-1111", inverso.telefone)
+        assertEquals("", inverso.endereco)
+    }
+
+    @Test
     fun juntarNaoDuplicaReservaIgual() {
         val r = Reserva(3, "bargaco", "Bargaço", "Sex. 27/11", "21:00", "Mesa para 6 pessoas", 6)
         val juntos = juntar(DadosSalvos(reservas = listOf(r)), DadosSalvos(reservas = listOf(r)))

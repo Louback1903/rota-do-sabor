@@ -19,7 +19,8 @@ data class PerfilSalvo(
     val email: String = "",
     val telefone: String = "",
     val endereco: String = "",
-    val foto: String? = null
+    val foto: String? = null,
+    val atualizadoEm: Long = 0 // ms; quem tiver o maior vence na junção com a nuvem
 )
 
 // Tudo o que é lido ao abrir o app
@@ -30,7 +31,7 @@ data class DadosSalvos(
 )
 
 // Junta aparelho + nuvem sem perder nada → AppViewModel ao conectar na nuvem
-// Perfil: o que estiver preenchido na nuvem vale (foto: a do aparelho) | Favoritos: união
+// Perfil: vale o editado mais recente (atualizadoEm); sem data, o preenchido na nuvem (foto: a do aparelho) | Favoritos: união
 // Reservas: as da nuvem + as do aparelho que não existirem lá (ids repetidos ganham id novo)
 fun juntar(aparelho: DadosSalvos, nuvem: DadosSalvos): DadosSalvos {
     val a = aparelho.perfil
@@ -38,6 +39,12 @@ fun juntar(aparelho: DadosSalvos, nuvem: DadosSalvos): DadosSalvos {
     val perfil = when {
         n == null -> a
         a == null -> n
+        // Editado pela pessoa num dos lados → o mais recente vale inteiro (apagar um campo também vale)
+        a.atualizadoEm != n.atualizadoEm -> {
+            val novo = if (a.atualizadoEm > n.atualizadoEm) a else n
+            novo.copy(email = novo.email.ifBlank { a.email }, foto = a.foto ?: n.foto)
+        }
+        // Sem data (dados antigos): o que estiver preenchido na nuvem vale
         else -> PerfilSalvo(
             nome = n.nome.ifBlank { a.nome },
             email = n.email.ifBlank { a.email },
