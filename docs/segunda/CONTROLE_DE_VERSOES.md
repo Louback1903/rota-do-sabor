@@ -126,7 +126,7 @@ git log v2.2.0..ff761c4 --oneline        # o que entrou na 2.3.0
 | Testes | 45 do app (1 novo: `juntarUsaOPerfilMaisRecente`) |
 | Aparelho (30/11) | Galaxy A25: mapa carregado, cartão do pino, nomes no zoom 15, perfil salvo após fechar e reabrir |
 | APK distribuído | 2.3.1 de **debug** (`RotaDoSabor-2.3.1.apk`, assinatura de debug), usado pelos testadores e na demonstração; instala por cima de um APK anterior com a mesma assinatura, sem desinstalar |
-| APK de release | Gerado e assinado (2.3.1, `versionCode` 9), ainda não distribuído: falta confirmar a SHA da chave de release no Firebase ([DEPLOY.md](DEPLOY.md), seção 4.2) |
+| APK de release | Gerado e assinado (2.3.1, `versionCode` 9); SHA da chave de release cadastrada no Firebase (conferida em 01/12/2026). Não distribuído: os testadores já têm o debug e a troca exigiria desinstalar ([DEPLOY.md](DEPLOY.md), seção 4.2) |
 
 ---
 
@@ -289,7 +289,7 @@ git log v2.2.0..ff761c4 --oneline        # o que entrou na 2.3.0
 | Testes | 18 do app + lint passaram |
 | Instalação | APK 2.0.0 assinado sobre o 1.1.1 no Galaxy A25 (Android 16) |
 | Conferido no aparelho | Lista do servidor; Mapa e pino → Detalhes; reserva + "Ver minhas reservas" + aba Home (CM-013); sessão mantida; modo avião e "Tentar de novo"; Sair + Voltar |
-| Login Google no APK de release | Registrado em 26/11/2026 como feito ([`5059840`](https://github.com/Louback1903/rota-do-sabor/commit/5059840)), mas **não confirmado**: o `google-services.json` atual só lista o certificado de debug. A SHA da chave de release precisa ser conferida no console do Firebase antes de distribuir o APK de release ([DEPLOY.md](DEPLOY.md), seção 4.2) |
+| Login Google no APK de release | Registrado em 26/11/2026 como feito ([`5059840`](https://github.com/Louback1903/rota-do-sabor/commit/5059840)), e conferido em 01/12/2026 no console do Firebase: SHA-1 e SHA-256 da chave de release cadastradas e iguais às do APK de release ([DEPLOY.md](DEPLOY.md), seção 4.2) |
 
 ---
 

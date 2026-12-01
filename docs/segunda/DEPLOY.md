@@ -21,7 +21,7 @@ Objetivo: documentar como cada parte do sistema é publicada (Render e APK Andro
 | Serviço de reservas | https://rota-do-sabor-reservas-b0yd.onrender.com (Node.js, `backend-sd/`) |
 | Plataforma de servidor | Render, plano Free |
 | APK distribuído (testadores e demonstração) | 2.3.1 de debug (`RotaDoSabor-2.3.1.apk`, assinatura de debug) |
-| APK de release | Gerado e assinado (2.3.1, `versionCode` 9; keystore fora do Git); não distribuído até confirmar a SHA da chave no Firebase |
+| APK de release | Gerado e assinado (2.3.1, `versionCode` 9; keystore fora do Git); SHA cadastrada no Firebase; não distribuído porque os testadores já têm o debug |
 | Play Store | Não publicado (seção 4.4) |
 | App Store | Não se aplica (app nativo Android: Kotlin + Jetpack Compose) |
 | Última atualização | 2026-12-01 |
@@ -175,9 +175,9 @@ keyPassword=SUA_SENHA
 | 1 | `./gradlew signingReport` → copiar SHA-1 e SHA-256 de "Variant: release" |
 | 2 | console.firebase.google.com → projeto Rota do Sabor → app `br.edu.novaroma.rotadosabor` → **Adicionar impressão digital** |
 | 3 | Baixar o `google-services.json` de novo para `app/` e gerar o APK |
-| 4 | Conferir: o `google-services.json` novo deve listar o certificado de release (hoje só lista o de debug) |
+| 4 | Conferir no console: a lista de impressões mostra as SHA-1 e SHA-256 de debug e de release |
 
-Status em 01/12/2026: o cadastro da chave de release foi anotado como feito em 26/11 ([`5059840`](https://github.com/Louback1903/rota-do-sabor/commit/5059840)), mas **não está confirmado**: o `google-services.json` atual só lista o certificado de debug. Até conferir no console do Firebase, distribui-se o APK de debug.
+Status em 01/12/2026: cadastro feito em 26/11 ([`5059840`](https://github.com/Louback1903/rota-do-sabor/commit/5059840)) e conferido no console do Firebase em 01/12/2026: SHA-1 `B8:2B:41:C3:0D:2A:44:F6:C3:5B:D0:6B:26:60:DF:F8:EE:AD:51:59` e SHA-256 da chave de release, iguais às do APK de release (`apksigner`). O `app/google-services.json` local foi baixado antes e lista só o debug; o login não depende disso (usa o client ID web), mas baixar de novo deixa o arquivo completo. O APK distribuído é o 2.3.1 de debug porque os testadores já têm o debug instalado: trocar para o de release exige desinstalar (assinaturas diferentes).
 
 ### 4.3 Build
 

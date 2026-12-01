@@ -245,7 +245,7 @@ $ curl -s $URL/balanceador/status
 | `GET /balanceador/status` não exige `X-API-Key` | Expõe nomes, saúde e contadores das réplicas | Proposta: exigir chave fora da demonstração |
 | `X-API-Key` vai dentro do APK | Pode ser extraída | A identidade vem do JWT, não da chave |
 | HTTP sem TLS no modo local | Só liberado no build debug | A nuvem já usa HTTPS |
-| Só o certificado debug está confirmado no Firebase | Login Google pode falhar num APK de release | Testes e demo usam o APK debug 2.3.1; confirmar o certificado de release no console ([Parte 1](PASSO_A_PASSO_FIREBASE_SEXTA.md#parte-1--impressões-sha-1-e-sha-256)) |
+| Login Google depende da chave que assinou o APK | Um APK debug gerado em outro PC (outra chave) não consegue entrar com Google | Debug deste PC e release estão cadastrados no Firebase ([Parte 1](PASSO_A_PASSO_FIREBASE_SEXTA.md#parte-1--impressões-sha-1-e-sha-256)) |
 
 ## 7. Testes e evidências
 

@@ -93,7 +93,7 @@ Fazer o passo 17 logo depois da demonstração: as reservas do Render somem se o
 |---|---|
 | Onde está o esquema do login do quadro? | Seção "Arquitetura do login" do [relatório](README.md): LoginScreen → AuthViewModel → AuthRepository → Credential Manager → token → FirebaseAuth |
 | Como obteve o SHA-1? | `gradlew signingReport` (Método 1); o Keystore Explorer com `~/.android/debug.keystore` e senha `android` (Método 2) mostra o mesmo valor |
-| Por que o APK é debug? | Só a impressão da chave debug está confirmada no Firebase; com ela o login Google funciona |
+| Por que o APK é debug? | Os testadores já tinham o debug instalado; o de release tem outra assinatura e exigiria desinstalar. As duas chaves estão cadastradas no Firebase |
 | O que vai para o SQLite e o que vai para a nuvem? | SQLite: perfil, favoritos, reservas e cache da lista. Firestore: perfil, favoritos e reservas da conta Google |
 | E se aparelho e nuvem tiverem perfis diferentes? | Vence o editado mais recente (`atualizadoEm`), em `juntar()` |
 | Por que osmdroid e não Google Maps SDK? | Não exige chave de API nem cobrança; ruas da Esri gratuitas |

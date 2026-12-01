@@ -132,8 +132,9 @@ O Google só aceita o login de um APK cuja assinatura (impressão digital SHA) e
 | Método 2 (alternativa) | Keystore Explorer abrindo `~/.android/debug.keystore`, senha padrão `android`: mostra as mesmas impressões |
 | SHA-1 debug | `22:63:91:C5:7E:1B:44:48:B9:DB:11:39:02:1D:68:9A:73:3E:25:07` |
 | SHA-256 debug | `8D:58:FE:EF:84:44:E0:C5:97:9D:E3:CA:3B:54:27:3D:F8:CD:CC:70:A9:55:0A:20:63:0C:C7:64:8A:F9:A9:BA` |
-| Cadastro no Firebase | Confirmado para a chave debug: o `app/google-services.json` lista o certificado `226391c5...2507` |
-| Chave de release | Não confirmada no Firebase; por isso o APK distribuído e usado na apresentação é o de debug |
+| Cadastro no Firebase | SHA-1 e SHA-256 das chaves **debug** e **release** cadastradas (conferido no console do Firebase em 01/12/2026) |
+| Chave de release | SHA-1 `B8:2B:41:C3:0D:2A:44:F6:C3:5B:D0:6B:26:60:DF:F8:EE:AD:51:59`; confere com o APK de release (`apksigner`) |
+| APK da apresentação | O APK distribuído é o 2.3.1 de debug porque os testadores já têm o debug instalado: trocar para o de release exige desinstalar (assinaturas diferentes) |
 | APK `RotaDoSabor-2.3.1.apk` | Assinado com o certificado debug acima (conferido com `apksigner`, 01/12/2026) |
 
 Passo a passo do cadastro: [guia técnico, seção 10](N2_PROGRAMACAO_DISPOSITIVOS_MOVEIS.md). Assinatura de release e deploy: [DEPLOY.md](../segunda/DEPLOY.md).
@@ -260,7 +261,7 @@ Outros números do projeto: 8 testes na API do catálogo e 48 no serviço de res
 - Login por e-mail/senha validado só no aparelho: não usa o provedor e-mail do FirebaseAuth.
 - Primeira resposta pode levar cerca de 1 min: o plano grátis do Render hiberna; o app mostra o cache e acorda o serviço na abertura.
 - Reserva exige rede: só o servidor decide se a mesa está livre (sem reserva offline).
-- Login Google só no APK assinado com a chave debug cadastrada; a chave de release não foi confirmada no Firebase.
+- Login Google só funciona em APK assinado com chave cadastrada no Firebase (debug e release estão cadastradas; um debug gerado em outro PC tem outra chave).
 - Posição do Café Tão no mapa é aproximada: endereço não encontrado no OpenStreetMap.
 
 ## Como demonstrar

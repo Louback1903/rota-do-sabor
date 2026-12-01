@@ -299,8 +299,10 @@ LoginScreen "Sou restaurante parceiro" -> dono_login (DonoLoginScreen)
 | Firestore | Região `southamerica-east1` |
 | SHA-1 (debug) | `22:63:91:C5:7E:1B:44:48:B9:DB:11:39:02:1D:68:9A:73:3E:25:07` |
 | SHA-256 (debug) | `8D:58:FE:EF:84:44:E0:C5:97:9D:E3:CA:3B:54:27:3D:F8:CD:CC:70:A9:55:0A:20:63:0C:C7:64:8A:F9:A9:BA` |
-| Confirmação do cadastro | `app/google-services.json` lista só o certificado `226391c5...2507` (debug) |
-| SHA da chave de release | Não confirmado no Firebase. O APK distribuído (`RotaDoSabor-2.3.1.apk`) é o de debug |
+| SHA-1 (release) | `B8:2B:41:C3:0D:2A:44:F6:C3:5B:D0:6B:26:60:DF:F8:EE:AD:51:59` |
+| SHA-256 (release) | `7D:6F:7F:A8:C5:CD:F5:4F:26:06:13:5F:A7:E6:30:F3:6F:42:A4:6B:DF:43:32:A1:0D:51:DE:E4:86:B2:23:D9` |
+| Confirmação do cadastro | As 4 impressões (debug e release) estão no Firebase (conferido no console do Firebase em 01/12/2026); as de release batem com o APK de release (`apksigner`). O `app/google-services.json` local é de antes do cadastro da release e lista só o debug; o login não depende disso (usa o client ID web) |
+| APK distribuído | O APK distribuído é o 2.3.1 de debug porque os testadores já têm o debug instalado: trocar para o de release exige desinstalar (assinaturas diferentes) |
 
 Como obter as impressões digitais (os dois métodos do quadro dão o mesmo valor):
 

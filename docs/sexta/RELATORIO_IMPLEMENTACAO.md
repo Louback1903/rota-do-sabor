@@ -42,7 +42,7 @@ Em linguagem simples:
 | F2 | Servidor valida assinatura RS256 e claims | Segurança Firebase | `firebaseToken.js`: `verificarTokenFirebase` |
 | F3 | Reserva gravada no uid do token (`google:<uid>`) | Autenticação | `app.js`: `donoDoPedido` |
 | F4 | Regras do Firestore: dono + validação de campos | Segurança Firebase | `firestore.rules`: `dono`, `perfilValido`, `reservaValida` |
-| F5 | SHA-1 do certificado debug cadastrada (release a confirmar); chave de API restringível | Chaves Firebase | [PASSO_A_PASSO_FIREBASE_SEXTA.md](PASSO_A_PASSO_FIREBASE_SEXTA.md) |
+| F5 | SHA-1 e SHA-256 dos certificados debug e release cadastradas; chave de API restringível | Chaves Firebase | [PASSO_A_PASSO_FIREBASE_SEXTA.md](PASSO_A_PASSO_FIREBASE_SEXTA.md) |
 | F6 | `X-API-Key` comparada em tempo constante | Segurança | `app.js`: `chaveValida` |
 | F7 | 3 réplicas em round-robin | Balanceamento | `balanceador.js`: `escolher` |
 | F8 | Health check e failover | Balanceamento | `balanceador.js`: `verificarSaude`, `encaminhar` |

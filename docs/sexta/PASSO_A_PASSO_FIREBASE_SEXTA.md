@@ -19,7 +19,7 @@ Em linguagem simples:
 
 | Parte | O que protege | Situação |
 |---|---|---|
-| 1. Impressões SHA-1 e SHA-256 | Login Google só no APK assinado com o certificado cadastrado | SHA-1 do certificado **debug** cadastrada (é a única listada no `app/google-services.json`); certificado de **release** ainda precisa ser confirmado no console |
+| 1. Impressões SHA-1 e SHA-256 | Login Google só no APK assinado com o certificado cadastrado | SHA-1 e SHA-256 dos certificados **debug** e **release** cadastradas (conferido no console do Firebase em 01/12/2026) |
 | 2. Regras do Firestore | Cada conta lê e grava só os próprios dados, com campos válidos | Publicado em 28/11/2026 |
 | 3. Restrição da chave de API | Chave do `google-services.json` válida só no app | Opcional (recomendado) |
 | 4. Validação do JWT no servidor | Ninguém reserva no nome de outra conta | No código; 13 testes em [firebase.test.js](../../backend-sd/test/firebase.test.js) |
@@ -40,8 +40,8 @@ A impressão digital (hash do certificado que assina o APK) autoriza o login Goo
 
 | Certificado | Situação |
 |---|---|
-| Debug (este PC) | SHA-1 cadastrada (aparece no `app/google-services.json`) |
-| Release | A confirmar no console (passo 4) |
+| Debug (este PC) | SHA-1 e SHA-256 cadastradas |
+| Release | SHA-1 e SHA-256 cadastradas; iguais às do APK de release (`apksigner`) |
 
 | Sintoma | Causa provável |
 |---|---|

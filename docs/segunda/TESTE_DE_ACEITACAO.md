@@ -121,7 +121,7 @@ Execuções feitas no aparelho ou por script antes da aprovação do usuário fi
 | Data | Versão | Tipo | Resultado |
 |---|---|---|---|
 | 25/11/2026 | 1.1.0 / 1.1.1 | Roteiro no Galaxy A25 + reteste | 13 OK, 1 parcial, 1 não testado; defeito CM-013 achado e corrigido na 1.1.1 |
-| 26/11/2026 | 2.0.0 | Funcional no aparelho | Itens principais OK; login Google anotado como OK no APK de release (não confirmado hoje: ver 6.8) |
+| 26/11/2026 | 2.0.0 | Funcional no aparelho | Itens principais OK; login Google OK no APK de release (SHA de release conferida no Firebase em 01/12/2026) |
 | 26/11/2026 (madrugada) | 2.0.0 → 2.0.1 | Teste completo | 3 defeitos na 2.0.0 (CM-022, 023, 024), corrigidos na 2.0.1 |
 | 26/11/2026 (manhã) | 2.0.1 | Sem internet | Tudo OK; nenhum travamento |
 | 28/11/2026 | 2.1.0 | Roteiro completo (itens 1–23) | 22 OK, 1 não testado (11), nenhuma falha |
@@ -263,7 +263,7 @@ Galaxy A25 (Android 16) pelo cabo (adb), APK 2.0.0 assinado instalado sobre o 1.
 | 8, 17 | OK | Reserva → "Ver minhas reservas" → Home na lista (CM-013 mantida) |
 | 14 | OK | Fechado à força e reaberto: Home, e-mail do perfil e reserva mantidos |
 | 9, 12 | OK | Reserva cancelada; Sair → login; Voltar fecha; reabrir pede login |
-| 18 | OK (não confirmado hoje) | Anotado em 26/11: após cadastrar SHA-1/SHA-256 da chave de release e trocar o `google-services.json`, login pelo **G** com a conta do aluno. Porém o `google-services.json` atual só lista o certificado de debug; repetir este item com o APK de release depois de conferir a SHA no Firebase ([DEPLOY.md](DEPLOY.md), seção 4.2) |
+| 18 | OK | Anotado em 26/11: após cadastrar SHA-1/SHA-256 da chave de release e trocar o `google-services.json`, login pelo **G** com a conta do aluno. Em 01/12/2026 o console do Firebase mostra as SHA-1 e SHA-256 da chave de release cadastradas ([DEPLOY.md](DEPLOY.md), seção 4.2) |
 | 19 | Não testado | Feito depois, no roteiro da 2.1.0 |
 | 3–7, 10, 11, 13 | Não repetidos | Iguais à 1.1.x, testados em 25/11 |
 

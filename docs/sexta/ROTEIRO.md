@@ -105,7 +105,7 @@ Na nuvem (passo 19), o rodízio visto com `x-instancia` pode "pular" nomes: o he
 | App recebe 401 do servidor local | "Sem conexão" logo na reserva; T1 mostra `-> 401` | APK compilado com outra chave: recompilar (`installDebug`) depois que o servidor criou `backend-sd\.chave` |
 | Porta 3000 ocupada | T1 mostra `EADDRINUSE` | `$env:PORT = "3100"` antes de `npm run cluster`; depois `adb reverse tcp:3000 tcp:3100` e `$URL = "http://localhost:3100"` |
 | Mesa 5 já reservada antes da demo | Passo 7 responde 409 | Usar outra mesa: trocar `mesaId` e `mesa` no JSON, ou zerar o banco (preparação, item 6) |
-| Login Google falha | Erro ao escolher a conta | O APK foi assinado por um certificado não cadastrado (só o debug deste PC está cadastrado; release e debug de outro PC não): gerar o APK neste PC ([Firebase, Parte 1](PASSO_A_PASSO_FIREBASE_SEXTA.md#parte-1--impressões-sha-1-e-sha-256)) ou seguir com conta local |
+| Login Google falha | Erro ao escolher a conta | O APK foi assinado por um certificado não cadastrado (estão cadastrados o debug deste PC e o release; um debug gerado em outro PC não): gerar o APK neste PC ([Firebase, Parte 1](PASSO_A_PASSO_FIREBASE_SEXTA.md#parte-1--impressões-sha-1-e-sha-256)) ou seguir com conta local |
 
 ## 5. Perguntas prováveis
 

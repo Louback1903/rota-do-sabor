@@ -33,7 +33,7 @@ Objetivo: mostrar, item por item, como o projeto Rota do Sabor atende ao pedido 
 | Pedido (quadro) | Nota | Entrega | Evidência |
 |---|---|---|---|
 | **Parte 1 — Git: versionamento** do projeto mobile | 5,0 | Repositório único (app, servidores, documentos); branch por mudança; 12 pull requests mesclados (#1 a #12) e o #13 da 2.3.1; CI em cada PR; tag por versão (SemVer) | [Commits](https://github.com/Louback1903/rota-do-sabor/commits/main) · [Pull requests](https://github.com/Louback1903/rota-do-sabor/pulls?q=is%3Apr) · [Tags](https://github.com/Louback1903/rota-do-sabor/tags) · [Network](https://github.com/Louback1903/rota-do-sabor/network) · seção 2 |
-| **Parte 2 — Deploy** (Render / AppStore / PlayStore) | 5,0 | **Render:** API do catálogo e serviço de reservas no ar. **Android:** APK 2.3.1 de debug distribuído aos testadores; APK de release assinado gerado (aguarda confirmar a SHA no Firebase). **Play Store e App Store:** não publicados (motivo na seção 3.2) | [DEPLOY.md](DEPLOY.md) · [render.yaml](../../render.yaml) · seção 3 |
+| **Parte 2 — Deploy** (Render / AppStore / PlayStore) | 5,0 | **Render:** API do catálogo e serviço de reservas no ar. **Android:** APK 2.3.1 de debug distribuído aos testadores; APK de release assinado gerado, com a SHA cadastrada no Firebase. **Play Store e App Store:** não publicados (motivo na seção 3.2) | [DEPLOY.md](DEPLOY.md) · [render.yaml](../../render.yaml) · seção 3 |
 | **Documento de controle de versões** (versão + as alterações dela) | Exigido | 9 versões (1.0.0 a 2.3.1), cada uma com Adicionado / Alterado / Corrigido | [CONTROLE_DE_VERSOES.md](CONTROLE_DE_VERSOES.md) · [CHANGELOG.md](../../CHANGELOG.md) |
 | **Documento de controle de mudanças** | Exigido | 39 mudanças com ID, data, tipo, arquivos, versão, status e evidência (PR/commit) | [CONTROLE_DE_MUDANCAS.md](CONTROLE_DE_MUDANCAS.md) |
 | Tipo **Interface** (layout, cor e texto) | — | 11 mudanças (ex.: paleta, aba Mapa, textos da reserva, nomes nos pinos) | [Controle de Mudanças, seção 6](CONTROLE_DE_MUDANCAS.md) |
@@ -119,12 +119,12 @@ git log --oneline --grep "CM-039"        # rastrear uma mudança pelo ID
 |---|---|---|---|
 | API do catálogo (`backend/`) + PostgreSQL | Render, plano Free | Blueprint [render.yaml](../../render.yaml); republica sozinho a cada push na `main` | No ar: https://rota-do-sabor-api.onrender.com |
 | Serviço de reservas (`backend-sd/`) | Render, plano Free, região Virginia | Web Service criado no painel (`npm ci` / `npm run cluster`, health check `/saude`) | No ar: https://rota-do-sabor-reservas-b0yd.onrender.com |
-| App Android (release) | APK assinado com a chave do aluno | `./gradlew assembleRelease`, chave fora do Git | Gerado (2.3.1, `versionCode` 9); não distribuído até confirmar a SHA no Firebase |
+| App Android (release) | APK assinado com a chave do aluno | `./gradlew assembleRelease`, chave fora do Git | Gerado (2.3.1, `versionCode` 9); SHA cadastrada no Firebase; não distribuído (testadores já têm o debug) |
 | App Android (testadores e demo) | APK 2.3.1 de debug | `./gradlew assembleDebug` (assinatura de debug) | Distribuído aos testadores |
 | Play Store | Google Play | — | Não publicado (seção 3.2) |
 | App Store | Apple | — | Não se aplica (seção 3.2) |
 
-- O APK enviado aos testadores e usado na demonstração é o **2.3.1 de debug** (`RotaDoSabor-2.3.1.apk`). O de release é gerado e assinado, mas só será distribuído depois de confirmar no console do Firebase a impressão digital (SHA) da chave de release: o `google-services.json` atual só lista o certificado de debug, e sem a SHA certa o login Google falha ([DEPLOY.md, seção 4.2](DEPLOY.md)).
+- O APK enviado aos testadores e usado na demonstração é o **2.3.1 de debug** (`RotaDoSabor-2.3.1.apk`). O de release é gerado e assinado, e a impressão digital (SHA) da chave de release está cadastrada no Firebase (conferido em 01/12/2026). Ele não foi distribuído porque tem outra assinatura: quem tem o debug precisaria desinstalar ([DEPLOY.md, seção 4.2](DEPLOY.md)).
 
 ### 3.2 Por que não Play Store nem App Store
 
@@ -197,7 +197,7 @@ Roteiro e registros: [TESTE_DE_ACEITACAO.md](TESTE_DE_ACEITACAO.md).
 | Tags `v2.3.0` e `v2.3.1` | Criar depois do merge do PR #13 (`v2.3.0` no merge `ff761c4`) |
 | Teste de aceitação com usuário final real | Pendente; perfis simulados não contam |
 | Status das versões | 1.1.0 a 2.3.1 "Em revisão" até a aceitação |
-| SHA da chave de release no Firebase | Confirmar antes de distribuir o APK de release |
+| Distribuir o APK de release | Opcional: SHA já cadastrada; exige que os testadores desinstalem o debug |
 | Play Store | Não publicada (seção 3.2) |
 | Persistência das reservas na nuvem | Disco efêmero no plano Free |
 
