@@ -9,7 +9,8 @@ const path = require('node:path');
 const ARQUIVO = path.join(__dirname, '..', '.chave');
 
 function lerOuCriarChave(arquivo = ARQUIVO) {
-  if (process.env.API_KEY) return process.env.API_KEY;
+  // trim: painéis como o do Render podem guardar a chave com quebra de linha no fim
+  if (process.env.API_KEY && process.env.API_KEY.trim()) return process.env.API_KEY.trim();
   if (fs.existsSync(arquivo)) {
     const existente = fs.readFileSync(arquivo, 'utf8').trim();
     if (existente) return existente;
