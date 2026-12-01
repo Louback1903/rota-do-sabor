@@ -20,7 +20,7 @@ Comece por aqui: [ROTEIRO.md](ROTEIRO.md) (ordem de leitura e demonstração de 
 | Apresentação | Sexta, 04/12/2026 |
 | Pedido | Pelo menos 2 conceitos de SD no projeto de Mobile (exemplos citados: Chaves e Segurança do Firebase; Balanceamento de Carga) |
 | Entregue | Os 2 conceitos citados + 3 de reforço (concorrência, tolerância a falhas, estado compartilhado) |
-| Versão do app | 2.3.1 (`versionCode` 9), branch `feature/2.3.1-feedback` aguardando PR; última tag criada: `v2.2.0` |
+| Versão do app | 2.3.1 (`versionCode` 9), PR [#13](https://github.com/Louback1903/rota-do-sabor/pull/13) mesclado em 01/12/2026; última tag: [`v2.3.1`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.1) |
 | Serviço distribuído | Balanceador + 3 réplicas da API + banco SQLite único ([backend-sd/](../../backend-sd/)) |
 | Onde roda | Nuvem (Render, desde a 2.3.0): `https://rota-do-sabor-reservas-b0yd.onrender.com`. Demonstração de falhas: PC |
 | Testes automáticos | 48 do serviço de reservas (todos passando em 01/12/2026) + 45 do app + 8 da API do catálogo = 101 |

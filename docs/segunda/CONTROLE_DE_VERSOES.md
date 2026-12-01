@@ -21,10 +21,8 @@ Objetivo: listar cada versão do app (número, data, pull request, tag, status) 
 | Responsável | Thiago Louback (autor, revisor e aprovador técnico nos PRs) |
 | Disciplina | Configuração e Manutenção de Sistemas Cloud — Projeto N2 |
 | Público final | Moradores e visitantes do Recife que procuram onde comer; donos de restaurantes |
-| Versão atual | 2.3.1 (`versionCode` 9), branch `feature/2.3.1-feedback` (commit [`e5e5306`](https://github.com/Louback1903/rota-do-sabor/commit/e5e5306)), entra pelo PR #13 |
-| Versão na `main` | 2.3.0 (`versionCode` 8), merge [`ff761c4`](https://github.com/Louback1903/rota-do-sabor/commit/ff761c4) do [PR #12](https://github.com/Louback1903/rota-do-sabor/pull/12) |
-| Tags existentes | `baseline-aprovado`, `v1.0.0`, `v1.1.0`, `v1.1.1`, `v2.0.0`, `v2.0.1`, `v2.1.0`, `v2.2.0` ([lista no GitHub](https://github.com/Louback1903/rota-do-sabor/tags)) |
-| Tags pendentes | `v2.3.0` e `v2.3.1` (criadas depois do merge do PR #13; comandos na seção 5) |
+| Versão atual | 2.3.1 (`versionCode` 9), PR [#13](https://github.com/Louback1903/rota-do-sabor/pull/13) mesclado em 01/12/2026 (merge [`ee9e52f`](https://github.com/Louback1903/rota-do-sabor/commit/ee9e52f)) |
+| Tags existentes | `baseline-aprovado`, `v1.0.0`, `v1.1.0`, `v1.1.1`, `v2.0.0`, `v2.0.1`, `v2.1.0`, `v2.2.0`, `v2.3.0`, `v2.3.1` ([lista no GitHub](https://github.com/Louback1903/rota-do-sabor/tags)) |
 | Formato | SemVer + Keep a Changelog (Adicionado, Alterado, Corrigido, Removido) |
 | Repositório | https://github.com/Louback1903/rota-do-sabor |
 | Última atualização | 2026-12-01 |
@@ -67,8 +65,8 @@ Regra: só vira **Lançada** depois do teste de aceitação com o usuário final
 | 2.0.1 | 2026-11-26 | Busca sem acento, ícones no tema claro, girar a tela | Correção, Interface, Config. | [#5](https://github.com/Louback1903/rota-do-sabor/pull/5) | [`v2.0.1`](https://github.com/Louback1903/rota-do-sabor/tree/v2.0.1) | 5 | Em revisão |
 | 2.1.0 | 2026-11-27 | Projeto único das 3 disciplinas: serviço de reservas distribuído, token Firebase no servidor, 409, regras do Firestore | Back-end, Funcionalidade, Interface, Correção, Config. | [#6](https://github.com/Louback1903/rota-do-sabor/pull/6) (+ [#7](https://github.com/Louback1903/rota-do-sabor/pull/7), [#8](https://github.com/Louback1903/rota-do-sabor/pull/8), só documentos) | [`v2.1.0`](https://github.com/Louback1903/rota-do-sabor/tree/v2.1.0) | 6 | Em revisão |
 | 2.2.0 | 2026-11-30 | Área do restaurante e reserva pela planta do salão | Back-end, Funcionalidade, Interface | [#9](https://github.com/Louback1903/rota-do-sabor/pull/9) | [`v2.2.0`](https://github.com/Louback1903/rota-do-sabor/tree/v2.2.0) | 7 | Em revisão |
-| 2.3.0 | 2026-11-30 | Serviço de reservas na nuvem (Render); app reserva sem cabo nem PC | Back-end, Correção, Config. | [#10](https://github.com/Louback1903/rota-do-sabor/pull/10), [#11](https://github.com/Louback1903/rota-do-sabor/pull/11), [#12](https://github.com/Louback1903/rota-do-sabor/pull/12) | Pendente | 8 | Em revisão |
-| 2.3.1 | 2026-11-30 | Feedback dos testadores: mapa de ruas com nomes nos pinos e cartão; perfil salva com aviso e vale o dado mais recente | Interface, Correção, Back-end | #13 (`feature/2.3.1-feedback`) | Pendente | 9 | Em revisão |
+| 2.3.0 | 2026-11-30 | Serviço de reservas na nuvem (Render); app reserva sem cabo nem PC | Back-end, Correção, Config. | [#10](https://github.com/Louback1903/rota-do-sabor/pull/10), [#11](https://github.com/Louback1903/rota-do-sabor/pull/11), [#12](https://github.com/Louback1903/rota-do-sabor/pull/12) | [`v2.3.0`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.0) | 8 | Em revisão |
+| 2.3.1 | 2026-11-30 | Feedback dos testadores: mapa de ruas com nomes nos pinos e cartão; perfil salva com aviso e vale o dado mais recente | Interface, Correção, Back-end | [#13](https://github.com/Louback1903/rota-do-sabor/pull/13) | [`v2.3.1`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.1) | 9 | Em revisão |
 
 - **Data** = dia do merge e da tag. O código da 2.2.0 é de 29/11; o merge do PR #9 e a tag foram em 30/11.
 - Os branches mesclados foram apagados do GitHub em 01/12/2026; o histórico de cada um continua no PR e no commit de merge.
@@ -86,9 +84,8 @@ main (commits com tag e merges da 2.3.0; demais merges omitidos)
  o 91f7096  merge PR #9 feature/area-do-restaurante  v2.2.0
  o b62fd4b  merge PR #10 feature/reservas-na-nuvem
  o 3967733  merge PR #11 fix/chave-render
- o ff761c4  merge PR #12 fix/url-render ............. v2.3.0 (pendente)
- |\
- | o e5e5306  feature/2.3.1-feedback ................ PR #13 -> v2.3.1 (pendente)
+ o ff761c4  merge PR #12 fix/url-render ............. v2.3.0
+ o ee9e52f  merge PR #13 feature/2.3.1-feedback ..... v2.3.1
 ```
 
 ```bash
@@ -104,9 +101,9 @@ git log v2.2.0..ff761c4 --oneline        # o que entrou na 2.3.0
 
 | Campo | Valor |
 |---|---|
-| Branch | `feature/2.3.1-feedback`, commit [`e5e5306`](https://github.com/Louback1903/rota-do-sabor/commit/e5e5306); entra pelo PR #13 |
-| Tag | `v2.3.1` ainda não criada |
-| Status | Em revisão (falta merge, tag e teste de aceitação com usuário final) |
+| Pull request | [#13](https://github.com/Louback1903/rota-do-sabor/pull/13) (`feature/2.3.1-feedback`, commit [`e5e5306`](https://github.com/Louback1903/rota-do-sabor/commit/e5e5306)), mesclado em 01/12/2026 (merge [`ee9e52f`](https://github.com/Louback1903/rota-do-sabor/commit/ee9e52f)) |
+| Tag | [`v2.3.1`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.1) |
+| Status | Em revisão (falta o teste de aceitação com usuário final) |
 | Mudanças | CM-040, CM-041 |
 | Motivo | Testadores do APK 2.3.0 relataram: mapa com aparência antiga, pinos sem nome e perfil que parecia não salvar telefone e endereço |
 
@@ -135,8 +132,8 @@ git log v2.2.0..ff761c4 --oneline        # o que entrou na 2.3.0
 | Campo | Valor |
 |---|---|
 | Pull requests | [#10](https://github.com/Louback1903/rota-do-sabor/pull/10) (`feature/reservas-na-nuvem`), [#11](https://github.com/Louback1903/rota-do-sabor/pull/11) (`fix/chave-render`), [#12](https://github.com/Louback1903/rota-do-sabor/pull/12) (`fix/url-render`), todos mesclados em 30/11/2026 |
-| Tag | `v2.3.0` ainda não criada (vai no merge [`ff761c4`](https://github.com/Louback1903/rota-do-sabor/commit/ff761c4)) |
-| Status | Em revisão (falta tag e teste de aceitação com usuário final) |
+| Tag | [`v2.3.0`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.0) (no merge [`ff761c4`](https://github.com/Louback1903/rota-do-sabor/commit/ff761c4)) |
+| Status | Em revisão (falta o teste de aceitação com usuário final) |
 | Mudanças | CM-037, CM-038, CM-039 |
 | Motivo | Na 2.2.0 o serviço de reservas rodava só no PC, acessado pelo cabo (`adb reverse`); a apresentação pública de 03/12/2026 exige acesso pela internet |
 
@@ -400,7 +397,7 @@ Pull request: #NN (branch)   Tag: vX.Y.Z   Status: ______   Mudanças: CM-__
 ```
 
 ```bash
-# fechar as versões pendentes depois do merge do PR #13
+# como as tags v2.3.0 e v2.3.1 foram criadas (01/12/2026, depois do merge do PR #13)
 git switch main && git pull
 git tag -a v2.3.0 ff761c4 -m "Versão 2.3.0"   # 2.3.0 = merge do PR #12, não o topo da main
 git tag -a v2.3.1 -m "Versão 2.3.1"           # 2.3.1 = merge do PR #13 (topo da main)
@@ -414,7 +411,7 @@ git push origin v2.3.0 v2.3.1
 | Versão | [Controle de Mudanças](CONTROLE_DE_MUDANCAS.md) | Cada item cita o ID `CM-0XX` e o tipo (Interface, Back-end, Correção de bug, Funcionalidade) |
 | Versão | Git | Uma tag `vX.Y.Z` por versão; opcionalmente uma Release no GitHub |
 | Versão | [Teste de Aceitação](TESTE_DE_ACEITACAO.md) | Só vira Lançada após aprovação do usuário final |
-| Versão | [CHANGELOG.md](../../CHANGELOG.md) | Mesmo histórico em formato curto (2.3.0 e 2.3.1 marcadas como aguardando tag) |
+| Versão | [CHANGELOG.md](../../CHANGELOG.md) | Mesmo histórico em formato curto (2.3.0 e 2.3.1 com tag) |
 | Versão | [Deploy](DEPLOY.md) | Onde e como cada versão é publicada |
 
 ## 7. Glossário

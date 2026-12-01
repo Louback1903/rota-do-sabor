@@ -14,7 +14,7 @@ Em linguagem simples:
 | Aluno | Thiago Louback |
 | Disciplina / professor | Sistemas Distribuídos (sexta-feira) / Legilmo Oliveira |
 | Base | App Rota do Sabor 2.0 (cadeira de Programação e Dispositivos Móveis, [docs/quinta](../quinta/README.md)) |
-| Versão atual | 2.3.1 (`versionCode` 9), branch `feature/2.3.1-feedback` aguardando PR; a 2.3.1 só mudou mapa e perfil no app |
+| Versão atual | 2.3.1 (`versionCode` 9), PR [#13](https://github.com/Louback1903/rota-do-sabor/pull/13) mesclado em 01/12/2026 (tag [`v2.3.1`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.1)); a 2.3.1 só mudou mapa e perfil no app |
 | Serviço | [backend-sd/](../../backend-sd/): Node.js ≥ 22.13, Express 4, `node:sqlite` |
 | Implantação | PC (`npm run cluster`) e Render Web Service `rota-do-sabor-reservas` (desde a 2.3.0) |
 | Testes | 48 do serviço + 45 do app (14 `SistemasDistribuidosTest` e 7 `SalaoTest` tratam de SD) + 8 da API do catálogo = 101 |
@@ -185,7 +185,7 @@ Os testes de segurança geram JWTs no formato do Firebase com um par de chaves R
 | 30/11/2026 | 2.3.0 | Cluster no Render, rate limit por `X-Forwarded-For`, `API_KEY` com `trim`, app na nuvem, timeouts de 8 s, acordar o serviço |
 | 30/11/2026 | 2.3.1 | Só app: mapa e perfil (nada de SD mudou) |
 
-Tags: a última criada é `v2.2.0`; `v2.3.0` e `v2.3.1` ainda serão criadas.
+Tags: [`v2.3.0`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.0) e [`v2.3.1`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.1) criadas em 01/12/2026.
 
 A mensagem do 409 em `evidencias_demo.txt` é anterior à 2.2.0; o texto atual está em `app.js`.
 

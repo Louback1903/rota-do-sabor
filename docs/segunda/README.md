@@ -18,9 +18,8 @@ Objetivo: mostrar, item por item, como o projeto Rota do Sabor atende ao pedido 
 | Aluno | Thiago Louback |
 | Disciplina | Configuração e Manutenção de Sistemas Cloud (segunda-feira); no Classroom: `2026.2-ConfigManutSistemasCloud` |
 | Projeto | Rota do Sabor: app Android, guia de restaurantes do Recife (mesmo projeto das 3 cadeiras) |
-| Versão atual | 2.3.1 (`versionCode` 9), no branch `feature/2.3.1-feedback` (commit [`e5e5306`](https://github.com/Louback1903/rota-do-sabor/commit/e5e5306)), entra pelo PR #13 |
-| Versão na `main` | 2.3.0 (`versionCode` 8), merge do [PR #12](https://github.com/Louback1903/rota-do-sabor/pull/12) ([`ff761c4`](https://github.com/Louback1903/rota-do-sabor/commit/ff761c4)) |
-| Última tag | [`v2.2.0`](https://github.com/Louback1903/rota-do-sabor/tree/v2.2.0); `v2.3.0` e `v2.3.1` serão criadas depois do merge do PR #13 |
+| Versão atual | 2.3.1 (`versionCode` 9), PR [#13](https://github.com/Louback1903/rota-do-sabor/pull/13) mesclado em 01/12/2026 (merge [`ee9e52f`](https://github.com/Louback1903/rota-do-sabor/commit/ee9e52f)) |
+| Última tag | [`v2.3.1`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.1) ([`v2.3.0`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.0) no merge do PR #12) |
 | Repositório | https://github.com/Louback1903/rota-do-sabor |
 | API do catálogo (Render) | https://rota-do-sabor-api.onrender.com (rotas em `/docs`) |
 | Serviço de reservas (Render) | https://rota-do-sabor-reservas-b0yd.onrender.com |
@@ -96,7 +95,7 @@ main ----o-------------------------------o (merge) ---- tag vX.Y.Z
 | 2.1.0 | 2026-11-27 | Integração das 3 cadeiras (serviço de reservas, segurança) | [#6](https://github.com/Louback1903/rota-do-sabor/pull/6) (+ [#7](https://github.com/Louback1903/rota-do-sabor/pull/7), [#8](https://github.com/Louback1903/rota-do-sabor/pull/8), só documentos) | [`v2.1.0`](https://github.com/Louback1903/rota-do-sabor/tree/v2.1.0) | Em revisão |
 | 2.2.0 | 2026-11-30 | Área do restaurante, reserva pela planta do salão | [#9](https://github.com/Louback1903/rota-do-sabor/pull/9) | [`v2.2.0`](https://github.com/Louback1903/rota-do-sabor/tree/v2.2.0) | Em revisão |
 | 2.3.0 | 2026-11-30 | Reservas na nuvem; trim da `API_KEY`; endereço real do Render | [#10](https://github.com/Louback1903/rota-do-sabor/pull/10), [#11](https://github.com/Louback1903/rota-do-sabor/pull/11), [#12](https://github.com/Louback1903/rota-do-sabor/pull/12) | Pendente (no merge `ff761c4`) | Em revisão |
-| 2.3.1 | 2026-11-30 | Feedback dos testadores: mapa com nomes e cartão; perfil salva com aviso | #13 (branch `feature/2.3.1-feedback`) | Pendente | Em revisão |
+| 2.3.1 | 2026-11-30 | Feedback dos testadores: mapa com nomes e cartão; perfil salva com aviso | [#13](https://github.com/Louback1903/rota-do-sabor/pull/13) | [`v2.3.1`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.1) | Em revisão |
 
 - **Em revisão** = implementada e revisada por PR, mas ainda sem o teste de aceitação com usuário final real.
 - **Data** = dia do merge e da tag (o código da 2.2.0 é de 29/11; o merge foi em 30/11, à 01h37).
@@ -193,8 +192,6 @@ Roteiro e registros: [TESTE_DE_ACEITACAO.md](TESTE_DE_ACEITACAO.md).
 
 | Item | Situação |
 |---|---|
-| PR #13 (2.3.1) | A abrir a partir de `feature/2.3.1-feedback` |
-| Tags `v2.3.0` e `v2.3.1` | Criar depois do merge do PR #13 (`v2.3.0` no merge `ff761c4`) |
 | Teste de aceitação com usuário final real | Pendente; perfis simulados não contam |
 | Status das versões | 1.1.0 a 2.3.1 "Em revisão" até a aceitação |
 | Distribuir o APK de release | Opcional: SHA já cadastrada; exige que os testadores desinstalem o debug |
@@ -209,7 +206,7 @@ Roteiro e registros: [TESTE_DE_ACEITACAO.md](TESTE_DE_ACEITACAO.md).
 | 2 | [Network](https://github.com/Louback1903/rota-do-sabor/network) | Branch por mudança e merge |
 | 3 | [Pull requests](https://github.com/Louback1903/rota-do-sabor/pulls?q=is%3Apr) (ex.: [#11](https://github.com/Louback1903/rota-do-sabor/pull/11)) | Descrição, checklist, CI |
 | 4 | [Actions](https://github.com/Louback1903/rota-do-sabor/actions) | Parte automática (CI) |
-| 5 | [Tags](https://github.com/Louback1903/rota-do-sabor/tags) | SemVer `v1.0.0` a `v2.2.0` (mais `v2.3.0` e `v2.3.1` após o PR #13) |
+| 5 | [Tags](https://github.com/Louback1903/rota-do-sabor/tags) | SemVer `v1.0.0` a `v2.3.1` |
 | 6 | [CONTROLE_DE_VERSOES.md](CONTROLE_DE_VERSOES.md) | Versões e alterações |
 | 7 | [CONTROLE_DE_MUDANCAS.md](CONTROLE_DE_MUDANCAS.md) | Os 4 tipos de mudança |
 | 8 | `/saude` dos dois serviços e o app no celular | Deploy no Render funcionando sem cabo |
