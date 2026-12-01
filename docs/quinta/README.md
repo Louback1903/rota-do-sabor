@@ -19,7 +19,7 @@
 | Aluno | Thiago Louback |
 | Disciplina | Programação e Dispositivos Móveis (quinta-feira) |
 | Projeto | Rota do Sabor: guia gastronômico do Recife, 14 restaurantes |
-| Versão | 2.3.1 (`versionCode` 9), 30/11/2026; tags no Git até `v2.2.0` (`v2.3.0` e `v2.3.1` pendentes) |
+| Versão | 2.3.1 (`versionCode` 9), 30/11/2026; tag [`v2.3.1`](https://github.com/Louback1903/rota-do-sabor/tree/v2.3.1) (PR [#13](https://github.com/Louback1903/rota-do-sabor/pull/13) mesclado em 01/12/2026) |
 | Stack | Kotlin 2.2.10, Jetpack Compose (BOM 2024.09.00) + Material 3, Navigation Compose 2.8.7, AGP 9.1.0 |
 | SDK | `minSdk` 24, `targetSdk` 36, `compileSdk` 36 (`minorApiLevel` 1) |
 | Arquitetura | MVVM (tela, ViewModel e repositórios); estado exposto por `StateFlow` |

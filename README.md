@@ -34,7 +34,7 @@ Atalhos: [Commits](https://github.com/Louback1903/rota-do-sabor/commits/main) ·
 
 | Versões | Mudanças registradas | Pull Requests | Testes automáticos | Restaurantes |
 |:---:|:---:|:---:|:---:|:---:|
-| **9** (1.0.0 → 2.3.1) | **39** (CM-001 a CM-041) | **13** (#13 = 2.3.1) | **101** (45 app · 8 catálogo · 48 reservas) | **14** do Recife |
+| **9** (1.0.0 → 2.3.1) | **39** (CM-001 a CM-041) | **13** | **101** (45 app · 8 catálogo · 48 reservas) | **14** do Recife |
 
 ## Como as peças conversam
 
@@ -90,7 +90,7 @@ adb reverse tcp:3000 tcp:3000                      # celular no cabo USB alcanç
 Pelo Wi-Fi, ponha `servidorUrl=http://IP-DO-PC:3000` no `gradle.properties` e gere o APK de novo. O APK de **release** (assinado) é gerado conforme [DEPLOY.md](docs/segunda/DEPLOY.md).
 
 ## Fluxo de trabalho no Git
-- `main` está sempre estável. Cada versão recebe uma tag (`v1.0.0` … `v2.2.0`; `v2.3.0` e `v2.3.1` são criadas após o merge do PR #13), pela regra SemVer. Branches já mescladas são apagadas depois do merge (o histórico fica no `main` e nos PRs).
+- `main` está sempre estável. Cada versão recebe uma tag (`v1.0.0` … `v2.3.1`), pela regra SemVer. Branches já mescladas são apagadas depois do merge (o histórico fica no `main` e nos PRs).
 - As mudanças são feitas em branches `feature/*`, `fix/*`, `release/*`, `docs/*` ou `chore/*` e entram por **Pull Request**. O modelo está em `.github/pull_request_template.md`.
 - Commits em português, um assunto por commit, citando o ID da mudança (ex.: `CM-026`).
 

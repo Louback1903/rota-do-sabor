@@ -223,7 +223,7 @@ gh release create vX.Y.Z app/build/outputs/apk/release/app-release.apk --title "
 | CI verde no PR | Aba Actions ([ci.yml](../../.github/workflows/ci.yml)) |
 | Teste de aceitação aprovado | [TESTE_DE_ACEITACAO.md](TESTE_DE_ACEITACAO.md) (pendente) |
 | Documentos atualizados | [Controle de Versões](CONTROLE_DE_VERSOES.md), [Controle de Mudanças](CONTROLE_DE_MUDANCAS.md), [CHANGELOG](../../CHANGELOG.md) |
-| Tag criada | `git tag -a vX.Y.Z -m "Versão X.Y.Z"` (`v2.3.0` e `v2.3.1` pendentes; ver [Controle de Versões, seção 5](CONTROLE_DE_VERSOES.md)) |
+| Tag criada | `git tag -a vX.Y.Z -m "Versão X.Y.Z"` (`v2.3.0` e `v2.3.1` criadas em 01/12/2026; ver [Controle de Versões, seção 5](CONTROLE_DE_VERSOES.md)) |
 | Health checks | `/saude` dos dois serviços respondendo |
 | SHA da chave no Firebase | Conferida antes de distribuir um APK de release (seção 4.2) |
 

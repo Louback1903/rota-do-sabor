@@ -10,7 +10,7 @@ Seções de cada versão: **Adicionado** (novo), **Alterado** (mudou algo que ex
 Nada além da 2.3.1.
 
 ## [2.3.1] — 2026-11-30
-Feedback dos testadores do APK 2.3.0. **Aguardando tag** `v2.3.1`: entra pelo PR #13 (branch `feature/2.3.1-feedback`, commit `e5e5306`); depois, teste de aceitação.
+Feedback dos testadores do APK 2.3.0. Mesclada no PR #13 em 01/12/2026, tag `v2.3.1`. Aguarda o teste de aceitação.
 
 ### Alterado
 - Mapa de ruas da Esri (sem chave) no lugar do OpenStreetMap padrão; nome do restaurante abaixo do pino ao aproximar; tocar no pino abre um cartão com "Ver restaurante" (CM-040).
@@ -20,7 +20,7 @@ Feedback dos testadores do APK 2.3.0. **Aguardando tag** `v2.3.1`: entra pelo PR
 - Perfil: o teclado escondia "Salvar dados", faltava confirmação e a nuvem podia trazer o dado antigo; agora há aviso "Dados salvos" e o perfil mais recente vence (CM-041).
 
 ## [2.3.0] — 2026-11-30
-Reservas na nuvem: o app reserva por qualquer rede, sem cabo nem PC ligado. Mesclada nos PRs #10, #11 e #12. **Aguardando tag** `v2.3.0` (no merge `ff761c4`) e o teste de aceitação.
+Reservas na nuvem: o app reserva por qualquer rede, sem cabo nem PC ligado. Mesclada nos PRs #10, #11 e #12. Tag `v2.3.0` (no merge `ff761c4`). Aguarda o teste de aceitação.
 
 ### Adicionado
 - Serviço de reservas publicado no Render, junto da API do catálogo (`render.yaml`) (CM-037).
@@ -138,9 +138,9 @@ Primeira versão sob controle do Git (estado aprovado do app + preparação do v
 ### Corrigido
 - Sair da conta esvazia a pilha de telas e limpa os dados do usuário (CM-008).
 
-[Não lançado]: https://github.com/Louback1903/rota-do-sabor/compare/v2.2.0...main
-[2.3.1]: https://github.com/Louback1903/rota-do-sabor/compare/ff761c4...e5e5306
-[2.3.0]: https://github.com/Louback1903/rota-do-sabor/compare/v2.2.0...ff761c4
+[Não lançado]: https://github.com/Louback1903/rota-do-sabor/compare/v2.3.1...main
+[2.3.1]: https://github.com/Louback1903/rota-do-sabor/compare/v2.3.0...v2.3.1
+[2.3.0]: https://github.com/Louback1903/rota-do-sabor/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/Louback1903/rota-do-sabor/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Louback1903/rota-do-sabor/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/Louback1903/rota-do-sabor/compare/v2.0.0...v2.0.1
